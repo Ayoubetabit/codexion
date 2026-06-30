@@ -12,10 +12,8 @@ void *worker_routine(void *arg)
     (void)arg;
     printf("[Worker] Thread started. Checking if data is ready...\n");
 
-    // 1. Lock the mutex before checking the shared state
     pthread_mutex_lock(&mutex);
 
-    // 2. ALWAYS use a 'while' loop to check the condition, not an 'if'
     while (is_ready == 0)
     {
         printf("[Worker] Data not ready. Going to sleep and releasing mutex...\n");
