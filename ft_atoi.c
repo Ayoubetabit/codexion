@@ -1,15 +1,5 @@
 #include "codexion.h"
 
-int ft_strlen(char *str)
-{
-    int i;
-
-    i = 0;
-    while (str[i])
-        i ++;
-    return (i);
-}
-
 int is_all_num(char *str)
 {
     int i;
@@ -17,7 +7,7 @@ int is_all_num(char *str)
     i = 0;
     if (str == NULL)
         return (0);
-    if (ft_strlen(str) == 0)
+    if (strlen(str) == 0)
         return (0);
     while(str[i]){
         if (str[i] < '0' || str[i] > '9')
@@ -32,7 +22,6 @@ int ft_atoi(char *str){
     int i;
     int nbr;
 
-    printf("str --> %s\n", str);
     i = 0;
     res = 0;
     nbr = 0;

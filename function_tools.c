@@ -1,0 +1,43 @@
+#include "codexion.h"
+
+char *ft_strip(char *str)
+{
+    int start = 0;
+    int end;
+    int i;
+    char *new;
+
+    while (str[start] == ' ' || str[start] == '\t')
+        start++;
+    end = strlen(str);
+    while (end > start && (str[end - 1] == ' ' || str[end - 1] == '\t'))
+        end--;
+    new = malloc(end - start + 1);
+    if (!new)
+        return (NULL);
+    i = 0;
+    while (start < end)
+        new[i++] = str[start++];
+    new[i] = '\0';
+    return (new);
+}
+
+int is_valid_nbr(char *nbr)
+{
+    char *striped;
+    int i;
+
+    striped = ft_strip(nbr);
+    i = 0;
+    if (striped[i] == '\0')
+        return (0);
+    if (striped[i] == '+' && strlen(striped) > 1)
+        i++;
+    while(striped[i])
+    {
+        if (striped[i] < '0' || striped[i] > '9')
+            return (0);
+        i++;
+    }
+    return (1);
+}
