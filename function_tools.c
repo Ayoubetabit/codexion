@@ -41,3 +41,32 @@ int is_valid_nbr(char *nbr)
     }
     return (1);
 }
+
+int check_int_max(char *str)
+{
+    int i;
+    char *max_int;
+
+    i = 0;
+    max_int = "2147483647";
+    if (str[i] == '+')
+        i++;
+    while (str[i])
+        i++;
+    if (i < 10)
+        return (0);
+    if (i > 10)
+        return (1);
+    i = 0;
+    if (str[i] == '+')
+        i++;
+    while (str[i])
+    {
+        if (str[i] > max_int[i])
+            return (1);
+        if (str[i] < max_int[i])
+            return (0);
+        i++;
+    }
+    return (0);
+}

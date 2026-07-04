@@ -3,6 +3,7 @@
 #include <pthread.h>
 #include <stddef.h>
 #include <string.h>
+#include <unistd.h>
 
 
 typedef struct  s_infos{
@@ -24,6 +25,21 @@ typedef struct  s_coder{
     t_dongle *dongle_right;
     t_infos *infos;
 } t_coder;
+
+typedef struct s_monitor{
+    int id;
+    pthread_t thread;
+} t_monitor;
+
+typedef struct s_sim{
+    char ** parsed_arguments;
+    t_coder ** coders;
+    t_dongle ** dongles;
+    t_monitor * monitor;
+    t_infos * infos;
+    int simulation_state;
+    float start_time;
+} t_sim;
 
 
 
