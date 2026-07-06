@@ -70,3 +70,11 @@ int check_int_max(char *str)
     }
     return (0);
 }
+
+long long	get_time_ms(void)
+{
+	struct timeval	tv;
+
+	gettimeofday(&tv, NULL);
+	return ((tv.tv_sec * 1000LL) + (tv.tv_usec / 1000));
+}
