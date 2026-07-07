@@ -8,6 +8,8 @@ void compile(void *arg)
     long long sim_start;
 
     coder = (t_coder *)arg;
+    if (coder->id % 2 == 0)
+        usleep((infos->compile_time * 1000) * 2);
     coder->last_compile = get_time_ms();
     infos = coder->infos;
     sim_start = infos->sim_start_time;

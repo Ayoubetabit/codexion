@@ -40,11 +40,15 @@ void fill_data(int argc, char ** argv, t_sim ** simulation)
 {   
     (*simulation)->dongles = create_dong(ft_atoi(argv[1]));
     (*simulation)->coders = create_coders(ft_atoi(argv[1]), (*simulation)->dongles);
+    (*simulation)->time_burnout = atoi(argv[2]);
     (*simulation)->monitor = malloc(sizeof(t_monitor));
     (*simulation)->infos = malloc(sizeof(t_infos));
     (*simulation)->infos->compile_time = ft_atoi(argv[3]);
-    (*simulation)->infos->refactor_time = ft_atoi(argv[4]);
-    (*simulation)->infos->debug_time = ft_atoi(argv[5]);
+    (*simulation)->infos->debug_time = ft_atoi(argv[4]);
+    (*simulation)->infos->refactor_time = ft_atoi(argv[5]);
+    (*simulation)->infos->nbr_of_compiles = ft_atoi(argv[6]);
+    (*simulation)->infos->dongle_coldown = ft_atoi(argv[7]);
+    (*simulation)->scheduler = argv[8];
     (*simulation)->simulation_state = 1;
     (*simulation)->parsed_arguments = argv;
 }
