@@ -9,13 +9,14 @@ t_coder ** create_coders(int nbr, t_dongle **dongles)
     int i = 0;
     while (i < nbr){
         coders[i]=(t_coder *)malloc(sizeof(t_coder));
-        coders[i]->id = i;
-        coders[i]->dongle_left = dongles[i];
+        coders[i]->id = i + 1;
+        coders[i]->last_compile = 0;
+        coders[i]->compiling_times = 0;
         if (i == 0)
-            coders[i]->dongle_right = dongles[nbr - 1];
-
+            coders[i]->dongle_first = dongles[nbr - 1];
         else
-            coders[i]->dongle_right = dongles[i - 1];
+            coders[i]->dongle_first = dongles[i - 1];
+        coders[i]->dongle_second = dongles[i];
         i++;
     }
     return (coders);
@@ -29,7 +30,7 @@ t_dongle ** create_dong(int nbr)
     int i = 0;
     while (i < nbr){
         dongles[i] = (t_dongle *)malloc(sizeof(t_dongle));
-        dongles[i]->id = i;
+        dongles[i]->id = i + 1;
         pthread_mutex_init(&dongles[i]->mutex, NULL);
         i++;
     }
@@ -48,8 +49,8 @@ void fill_data(int argc, char ** argv, t_sim ** simulation)
     (*simulation)->infos->refactor_time = ft_atoi(argv[5]);
     (*simulation)->infos->nbr_of_compiles = ft_atoi(argv[6]);
     (*simulation)->infos->dongle_coldown = ft_atoi(argv[7]);
+    (*simulation)->infos->simulation_state = 1;
     (*simulation)->scheduler = argv[8];
-    (*simulation)->simulation_state = 1;
     (*simulation)->parsed_arguments = argv;
 }
 

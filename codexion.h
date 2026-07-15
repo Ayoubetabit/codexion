@@ -14,6 +14,7 @@ typedef struct  s_infos{
     int dongle_coldown;
     int nbr_of_compiles;
     long long	sim_start_time;
+    int simulation_state;
 } t_infos;
 
 typedef struct s_dongle{
@@ -26,8 +27,8 @@ typedef struct s_dongle{
 typedef struct  s_coder{
     int id;
     pthread_t thread;
-    t_dongle *dongle_left;
-    t_dongle *dongle_right;
+    t_dongle *dongle_first;
+    t_dongle *dongle_second;
     t_infos *infos;
     long long last_compile;
     int compiling_times;
@@ -46,18 +47,17 @@ typedef struct s_sim{
     t_monitor * monitor;
     t_infos * infos;
     int time_burnout;
-    int simulation_state;
 } t_sim;
 
 
 
-int     ft_atoi(char *str);
-char    *ft_strip(char *str);
-int     is_valid_nbr(char *nbr);
-void    fill_data(int argc, char ** argv, t_sim ** simulation);
-void    free_data(t_sim *sim);
+int         ft_atoi(char *str);
+char        *ft_strip(char *str);
+int         is_valid_nbr(char *nbr);
+void        fill_data(int argc, char ** argv, t_sim ** simulation);
+void        free_data(t_sim *sim);
 long long	get_time_ms(void);
-int pars_args(int argc, char **argv);
-void compile(void *arg);
-void refactor(void *arg);
-void debug(void *arg);
+int         pars_args(int argc, char **argv);
+int         compile(void *arg);
+int         refactor(void *arg);
+int         debug(void *arg);
