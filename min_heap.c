@@ -2,7 +2,6 @@
 
 
 int *create_three()
-{
-    while 
+{ 
 }
 

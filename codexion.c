@@ -70,7 +70,7 @@ void *coder_routine(void *arg)
     i = 0;
     // printf("---------------------------%d\n", coder->infos->nbr_of_compiles);
     if (coder->id % 2 == 0)
-        usleep((coder->infos->compile_time / 2) * 1000);
+        smart_sleep((coder->infos->compile_time / 2), coder->infos);
     while (i < coder->infos->nbr_of_compiles && coder->infos->simulation_state)
     { 
         // printf("coder %d routine sim state -> %d\n", coder->id, coder->infos->simulation_state);
@@ -106,15 +106,16 @@ int monitor_task(t_sim *sim)
     {
         if (coders[i]->compiling_times == sim->infos->nbr_of_compiles)
         {
+            // printf("-------------------------------\n");
             i ++;
             l ++;
             continue;
         }
         else
         {
-            time_state = get_time_ms() - coders[i]->last_compile;
-            if (time_state >= sim->time_burnout && coders[i]->last_compile != 0)
-            {
+            time_state = get_time_ms() - sim->infos->sim_start_time;
+            if (time_state >= sim->time_burnout)
+            {   
                 sim->infos->simulation_state = 0;
                 printf("%lld %d burned out\n", get_time_ms() - sim->infos->sim_start_time, coders[i]->id);
                 break;
@@ -127,6 +128,7 @@ int monitor_task(t_sim *sim)
     return res;
 }
 
+
 void *monitor_routine(void *arg)
 {
     t_sim *sim;
@@ -136,8 +138,7 @@ void *monitor_routine(void *arg)
     {
         if (monitor_task(sim))
             break;
-        usleep(1000);
-        // printf("sim state -> %d\n", sim->infos->simulation_state);
+        usleep(300);
     }
 
     return (NULL);

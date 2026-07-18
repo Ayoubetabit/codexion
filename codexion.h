@@ -15,6 +15,7 @@ typedef struct  s_infos{
     int nbr_of_compiles;
     long long	sim_start_time;
     int simulation_state;
+    pthread_mutex_t sim_mutex;
 } t_infos;
 
 typedef struct s_dongle{
@@ -61,3 +62,4 @@ int         pars_args(int argc, char **argv);
 int         compile(void *arg);
 int         refactor(void *arg);
 int         debug(void *arg);
+void        smart_sleep(int time, t_infos *infos);

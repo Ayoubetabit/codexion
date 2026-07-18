@@ -19,6 +19,7 @@ t_coder ** create_coders(int nbr, t_dongle **dongles)
         coders[i]->dongle_second = dongles[i];
         i++;
     }
+
     return (coders);
 }
 

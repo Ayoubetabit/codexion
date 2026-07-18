@@ -78,3 +78,13 @@ long long	get_time_ms(void)
 	gettimeofday(&tv, NULL);
 	return ((tv.tv_sec * 1000LL) + (tv.tv_usec / 1000));
 }
+
+void smart_sleep(int time, t_infos *infos)
+{
+    time *= 1000;
+    while (time && infos->simulation_state)
+    {
+        usleep(500);
+        time -= 500;
+    }
+}
