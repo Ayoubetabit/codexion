@@ -79,12 +79,21 @@ long long	get_time_ms(void)
 	return ((tv.tv_sec * 1000LL) + (tv.tv_usec / 1000));
 }
 
+// void smart_sleep(int time, t_infos *infos)
+// {
+//     time *= 1000;
+//     while (time && sim_state(infos))
+//     {
+//         usleep(500);
+//         time -= 500;
+//     }
+// }
+
 void smart_sleep(int time, t_infos *infos)
 {
-    time *= 1000;
-    while (time && sim_state(infos))
+    long long start = get_time_ms();
+    while(get_time_ms() - start < time)
     {
-        usleep(500);
-        time -= 500;
+        usleep(50);
     }
 }

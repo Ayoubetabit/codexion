@@ -12,13 +12,13 @@ int compile(void *arg)
     if (!sim_state(infos))
         return 1;
     sim_start = infos->sim_start_time;
+    pthread_mutex_lock(&coder->last_cmp_mutex);
+    coder->last_compile = get_time_ms();
+    pthread_mutex_unlock(&coder->last_cmp_mutex);
     pthread_mutex_lock(&infos->print_mutex);
     printf("%lld %d is compiling\n", get_time_ms() - sim_start, coder->id);
     pthread_mutex_unlock(&infos->print_mutex);
     smart_sleep(infos->compile_time, infos);
-    pthread_mutex_lock(&coder->last_cmp_mutex);
-    coder->last_compile = get_time_ms();
-    pthread_mutex_unlock(&coder->last_cmp_mutex);
     return (0);
 }
 
