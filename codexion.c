@@ -19,23 +19,27 @@ int take_dongles(t_coder *coder)
     }
     infos = coder->infos;
     sim_start = infos->sim_start_time;
-    if (!infos->simulation_state)
+    if (!sim_state(infos))
         return (1);
     pthread_mutex_lock(&first->mutex);
-    if (!infos->simulation_state)
+    if (!sim_state(infos))
     {
         pthread_mutex_unlock(&first->mutex);
         return (1);
     }
+    pthread_mutex_lock(&infos->print_mutex);
     printf("%lld %d has taken a dongle -%d \n", get_time_ms() - sim_start, coder->id, first->id);
+    pthread_mutex_unlock(&infos->print_mutex);
     pthread_mutex_lock(&second->mutex);
-    if (!infos->simulation_state)
+    if (!sim_state(infos))
     {
         pthread_mutex_unlock(&first->mutex);
         pthread_mutex_unlock(&second->mutex);
         return (1);
     }
+    pthread_mutex_lock(&infos->print_mutex);
     printf("%lld %d has taken a dongle -%d \n", get_time_ms() - sim_start, coder->id, second->id);
+    pthread_mutex_unlock(&infos->print_mutex);
     return (0);
 }
 
@@ -53,11 +57,7 @@ int relese_dongles(t_coder *coder)
     infos = coder->infos;
     sim_start = infos->sim_start_time;
     pthread_mutex_unlock(&first->mutex);
-    if (infos->simulation_state)
-        printf("%lld %d has relese a dongle -%d \n", get_time_ms() - sim_start, coder->id, first->id);
     pthread_mutex_unlock(&second->mutex);
-    if (infos->simulation_state)
-        printf("%lld %d has relese a dongle -%d \n", get_time_ms() - sim_start, coder->id, second->id);
     return(0);
 }
 
@@ -71,7 +71,7 @@ void *coder_routine(void *arg)
     // printf("---------------------------%d\n", coder->infos->nbr_of_compiles);
     if (coder->id % 2 == 0)
         smart_sleep((coder->infos->compile_time / 2), coder->infos);
-    while (i < coder->infos->nbr_of_compiles && coder->infos->simulation_state)
+    while (i < coder->infos->nbr_of_compiles && sim_state(coder->infos))
     { 
         // printf("coder %d routine sim state -> %d\n", coder->id, coder->infos->simulation_state);
         if (take_dongles(coder))
@@ -84,7 +84,9 @@ void *coder_routine(void *arg)
             break;
         if (refactor(coder))
             break;
+        pthread_mutex_lock(&coder->cmp_times_mutex);
         coder->compiling_times += 1;
+        pthread_mutex_unlock(&coder->cmp_times_mutex);
         i++;
     }
     return (NULL);
@@ -104,8 +106,10 @@ int monitor_task(t_sim *sim)
     coders = sim->coders;
     while (i < atoi(sim->parsed_arguments[1]))
     {
+        pthread_mutex_lock(&coders[i]->cmp_times_mutex);
         if (coders[i]->compiling_times == sim->infos->nbr_of_compiles)
         {
+            pthread_mutex_unlock(&coders[i]->cmp_times_mutex);
             // printf("-------------------------------\n");
             i ++;
             l ++;
@@ -113,18 +117,29 @@ int monitor_task(t_sim *sim)
         }
         else
         {
-            time_state = get_time_ms() - sim->infos->sim_start_time;
+            pthread_mutex_unlock(&coders[i]->cmp_times_mutex);
+            pthread_mutex_lock(&coders[i]->last_cmp_mutex);
+            time_state = get_time_ms() - coders[i]->last_compile;
+            pthread_mutex_unlock(&coders[i]->last_cmp_mutex);
             if (time_state >= sim->time_burnout)
-            {   
+            {
+                pthread_mutex_lock(&sim->infos->sim_mutex);
                 sim->infos->simulation_state = 0;
+                pthread_mutex_unlock(&sim->infos->sim_mutex);
+                pthread_mutex_lock(&sim->infos->print_mutex);
                 printf("%lld %d burned out\n", get_time_ms() - sim->infos->sim_start_time, coders[i]->id);
+                pthread_mutex_unlock(&sim->infos->print_mutex);
                 break;
             }
         }
         i ++;
-    }
+    }   
     if (l == atoi(sim->parsed_arguments[1]))
+    {
+        pthread_mutex_lock(&sim->infos->sim_mutex);
         sim->infos->simulation_state = 0;
+        pthread_mutex_unlock(&sim->infos->sim_mutex);
+    }
     return res;
 }
 
@@ -134,7 +149,7 @@ void *monitor_routine(void *arg)
     t_sim *sim;
 
     sim = (t_sim *)arg;
-    while (sim->infos->simulation_state)
+    while (sim_state(sim->infos))
     {
         if (monitor_task(sim))
             break;

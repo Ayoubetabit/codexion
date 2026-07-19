@@ -8,46 +8,49 @@
 
 
 typedef struct  s_infos{
-    int compile_time;
-    int refactor_time;
-    int debug_time;
-    int dongle_coldown;
-    int nbr_of_compiles;
-    long long	sim_start_time;
-    int simulation_state;
+    int             compile_time;
+    int             refactor_time;
+    int             debug_time;
+    int             dongle_coldown;
+    int             nbr_of_compiles;
+    long long       sim_start_time;
+    int             simulation_state;
     pthread_mutex_t sim_mutex;
+    pthread_mutex_t print_mutex;
 } t_infos;
 
 typedef struct s_dongle{
-    int id;
-    long long last_use;
+    int             id;
+    long long       last_use;
     pthread_mutex_t mutex;
-    pthread_cond_t cond;
+    pthread_cond_t  cond;
 } t_dongle;
 
 typedef struct  s_coder{
-    int id;
-    pthread_t thread;
-    t_dongle *dongle_first;
-    t_dongle *dongle_second;
-    t_infos *infos;
-    long long last_compile;
-    int compiling_times;
+    int             id;
+    pthread_t       thread;
+    t_dongle        *dongle_first;
+    t_dongle        *dongle_second;
+    t_infos         *infos;
+    pthread_mutex_t cmp_times_mutex;
+    pthread_mutex_t last_cmp_mutex;
+    long long       last_compile;
+    int             compiling_times;
 } t_coder;
 
 typedef struct s_monitor{
-    int id;
-    pthread_t thread;
+    int         id;
+    pthread_t   thread;
 } t_monitor;
 
 typedef struct s_sim{
-    char ** parsed_arguments;
-    char *scheduler;
-    t_coder ** coders;
-    t_dongle ** dongles;
-    t_monitor * monitor;
-    t_infos * infos;
-    int time_burnout;
+    char        **parsed_arguments;
+    char        *scheduler;
+    t_coder     **coders;
+    t_dongle    **dongles;
+    t_monitor   *monitor;
+    t_infos     *infos;
+    int         time_burnout;
 } t_sim;
 
 
@@ -63,3 +66,4 @@ int         compile(void *arg);
 int         refactor(void *arg);
 int         debug(void *arg);
 void        smart_sleep(int time, t_infos *infos);
+int         sim_state(t_infos *infos);

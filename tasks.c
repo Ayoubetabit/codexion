@@ -9,12 +9,16 @@ int compile(void *arg)
 
     coder = (t_coder *)arg;
     infos = coder->infos;
-    if (!coder->infos->simulation_state)
+    if (!sim_state(infos))
         return 1;
     sim_start = infos->sim_start_time;
+    pthread_mutex_lock(&infos->print_mutex);
     printf("%lld %d is compiling\n", get_time_ms() - sim_start, coder->id);
+    pthread_mutex_unlock(&infos->print_mutex);
     smart_sleep(infos->compile_time, infos);
+    pthread_mutex_lock(&coder->last_cmp_mutex);
     coder->last_compile = get_time_ms();
+    pthread_mutex_unlock(&coder->last_cmp_mutex);
     return (0);
 }
 
@@ -26,10 +30,12 @@ int refactor(void *arg)
 
     coder = (t_coder *)arg;
     infos = coder->infos;
-    if (!coder->infos->simulation_state)
+    if (!sim_state(infos))
         return 1;
     sim_start = infos->sim_start_time;
+    pthread_mutex_lock(&infos->print_mutex);
     printf("%lld %d is refactoring\n", get_time_ms() - sim_start, coder->id);
+    pthread_mutex_unlock(&infos->print_mutex);
     smart_sleep(infos->refactor_time, infos);
     return (0);
 }
@@ -42,10 +48,12 @@ int debug(void *arg)
 
     coder = (t_coder *)arg;
     infos = coder->infos;
-    if (!coder->infos->simulation_state)
+    if (!sim_state(infos))
         return (1);
     sim_start = infos->sim_start_time;
+    pthread_mutex_lock(&infos->print_mutex);
     printf("%lld %d is debugging\n", get_time_ms() - sim_start, coder->id);
+    pthread_mutex_unlock(&infos->print_mutex);
     smart_sleep(infos->debug_time, infos);
     return (0);
 }

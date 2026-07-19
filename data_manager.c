@@ -10,8 +10,10 @@ t_coder ** create_coders(int nbr, t_dongle **dongles)
     while (i < nbr){
         coders[i]=(t_coder *)malloc(sizeof(t_coder));
         coders[i]->id = i + 1;
-        coders[i]->last_compile = 0;
+        coders[i]->last_compile = get_time_ms();
         coders[i]->compiling_times = 0;
+        pthread_mutex_init(&coders[i]->cmp_times_mutex, NULL);
+        pthread_mutex_init(&coders[i]->last_cmp_mutex, NULL);
         if (i == 0)
             coders[i]->dongle_first = dongles[nbr - 1];
         else
@@ -53,6 +55,8 @@ void fill_data(int argc, char ** argv, t_sim ** simulation)
     (*simulation)->infos->simulation_state = 1;
     (*simulation)->scheduler = argv[8];
     (*simulation)->parsed_arguments = argv;
+    pthread_mutex_init(&(*simulation)->infos->sim_mutex, NULL);
+    pthread_mutex_init(&(*simulation)->infos->print_mutex, NULL);
 }
 
 void free_data(t_sim *sim)
