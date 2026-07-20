@@ -1,6 +1,14 @@
 #include "codexion.h"
 
 
+// int busy_state(int time, t_infos *infos)
+// {
+//     struct timespec ts;
+
+
+//     smart_sleep(, infos);
+// }
+
 int compile(void *arg)
 {
     t_coder     *coder;
@@ -21,6 +29,8 @@ int compile(void *arg)
     smart_sleep(infos->compile_time, infos);
     return (0);
 }
+
+
 
 int refactor(void *arg)
 {
