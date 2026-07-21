@@ -1,5 +1,17 @@
 #include "codexion.h"
 
+
+    // Time units work in factors of 1,000:
+
+    // 1 second = 1,000 milliseconds (ms)
+
+    // 1 millisecond = 1,000 microseconds (us)
+
+    // 1 microsecond = 1,000 nanoseconds (ns)
+
+    // Therefore, 1 second = 1,000,000,000 nanoseconds (1 billion, or 10^9).
+
+
 int take_dongles(t_coder *coder)
 {
     t_dongle *first;
