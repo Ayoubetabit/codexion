@@ -23,7 +23,7 @@ void *worker_routine(void *arg)
     int         ret;
 
     worker = arg;
-    ts = get_deadline(300);
+    ts = get_deadline(3000000);
     pthread_mutex_lock(&worker->chose);
     ret = pthread_cond_timedwait(&worker->cond, &worker->chose, &ts);
     printf("%d\n", ret);
@@ -44,7 +44,7 @@ void *custume_routine(void *arg)
 
     costumer = arg;
     srbay = costumer->srbay;
-    usleep(300000);
+    usleep(10000000);
     pthread_cond_broadcast(&srbay->cond);
     return (NULL);
 }

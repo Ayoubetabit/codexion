@@ -11,9 +11,11 @@
 
 int compile(void *arg)
 {
-    t_coder     *coder;
-    t_infos     *infos;
-    long long sim_start;
+    t_coder         *coder;
+    t_infos         *infos;
+    long long       sim_start;
+    int             res;
+    struct timespec ts;
 
     coder = (t_coder *)arg;
     infos = coder->infos;
@@ -26,7 +28,13 @@ int compile(void *arg)
     pthread_mutex_lock(&infos->print_mutex);
     printf("%lld %d is compiling\n", get_time_ms() - sim_start, coder->id);
     pthread_mutex_unlock(&infos->print_mutex);
-    smart_sleep(infos->compile_time, infos);
+    deadline(&ts, infos->compile_time);
+    pthread_mutex_lock(&infos->sim_mutex);
+    res = pthread_cond_timedwait(&infos->cond, &infos->sim_mutex, &ts);
+    pthread_mutex_unlock(&infos->sim_mutex);
+    if (res == 0)
+    return (1);
+    else
     return (0);
 }
 
@@ -34,9 +42,11 @@ int compile(void *arg)
 
 int refactor(void *arg)
 {
-    t_coder *coder;
-    t_infos *infos;
-    long long sim_start;
+    t_coder         *coder;
+    t_infos         *infos;
+    long long       sim_start;
+    struct timespec ts;
+    int             res;
 
     coder = (t_coder *)arg;
     infos = coder->infos;
@@ -46,15 +56,23 @@ int refactor(void *arg)
     pthread_mutex_lock(&infos->print_mutex);
     printf("%lld %d is refactoring\n", get_time_ms() - sim_start, coder->id);
     pthread_mutex_unlock(&infos->print_mutex);
-    smart_sleep(infos->refactor_time, infos);
+    deadline(&ts, infos->refactor_time);
+    pthread_mutex_lock(&infos->sim_mutex);
+    res = pthread_cond_timedwait(&infos->cond, &infos->sim_mutex, &ts);
+    pthread_mutex_unlock(&infos->sim_mutex);
+    if (res == 0)
+    return (1);
+    else
     return (0);
 }
 
 int debug(void *arg)
 {
-    t_coder *coder;
-    t_infos *infos;
-    long long sim_start;
+    t_coder         *coder;
+    t_infos         *infos;
+    long long       sim_start;
+    struct timespec ts;
+    int             res;
 
     coder = (t_coder *)arg;
     infos = coder->infos;
@@ -64,6 +82,12 @@ int debug(void *arg)
     pthread_mutex_lock(&infos->print_mutex);
     printf("%lld %d is debugging\n", get_time_ms() - sim_start, coder->id);
     pthread_mutex_unlock(&infos->print_mutex);
-    smart_sleep(infos->debug_time, infos);
+    deadline(&ts, infos->debug_time);
+    pthread_mutex_lock(&infos->sim_mutex);
+    res = pthread_cond_timedwait(&infos->cond, &infos->sim_mutex, &ts);
+    pthread_mutex_unlock(&infos->sim_mutex);
+    if (res == 0)
+    return (1);
+    else
     return (0);
 }

@@ -12,6 +12,44 @@
     // Therefore, 1 second = 1,000,000,000 nanoseconds (1 billion, or 10^9).
 
 
+// #include <errno.h>
+
+int save_dongle(t_dongle *dongle, t_infos *infos)
+{
+    int             dg_coldown;
+    int             res;
+    struct timespec ts;
+
+    pthread_mutex_lock(&dongle->mutex);
+
+    if (dongle->relese_time == 0)
+        dg_coldown = 0;
+    else
+        dg_coldown = infos->dongle_coldown - (get_time_ms() - dongle->relese_time);
+
+    if (dg_coldown <= 0)
+    {
+        pthread_mutex_unlock(&dongle->mutex);
+        return (0);
+    }
+    deadline(&ts, dg_coldown);
+    pthread_mutex_lock(&infos->sim_mutex);
+    if (infos->simulation_state == 0)
+    {
+        pthread_mutex_unlock(&infos->sim_mutex);
+        pthread_mutex_unlock(&dongle->mutex);
+        return (1);
+    }
+    res = pthread_cond_timedwait(&infos->cond, &infos->sim_mutex, &ts);
+    pthread_mutex_unlock(&infos->sim_mutex); 
+    pthread_mutex_unlock(&dongle->mutex);
+    if (res == ETIMEDOUT)
+        return (0);
+    else
+        return (1);
+}
+
+
 int take_dongles(t_coder *coder)
 {
     t_dongle *first;
@@ -30,6 +68,8 @@ int take_dongles(t_coder *coder)
         second = coder->dongle_second;
     }
     infos = coder->infos;
+    save_dongle(first, infos);
+    save_dongle(second, infos);
     sim_start = infos->sim_start_time;
     if (!sim_state(infos))
         return (1);
@@ -68,10 +108,13 @@ int relese_dongles(t_coder *coder)
     second = coder->dongle_second;
     infos = coder->infos;
     sim_start = infos->sim_start_time;
+    first->relese_time = get_time_ms();
     pthread_mutex_unlock(&first->mutex);
+    second->relese_time = get_time_ms();
     pthread_mutex_unlock(&second->mutex);
     return(0);
 }
+
 
 void *coder_routine(void *arg)
 {
@@ -82,16 +125,21 @@ void *coder_routine(void *arg)
     i = 0;
     // printf("---------------------------%d\n", coder->infos->nbr_of_compiles);
     if (coder->id % 2 == 0)
+    {
         smart_sleep((coder->infos->compile_time / 2), coder->infos);
+        // printf("--------------\n");
+    }
     while (i < coder->infos->nbr_of_compiles && sim_state(coder->infos))
     { 
         // printf("coder %d routine sim state -> %d\n", coder->id, coder->infos->simulation_state);
         if (take_dongles(coder))
             break;
         if (compile(coder))
+        {
+            relese_dongles(coder);
             break;
-        if (relese_dongles(coder))
-            break;
+        }
+        relese_dongles(coder);
         if(debug(coder))
             break;
         if (refactor(coder))
@@ -137,6 +185,7 @@ int monitor_task(t_sim *sim)
             {
                 pthread_mutex_lock(&sim->infos->sim_mutex);
                 sim->infos->simulation_state = 0;
+                pthread_cond_broadcast(&sim->infos->cond);
                 pthread_mutex_unlock(&sim->infos->sim_mutex);
                 pthread_mutex_lock(&sim->infos->print_mutex);
                 printf("%lld %d burned out\n", get_time_ms() - sim->infos->sim_start_time, coders[i]->id);

@@ -5,6 +5,7 @@
 #include <string.h>
 #include <unistd.h>
 #include <sys/time.h>
+#include <errno.h>
 
 
 typedef struct  s_infos{
@@ -17,6 +18,7 @@ typedef struct  s_infos{
     int             simulation_state;
     pthread_mutex_t sim_mutex;
     pthread_mutex_t print_mutex;
+    pthread_cond_t  cond;
 } t_infos;
 
 typedef struct s_dongle{
@@ -24,6 +26,8 @@ typedef struct s_dongle{
     long long       last_use;
     pthread_mutex_t mutex;
     pthread_cond_t  cond;
+    int             has_taken;
+    long long       relese_time;
 } t_dongle;
 
 typedef struct  s_coder{
@@ -67,3 +71,4 @@ int         refactor(void *arg);
 int         debug(void *arg);
 void        smart_sleep(int time, t_infos *infos);
 int         sim_state(t_infos *infos);
+void deadline(struct timespec *ts, int time_ms);
