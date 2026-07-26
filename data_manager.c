@@ -35,6 +35,7 @@ t_dongle ** create_dong(int nbr)
         dongles[i] = (t_dongle *)malloc(sizeof(t_dongle));
         dongles[i]->id = i + 1;
         dongles[i]->relese_time = 0;
+        dongles[i]->has_taken = 0;
         pthread_mutex_init(&dongles[i]->mutex, NULL);
         i++;
     }

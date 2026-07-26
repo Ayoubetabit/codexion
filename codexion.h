@@ -21,6 +21,18 @@ typedef struct  s_infos{
     pthread_cond_t  cond;
 } t_infos;
 
+typedef struct s_heap_node
+{
+    t_coder     *coder;
+    int         heap_idx;
+} t_heap_node;
+
+typedef struct s_heap
+{
+    t_heap_node **nodes;
+    int     current_size;
+} t_heap;
+
 typedef struct s_dongle{
     int             id;
     long long       last_use;
@@ -71,4 +83,6 @@ int         refactor(void *arg);
 int         debug(void *arg);
 void        smart_sleep(int time, t_infos *infos);
 int         sim_state(t_infos *infos);
-void deadline(struct timespec *ts, int time_ms);
+void        deadline(struct timespec *ts, int time_ms);
+int         take_dongles(t_coder *coder);
+int         relese_dongles(t_coder *coder);
