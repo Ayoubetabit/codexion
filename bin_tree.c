@@ -29,7 +29,7 @@ int add_node(t_coder *coder, t_heap *heap)
     heap->nodes = NULL;
 }
 
-t_heap pop_node(t_heap_node *node, t_heap *heap)
+void pop_node(t_heap *heap)
 {
-    
+    heap->nodes[0] = heap->nodes[heap->current_size - 1];
 }
