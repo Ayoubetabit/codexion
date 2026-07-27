@@ -1,31 +1,49 @@
 #include "codexion.h"
 
-
-void    swap(t_heap_node * parent, t_heap_node * child)
+void    swap(t_coder * parent, t_coder * child)
 {
-    t_heap_node tmp;
+    t_coder tmp;
 
     tmp = *parent;
     *parent = *child;
     *child = tmp;
 }
 
+int sched_compar(t_coder *el1, t_coder *el2, int sched)
+{
+    long long deadline1;
+    long long deadline2;
+
+    deadline1 = get_time_ms() - el1->last_compile;
+    deadline2 = get_time_ms() - el2->last_compile;
+    if (sched)
+    {
+        if (deadline1 < deadline2)
+            return (1);
+        else
+            return (0);
+    }
+    else
+    {
+        if (el1->heap_idx < el2->heap_idx)
+            return (1);
+        else
+            return (0);
+    }
+}
+
 void    heapify_up(t_heap *heap)
 {
-    t_heap_node     **nodes;
+    t_coder     **nodes;
     int             parent_idx;
     int             child_idx;
-    int             p_val;
-    int             c_val;
 
     nodes = heap->nodes;
     child_idx = heap->current_size - 1;
     parent_idx = (child_idx - 1) / 2;
     while (1)
     {
-        p_val = (get_time_ms() - nodes[parent_idx]->coder->last_compile) * -1;
-        c_val = (get_time_ms() - nodes[child_idx]->coder->last_compile) * -1;
-        if (c_val > p_val)
+        if (sched_compar(nodes[parent_idx], nodes[child_idx], heap->schedular))
         {
             swap(nodes[parent_idx], nodes[child_idx]);
             child_idx = parent_idx;
@@ -38,16 +56,54 @@ void    heapify_up(t_heap *heap)
     }
 }
 
+
+int check_swap(t_heap * heap)
+{
+    t_coder     *parent;
+    t_coder     *child;
+
+    if (heap->current_size < 2)
+        return (0);
+    parent = heap->nodes[0];
+    child = heap->nodes[1];
+    if (heap->current_size < 3)
+    {
+        if (sched_compar(parent, child, heap->schedular))
+        {
+            swap(parent, child);
+            return (0);
+        }
+        else
+            return (0);
+    }
+    else
+    return(1);
+}
+
 void    heapify_down(t_heap *heap)
 {
-    t_heap_node     **nodes;
+    t_coder         **nodes;
     int             parent_idx;
-    int             child_idx;
-    int             p_val;
-    int             c_val;
+    int             fr_child_idx;
+    int             sec_child_idx;
+    int             detected_child;
 
     nodes = heap->nodes;
+    if (!check_swap(heap))
+        return;
     parent_idx = 0;
-    child_idx = 
     while(1)
+    {
+        fr_child_idx = (parent_idx * 2) + 1;
+        sec_child_idx = (parent_idx * 2) + 1;
+        if (sched_compar(nodes[fr_child_idx], nodes[sec_child_idx], heap->schedular))
+            detected_child = fr_child_idx;
+        else if (sched_compar(nodes[sec_child_idx], nodes[fr_child_idx], heap->schedular))
+            detected_child = sec_child_idx;
+        else
+            break;
+        parent_idx = detected_child;
+        if (parent_idx == heap->current_size - 1 || parent_idx == heap->current_size - 2)
+            break;
+    }
 }

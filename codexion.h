@@ -7,6 +7,7 @@
 #include <sys/time.h>
 #include <errno.h>
 
+typedef struct s_coder t_coder;
 
 typedef struct  s_infos{
     int             compile_time;
@@ -19,18 +20,15 @@ typedef struct  s_infos{
     pthread_mutex_t sim_mutex;
     pthread_mutex_t print_mutex;
     pthread_cond_t  cond;
+    int             heap_idx;
 } t_infos;
 
-typedef struct s_heap_node
-{
-    t_coder     *coder;
-    int         heap_idx;
-} t_heap_node;
 
 typedef struct s_heap
 {
-    t_heap_node **nodes;
-    int     current_size;
+    t_coder         **nodes;
+    int             current_size;
+    int             schedular;
 } t_heap;
 
 typedef struct s_dongle{
@@ -40,9 +38,10 @@ typedef struct s_dongle{
     pthread_cond_t  cond;
     int             has_taken;
     long long       relese_time;
+    t_heap          *heap;
 } t_dongle;
 
-typedef struct  s_coder{
+struct  s_coder{
     int             id;
     pthread_t       thread;
     t_dongle        *dongle_first;
@@ -52,7 +51,8 @@ typedef struct  s_coder{
     pthread_mutex_t last_cmp_mutex;
     long long       last_compile;
     int             compiling_times;
-} t_coder;
+    int             heap_idx;
+};
 
 typedef struct s_monitor{
     int         id;
@@ -85,4 +85,7 @@ void        smart_sleep(int time, t_infos *infos);
 int         sim_state(t_infos *infos);
 void        deadline(struct timespec *ts, int time_ms);
 int         take_dongles(t_coder *coder);
-int         relese_dongles(t_coder *coder);
+// int         relese_dongles(t_coder *coder);
+void        heapify_down(t_heap *heap);
+void        heapify_up(t_heap *heap);
+int         add_node(t_coder coder, t_heap *heap, int deadline);

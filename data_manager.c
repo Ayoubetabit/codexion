@@ -21,11 +21,10 @@ t_coder ** create_coders(int nbr, t_dongle **dongles)
         coders[i]->dongle_second = dongles[i];
         i++;
     }
-
     return (coders);
 }
 
-t_dongle ** create_dong(int nbr)
+t_dongle ** create_dongles(int nbr, t_sim * sim)
 {
     t_dongle ** dongles;
 
@@ -36,6 +35,13 @@ t_dongle ** create_dong(int nbr)
         dongles[i]->id = i + 1;
         dongles[i]->relese_time = 0;
         dongles[i]->has_taken = 0;
+        dongles[i]->heap = malloc(sizeof(t_heap));
+        dongles[i]->heap->current_size = 0;
+        dongles[i]->heap->nodes = NULL;
+        if (strcmp(ft_strip(sim->scheduler), "fifo"))
+        dongles[i]->heap->schedular = 0;
+        if (strcmp(ft_strip(sim->scheduler), "edf"))
+        dongles[i]->heap->schedular = 1;
         pthread_mutex_init(&dongles[i]->mutex, NULL);
         i++;
     }
@@ -44,8 +50,6 @@ t_dongle ** create_dong(int nbr)
 
 void fill_data(int argc, char ** argv, t_sim ** simulation)
 {   
-    (*simulation)->dongles = create_dong(ft_atoi(argv[1]));
-    (*simulation)->coders = create_coders(ft_atoi(argv[1]), (*simulation)->dongles);
     (*simulation)->time_burnout = atoi(argv[2]);
     (*simulation)->monitor = malloc(sizeof(t_monitor));
     (*simulation)->infos = malloc(sizeof(t_infos));
@@ -57,6 +61,10 @@ void fill_data(int argc, char ** argv, t_sim ** simulation)
     (*simulation)->infos->simulation_state = 1;
     (*simulation)->scheduler = argv[8];
     (*simulation)->parsed_arguments = argv;
+    printf("====================\n");
+    (*simulation)->dongles = create_dongles(ft_atoi(argv[1]), (*simulation));
+    (*simulation)->coders = create_coders(ft_atoi(argv[1]), (*simulation)->dongles);
+    printf("====================\n");
     pthread_mutex_init(&(*simulation)->infos->sim_mutex, NULL);
     pthread_mutex_init(&(*simulation)->infos->print_mutex, NULL);
 }

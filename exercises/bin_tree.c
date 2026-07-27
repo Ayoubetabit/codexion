@@ -127,6 +127,7 @@ int main()
     t_student   student6;
     t_student   student7;
     t_student   student8;
+    t_student   student9;
 
     bin_tree = malloc(sizeof(t_student *) * 100);
     *bin_tree = NULL;
@@ -138,13 +139,15 @@ int main()
     init_students(&student6,"ss_6", 60);
     init_students(&student7,"ss_7", 95);
     init_students(&student8,"ss_8", 45);
+    init_students(&student9,"ss_9", 5);
 
-    append_mode(bin_tree, &student1, 0);
-    append_mode(bin_tree, &student2, 0);
-    append_mode(bin_tree, &student3, 0);
-    append_mode(bin_tree, &student4, 0);
-    append_mode(bin_tree, &student5, 0);
-    append_mode(bin_tree, &student6, 0);
+    append_mode(bin_tree, &student1, 1);
+    append_mode(bin_tree, &student2, 1);
+    append_mode(bin_tree, &student3, 1);
+    append_mode(bin_tree, &student4, 1);
+    append_mode(bin_tree, &student5, 1);
+    append_mode(bin_tree, &student6, 1);
+    append_mode(bin_tree, &student9, 1);
  
     printf("////////////////\n");
     while(*bin_tree)

@@ -23,7 +23,7 @@ void *coder_routine(void *arg)
 
     coder = arg;
     i = 0;
-    // printf("---------------------------%d\n", coder->infos->nbr_of_compiles);
+    printf("---------------------------%d\n", coder->infos->nbr_of_compiles);
     if (coder->id % 2 == 0)
     {
         smart_sleep((coder->infos->compile_time / 2), coder->infos);
@@ -32,22 +32,23 @@ void *coder_routine(void *arg)
     while (i < coder->infos->nbr_of_compiles && sim_state(coder->infos))
     { 
         // printf("coder %d routine sim state -> %d\n", coder->id, coder->infos->simulation_state);
+        printf("--------------\n");
         if (take_dongles(coder))
             break;
-        if (compile(coder))
-        {
-            relese_dongles(coder);
-            break;
-        }
-        relese_dongles(coder);
-        if(debug(coder))
-            break;
-        if (refactor(coder))
-            break;
-        pthread_mutex_lock(&coder->cmp_times_mutex);
-        coder->compiling_times += 1;
-        pthread_mutex_unlock(&coder->cmp_times_mutex);
-        i++;
+        // if (compile(coder))
+        // {
+        //     relese_dongles(coder);
+        //     break;
+        // }
+        // relese_dongles(coder);
+        // if(debug(coder))
+        //     break;
+        // if (refactor(coder))
+        //     break;
+        // pthread_mutex_lock(&coder->cmp_times_mutex);
+        // coder->compiling_times += 1;
+        // pthread_mutex_unlock(&coder->cmp_times_mutex);
+        // i++;
     }
     return (NULL);
 }
