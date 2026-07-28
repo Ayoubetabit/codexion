@@ -37,7 +37,9 @@ t_dongle ** create_dongles(int nbr, t_sim * sim)
         dongles[i]->has_taken = 0;
         dongles[i]->heap = malloc(sizeof(t_heap));
         dongles[i]->heap->current_size = 0;
-        dongles[i]->heap->nodes = NULL;
+        dongles[i]->heap->capacity = 2;
+        dongles[i]->heap->nodes = malloc(sizeof(t_coder *) * dongles[i]->heap->capacity);
+        dongles[i]->heap->nodes[0] = NULL;
         if (strcmp(ft_strip(sim->scheduler), "fifo"))
         dongles[i]->heap->schedular = 0;
         if (strcmp(ft_strip(sim->scheduler), "edf"))

@@ -82,14 +82,17 @@ int save_dongle(t_dongle *dongle, t_infos *infos)
 //     return (0);
 // }
 
-void    request_dongle(t_dongle * dongle, t_coder *coder)
+int    request_dongle(t_dongle * dongle, t_coder *coder)
 {
-    long long       last_compile;
+    int id;
 
-    last_compile = coder->last_compile;
-    add_node(coder, dongle->heap, last_compile);
-    printf("request_dongle ==> c_id %d c_idx %d\n", dongle->heap->nodes[0]->id, dongle->heap->nodes[0]->heap_idx);
-    printf("last_cpm %lld\n", dongle->heap->nodes[0]->last_compile);
+    pthread_mutex_lock(&dongle->mutex);
+    add_node(coder, dongle);
+    pthread_mutex_unlock(&dongle->mutex);
+    pthread_mutex_lock(&dongle->mutex);
+    id = pick_root(dongle->heap)->id;
+    pthread_mutex_unlock(&dongle->mutex);
+    return (id);
 }
 
 int take_dongle(t_dongle * dongle)
@@ -112,22 +115,10 @@ int take_dongles(t_coder *coder)
 
     first = coder->dongle_first;
     second = coder->dongle_second;
-    printf("***************************\n");
-    request_dongle(first, coder);
-    request_dongle(second, coder);
-    // while(1)
-    // {
-    //     if (take_dongle(first))
-    //     {
-    //         if(take_dongle(second))
-    //             return (1);
-    //         else
-    //             pthread_mutex_unlock(&first->mutex);
-    //     }
-    //     else
-    //         pthread_mutex_unlock(&first->mutex);
-    //     add_node();
-    // }
+    printf("\n\n***************************>\n");
+    printf("--> %d\n", request_dongle(first, coder));
+    printf("--> %d\n", request_dongle(second, coder));
+    printf("<***************************\n\n");
     return (0);
 }
 

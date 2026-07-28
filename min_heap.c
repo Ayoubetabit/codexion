@@ -14,21 +14,19 @@ int sched_compar(t_coder *el1, t_coder *el2, int sched)
     long long deadline1;
     long long deadline2;
 
-    deadline1 = get_time_ms() - el1->last_compile;
-    deadline2 = get_time_ms() - el2->last_compile;
+    deadline1 = (get_time_ms() - el1->last_compile) * -1;
+    deadline2 = (get_time_ms() - el2->last_compile) * -1;
     if (sched)
     {
-        if (deadline1 < deadline2)
-            return (1);
-        else
-            return (0);
+        if (deadline1 != deadline2)
+            return (deadline1 > deadline2);
+        if (el1->compiling_times != el2->compiling_times)
+            return (el1->compiling_times > el2->compiling_times);
+        return (el1->id > el2->id);
     }
     else
     {
-        if (el1->heap_idx < el2->heap_idx)
-            return (1);
-        else
-            return (0);
+        return (el1->heap_idx > el2->heap_idx);
     }
 }
 
@@ -41,6 +39,8 @@ void    heapify_up(t_heap *heap)
     nodes = heap->nodes;
     child_idx = heap->current_size - 1;
     parent_idx = (child_idx - 1) / 2;
+    printf("current size = %d | child_idx = %d | parent_idx = %d \n", heap->current_size, child_idx, parent_idx);
+    // return;
     while (1)
     {
         if (sched_compar(nodes[parent_idx], nodes[child_idx], heap->schedular))

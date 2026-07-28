@@ -29,6 +29,7 @@ typedef struct s_heap
     t_coder         **nodes;
     int             current_size;
     int             schedular;
+    int             capacity;
 } t_heap;
 
 typedef struct s_dongle{
@@ -88,4 +89,5 @@ int         take_dongles(t_coder *coder);
 // int         relese_dongles(t_coder *coder);
 void        heapify_down(t_heap *heap);
 void        heapify_up(t_heap *heap);
-int         add_node(t_coder coder, t_heap *heap, int deadline);
+int         add_node(t_coder *coder, t_dongle *dongle);
+t_coder     *pick_root(t_heap *heap);
