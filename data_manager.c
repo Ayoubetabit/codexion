@@ -63,10 +63,8 @@ void fill_data(int argc, char ** argv, t_sim ** simulation)
     (*simulation)->infos->simulation_state = 1;
     (*simulation)->scheduler = argv[8];
     (*simulation)->parsed_arguments = argv;
-    printf("====================\n");
     (*simulation)->dongles = create_dongles(ft_atoi(argv[1]), (*simulation));
     (*simulation)->coders = create_coders(ft_atoi(argv[1]), (*simulation)->dongles);
-    printf("====================\n");
     pthread_mutex_init(&(*simulation)->infos->sim_mutex, NULL);
     pthread_mutex_init(&(*simulation)->infos->print_mutex, NULL);
 }
