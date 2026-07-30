@@ -31,16 +31,13 @@ void min_to_root(t_student **tree, int len)
     int         child_idx;
 
     child_idx = len - 1;
-    printf("---------------------c|%d\n", child_idx);
     if (child_idx == 0)
         return;
     child = tree[child_idx];
     parent_idx = (child_idx - 1) / 2;
-    printf("---------------------p|%d\n", parent_idx);
     parent = tree[parent_idx];
     while(len)
     {
-        printf("==================\n");
         if (child->note < parent->note)
         {
             swap(child, parent);

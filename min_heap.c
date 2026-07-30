@@ -59,7 +59,7 @@ void    heapify_up(t_heap *heap)
         return;
     child_idx = heap->current_size - 1;
     parent_idx = (child_idx - 1) / 2;
-    printf("current size = %d | child_idx = %d | parent_idx = %d \n", heap->current_size, child_idx, parent_idx);
+    // printf("current size = %d | child_idx = %d | parent_idx = %d \n", heap->current_size, child_idx, parent_idx);
     while (1)
     {
         if (sched_compar(nodes[parent_idx], nodes[child_idx], heap->schedular))
@@ -94,6 +94,10 @@ void    heapify_down(t_heap *heap)
     {
         fr_child_idx = (parent_idx * 2) + 1;
         sec_child_idx = (parent_idx * 2) + 2;
+        if (fr_child_idx >= heap->current_size)
+            break;
+        if (sec_child_idx >= heap->current_size)
+            detected_child = fr_child_idx;
         if (sched_compar(nodes[fr_child_idx], nodes[sec_child_idx], heap->schedular))
             detected_child = fr_child_idx;
         else if (sched_compar(nodes[sec_child_idx], nodes[fr_child_idx], heap->schedular))
@@ -102,7 +106,6 @@ void    heapify_down(t_heap *heap)
             break;
         swap(&heap->nodes[parent_idx], &heap->nodes[detected_child]);
         parent_idx = detected_child;
-        if (parent_idx == heap->current_size - 1 || parent_idx == heap->current_size - 2)
-            break;
     }
 }
+

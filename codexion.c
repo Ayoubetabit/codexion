@@ -23,12 +23,12 @@ void *coder_routine(void *arg)
 
     coder = arg;
     i = 0;
-    // printf("---------------------------%d\n", coder->infos->nbr_of_compiles);
-    // if (coder->id % 2 == 0)
-    // {
-    //     smart_sleep((coder->infos->compile_time / 2), coder->infos);
-    //     // printf("--------------\n");
-    // }
+    // ("---------------------------%d\n", coder->infos->nbr_of_compiles);
+    if (coder->id % 2 == 0)
+    {
+        smart_sleep((coder->infos->compile_time / 2), coder->infos);
+        // printf("--------------\n");
+    }
     while (i < coder->infos->nbr_of_compiles && sim_state(coder->infos))
     { 
         // printf("coder %d routine sim state -> %d\n", coder->id, coder->infos->simulation_state);
@@ -88,7 +88,7 @@ int monitor_task(t_sim *sim)
                 pthread_cond_broadcast(&sim->infos->cond);
                 pthread_mutex_unlock(&sim->infos->sim_mutex);
                 pthread_mutex_lock(&sim->infos->print_mutex);
-                printf("%lld %d burned out\n", get_time_ms() - sim->infos->sim_start_time, coders[i]->id);
+                printf("%lld %d burned out\n\n\n\n", get_time_ms() - sim->infos->sim_start_time, coders[i]->id);
                 pthread_mutex_unlock(&sim->infos->print_mutex);
                 break;
             }

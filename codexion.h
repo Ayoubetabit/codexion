@@ -27,6 +27,7 @@ typedef struct  s_infos{
 typedef struct s_heap
 {
     t_coder         **nodes;
+    pthread_mutex_t mutex;
     int             current_size;
     int             schedular;
     int             capacity;
