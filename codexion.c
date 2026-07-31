@@ -88,6 +88,7 @@ int monitor_task(t_sim *sim)
                 pthread_cond_broadcast(&sim->infos->cond);
                 pthread_mutex_unlock(&sim->infos->sim_mutex);
                 pthread_mutex_lock(&sim->infos->print_mutex);
+                printf("|--->%lld\n\n", time_state);
                 printf("%lld %d burned out\n\n\n\n", get_time_ms() - sim->infos->sim_start_time, coders[i]->id);
                 pthread_mutex_unlock(&sim->infos->print_mutex);
                 break;
@@ -130,9 +131,9 @@ void start_routine(t_sim *sim)
     int i;
     t_coder *coder;
 
-    coder_nbr = ft_atoi(sim->parsed_arguments[1]);
-    
     i = 0;
+    coder_nbr = ft_atoi(sim->parsed_arguments[1]);
+    sim->infos->sim_start_time = get_time_ms();
     while(i < coder_nbr)
     {
         coder = sim->coders[i];
@@ -141,7 +142,6 @@ void start_routine(t_sim *sim)
         i++;
     }
     pthread_create(&sim->monitor->thread, NULL, monitor_routine, sim);
-    sim->infos->sim_start_time = get_time_ms();
     pthread_mutex_lock(&sim->infos->sim_mutex);
     sim->infos->simulation_state = 1;
     pthread_cond_broadcast(&sim->infos->cond);

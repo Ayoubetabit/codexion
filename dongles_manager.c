@@ -7,9 +7,13 @@ int wait_dongle_cooldown(t_dongle *dongle, t_infos *infos)
     struct timespec ts;
     int             ret;
 
+    pthread_mutex_lock(&dongle->mutex);
     if (dongle->relese_time == 0)
+    {
+        pthread_mutex_unlock(&dongle->mutex);
         return (1);
-
+    }
+    pthread_mutex_unlock(&dongle->mutex);
     remaining = infos->dongle_coldown
               - (get_time_ms() - dongle->relese_time);
 
@@ -17,7 +21,6 @@ int wait_dongle_cooldown(t_dongle *dongle, t_infos *infos)
         return (1);
 
     deadline(&ts, remaining);
-
     pthread_mutex_lock(&infos->sim_mutex);
 
     if (infos->simulation_state == 0)
@@ -52,7 +55,6 @@ int request_dongle(t_dongle * dongle, t_coder *coder)
 
     pthread_mutex_lock(&dongle->heap->mutex);
     add_node(coder, dongle);
-    
     id = dongle->heap->nodes[0]->id;
     pthread_mutex_unlock(&dongle->heap->mutex);
     return (id);
@@ -69,7 +71,6 @@ void    lock_dongle(t_dongle *dongle, t_coder *coder)
     pthread_mutex_unlock(&dongle->mutex);
     pthread_mutex_lock(&coder->infos->print_mutex);
     printf("%lld %d has taken a dongle -%d \n", get_time_ms() - sim_start, coder->id, dongle->id);
-    // printf("\t|heap_dongle %d root -> %d\n",dongle->id, dongle->heap->nodes[0]->id);
     pthread_mutex_unlock(&coder->infos->print_mutex);
 }
 
@@ -114,29 +115,39 @@ int     dongle_state(t_dongle *dongle)
 
 int try_claim(t_dongle *d1, t_dongle *d2, t_coder *coder)
 {
-    // always lock in a fixed order (e.g. by dongle id) to avoid deadlock
-    pthread_mutex_lock(&d1->heap->mutex);
-    if (d1->heap->nodes[0]->id != coder->id || dongle_state(d1))
+    t_dongle *first = d1;
+    t_dongle *second = d2;
+
+    if (first->id > second->id)
     {
-        pthread_mutex_unlock(&d1->heap->mutex);
+        t_dongle *tmp = first;
+        first = second;
+        second = tmp;
+    }
+
+    pthread_mutex_lock(&first->heap->mutex);
+    if (first->heap->nodes[0]->id != coder->id || dongle_state(first))
+    {
+        pthread_mutex_unlock(&first->heap->mutex);
         return (0);
     }
-    pthread_mutex_lock(&d2->heap->mutex);
-    if (d2->heap->nodes[0]->id != coder->id || dongle_state(d2))
+    pthread_mutex_lock(&second->heap->mutex);
+    if (second->heap->nodes[0]->id != coder->id || dongle_state(second))
     {
-        pthread_mutex_unlock(&d2->heap->mutex);
-        pthread_mutex_unlock(&d1->heap->mutex);
+        pthread_mutex_unlock(&first->heap->mutex);
+        pthread_mutex_unlock(&second->heap->mutex);
+        
         return (0);
     }
-    lock_dongle(d1, coder);
-    lock_dongle(d2, coder);
-    pick_root(d1->heap);
-    pick_root(d2->heap);
-    pthread_mutex_unlock(&d2->heap->mutex);
-    pthread_mutex_unlock(&d1->heap->mutex);
+    lock_dongle(first, coder);
+    lock_dongle(second, coder);
+    pick_root(first->heap);
+    pick_root(second->heap);
+    pthread_mutex_unlock(&second->heap->mutex);
+    pthread_mutex_unlock(&first->heap->mutex);
+    
     return (1);
 }
-
 
 int take_dongles(t_coder *coder)
 {
