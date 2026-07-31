@@ -62,15 +62,19 @@ typedef struct s_monitor{
 } t_monitor;
 
 typedef struct s_sim{
-    char        **parsed_arguments;
-    char        *scheduler;
-    t_coder     **coders;
-    t_dongle    **dongles;
-    t_monitor   *monitor;
-    t_infos     *infos;
-    int         time_burnout;
+    char                **parsed_arguments;
+    char                *scheduler;
+    t_coder             **coders;
+    t_dongle            **dongles;
+    t_monitor           *monitor;
+    t_infos             *infos;
+    int                 time_burnout;
 } t_sim;
 
+
+// printf("\033[31mError!\033[0m\n");
+// printf("\033[32mSuccess!\033[0m\n");
+// printf("\033[33mWarning!\033[0m\n");
 
 
 int         ft_atoi(char *str);

@@ -40,9 +40,9 @@ t_dongle ** create_dongles(int nbr, t_sim * sim)
         dongles[i]->heap->capacity = 2;
         dongles[i]->heap->nodes = malloc(sizeof(t_coder *) * dongles[i]->heap->capacity);
         dongles[i]->heap->nodes[0] = NULL;
-        if (strcmp(ft_strip(sim->scheduler), "fifo"))
+        if (strcmp(ft_strip(sim->scheduler), "fifo") == 0)
         dongles[i]->heap->schedular = 0;
-        if (strcmp(ft_strip(sim->scheduler), "edf"))
+        if (strcmp(ft_strip(sim->scheduler), "edf") == 0)
         dongles[i]->heap->schedular = 1;
         pthread_mutex_init(&dongles[i]->mutex, NULL);
         i++;
@@ -60,7 +60,6 @@ void fill_data(int argc, char ** argv, t_sim ** simulation)
     (*simulation)->infos->refactor_time = ft_atoi(argv[5]);
     (*simulation)->infos->nbr_of_compiles = ft_atoi(argv[6]);
     (*simulation)->infos->dongle_coldown = ft_atoi(argv[7]);
-    (*simulation)->infos->simulation_state = 1;
     (*simulation)->scheduler = argv[8];
     (*simulation)->parsed_arguments = argv;
     (*simulation)->dongles = create_dongles(ft_atoi(argv[1]), (*simulation));

@@ -59,7 +59,6 @@ void    heapify_up(t_heap *heap)
         return;
     child_idx = heap->current_size - 1;
     parent_idx = (child_idx - 1) / 2;
-    // printf("current size = %d | child_idx = %d | parent_idx = %d \n", heap->current_size, child_idx, parent_idx);
     while (1)
     {
         if (sched_compar(nodes[parent_idx], nodes[child_idx], heap->schedular))

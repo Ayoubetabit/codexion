@@ -3,19 +3,12 @@
 
 int sim_state(t_infos *infos)
 {
+    int     state;
+
     pthread_mutex_lock(&infos->sim_mutex);
-    // if (infos->simulation_state)
-    // {
-    //     pthread_mutex_unlock(&infos->sim_mutex);    
-    //     return (1);
-    // }
-    // else
-    // {
-    //     pthread_mutex_unlock(&infos->sim_mutex);
-    //     return (0);
-    // }
+    state = infos->simulation_state;
     pthread_mutex_unlock(&infos->sim_mutex);
-    return(infos->simulation_state);
+    return(state);
 }
 
 void deadline(struct timespec *ts, int time_ms)
