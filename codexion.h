@@ -57,8 +57,9 @@ struct  s_coder{
 };
 
 typedef struct s_monitor{
-    int         id;
-    pthread_t   thread;
+    int                 id;
+    pthread_t           thread;
+    pthread_cond_t   cond;
 } t_monitor;
 
 typedef struct s_sim{
@@ -89,6 +90,7 @@ int         refactor(void *arg);
 int         debug(void *arg);
 void        smart_sleep(int time, t_infos *infos);
 int         sim_state(t_infos *infos);
+long long   sim_start(t_infos *infos);
 void        deadline(struct timespec *ts, int time_ms);
 int         take_dongles(t_coder *coder);
 void        release_dongles(t_coder *coder);
@@ -97,3 +99,5 @@ void        heapify_down(t_heap *heap);
 void        heapify_up(t_heap *heap);
 int         add_node(t_coder *coder, t_dongle *dongle);
 t_coder     *pick_root(t_heap *heap);
+
+int check_int_max(char *str);

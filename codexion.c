@@ -27,10 +27,12 @@ void *coder_routine(void *arg)
     while (coder->infos->simulation_state == 0)
         pthread_cond_wait(&coder->infos->cond, &coder->infos->sim_mutex);
     pthread_mutex_unlock(&coder->infos->sim_mutex);
-    if (coder->id % 2 == 0 && sim_state(coder->infos))
-    {
-        smart_sleep((coder->infos->compile_time / 2), coder->infos);
-    }
+    pthread_mutex_lock(&coder->last_cmp_mutex);
+    coder->last_compile = get_time_ms();
+    pthread_mutex_unlock(&coder->last_cmp_mutex);
+    // if (coder->id % 2 == 0 && sim_state(coder->infos))
+    //     smart_sleep(1, coder->infos);
+    
     while (i < coder->infos->nbr_of_compiles && sim_state(coder->infos))
     { 
         if (take_dongles(coder))
@@ -81,15 +83,17 @@ int monitor_task(t_sim *sim)
             pthread_mutex_lock(&coders[i]->last_cmp_mutex);
             time_state = get_time_ms() - coders[i]->last_compile;
             pthread_mutex_unlock(&coders[i]->last_cmp_mutex);
+            
             if (time_state >= sim->time_burnout)
             {
+                printf("\t\t|time state %lld\n", time_state);
+                printf("\t\t|time burnout %d\n", sim->time_burnout);
                 pthread_mutex_lock(&sim->infos->sim_mutex);
                 sim->infos->simulation_state = 0;
                 pthread_cond_broadcast(&sim->infos->cond);
                 pthread_mutex_unlock(&sim->infos->sim_mutex);
                 pthread_mutex_lock(&sim->infos->print_mutex);
-                printf("|--->%lld\n\n", time_state);
-                printf("%lld %d burned out\n\n\n\n", get_time_ms() - sim->infos->sim_start_time, coders[i]->id);
+                printf("%lld %d burned out\n\n\n\n", get_time_ms() - sim_start(sim->infos), coders[i]->id);
                 pthread_mutex_unlock(&sim->infos->print_mutex);
                 break;
             }
@@ -113,13 +117,13 @@ void *monitor_routine(void *arg)
     sim = (t_sim *)arg;
     pthread_mutex_lock(&sim->infos->sim_mutex);
     while (sim->infos->simulation_state == 0)
-        pthread_cond_wait(&sim->infos->cond, &sim->infos->sim_mutex);
+        pthread_cond_wait(&sim->monitor->cond, &sim->infos->sim_mutex);
     pthread_mutex_unlock(&sim->infos->sim_mutex);
     while (sim_state(sim->infos))
     {
         if (monitor_task(sim))
             break;
-        usleep(300);
+            usleep(300);
     }
 
     return (NULL);
@@ -133,18 +137,34 @@ void start_routine(t_sim *sim)
 
     i = 0;
     coder_nbr = ft_atoi(sim->parsed_arguments[1]);
-    sim->infos->sim_start_time = get_time_ms();
+    
     while(i < coder_nbr)
     {
         coder = sim->coders[i];
         coder->infos = sim->infos;
-        pthread_create(&coder->thread, NULL, coder_routine, coder);
+        if (pthread_create(&coder->thread, NULL, coder_routine, coder))
+        {
+            pthread_mutex_lock(&sim->infos->sim_mutex);
+            sim->infos->simulation_state = 0;
+            pthread_cond_broadcast(&sim->infos->cond);
+            pthread_cond_broadcast(&sim->monitor->cond);
+            pthread_mutex_unlock(&sim->infos->sim_mutex);
+        }
         i++;
     }
-    pthread_create(&sim->monitor->thread, NULL, monitor_routine, sim);
+    if (pthread_create(&sim->monitor->thread, NULL, monitor_routine, sim))
+    {
+        pthread_mutex_lock(&sim->infos->sim_mutex);
+        sim->infos->simulation_state = 0;
+        pthread_cond_broadcast(&sim->infos->cond);
+        pthread_cond_broadcast(&sim->monitor->cond);
+        pthread_mutex_unlock(&sim->infos->sim_mutex);
+    }
     pthread_mutex_lock(&sim->infos->sim_mutex);
     sim->infos->simulation_state = 1;
+    sim->infos->sim_start_time = get_time_ms();
     pthread_cond_broadcast(&sim->infos->cond);
+    pthread_cond_broadcast(&sim->monitor->cond);
     pthread_mutex_unlock(&sim->infos->sim_mutex);
     pthread_join(sim->monitor->thread, NULL);
     i = 0;

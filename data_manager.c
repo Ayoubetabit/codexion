@@ -5,13 +5,13 @@ t_coder ** create_coders(int nbr, t_dongle **dongles)
 {
     t_coder ** coders;
 
-    coders = (t_coder **)malloc(nbr * sizeof(t_coder *));
+    coders = (t_coder **)malloc((long)nbr * sizeof(t_coder *));
     int i = 0;
     while (i < nbr){
         coders[i]=(t_coder *)malloc(sizeof(t_coder));
         coders[i]->id = i + 1;
-        coders[i]->last_compile = get_time_ms();
         coders[i]->compiling_times = 0;
+        coders[i]->last_compile = get_time_ms();
         pthread_mutex_init(&coders[i]->cmp_times_mutex, NULL);
         pthread_mutex_init(&coders[i]->last_cmp_mutex, NULL);
         if (i == 0)
@@ -28,7 +28,7 @@ t_dongle ** create_dongles(int nbr, t_sim * sim)
 {
     t_dongle ** dongles;
 
-    dongles = (t_dongle **)malloc(nbr * sizeof(t_dongle *));
+    dongles = (t_dongle **)malloc((long)nbr * sizeof(t_dongle *));
     int i = 0;
     while (i < nbr){
         dongles[i] = (t_dongle *)malloc(sizeof(t_dongle));
@@ -38,7 +38,10 @@ t_dongle ** create_dongles(int nbr, t_sim * sim)
         dongles[i]->heap = malloc(sizeof(t_heap));
         dongles[i]->heap->current_size = 0;
         dongles[i]->heap->capacity = 2;
+        pthread_mutex_init(&dongles[i]->mutex, NULL);
+        pthread_cond_init(&dongles[i]->cond, NULL);
         dongles[i]->heap->nodes = malloc(sizeof(t_coder *) * dongles[i]->heap->capacity);
+        pthread_mutex_init(&dongles[i]->heap->mutex, NULL);
         dongles[i]->heap->nodes[0] = NULL;
         if (strcmp(ft_strip(sim->scheduler), "fifo") == 0)
         dongles[i]->heap->schedular = 0;
