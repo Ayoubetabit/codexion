@@ -1,11 +1,23 @@
-#include <stdio.h>
-#include <stdlib.h>
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   codexion.h                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ayoube <ayoube@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/08/01 17:16:30 by ayoube            #+#    #+#             */
+/*   Updated: 2026/08/01 18:48:05 by ayoube           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include <pthread.h>
 #include <stddef.h>
 #include <string.h>
 #include <unistd.h>
 #include <sys/time.h>
 #include <errno.h>
+#include <stdlib.h>
+#include <stdio.h>
 
 typedef struct s_coder t_coder;
 
@@ -99,5 +111,5 @@ void        heapify_down(t_heap *heap);
 void        heapify_up(t_heap *heap);
 int         add_node(t_coder *coder, t_dongle *dongle);
 t_coder     *pick_root(t_heap *heap);
-
+// void wake_all(t_sim *sim);
 int check_int_max(char *str);

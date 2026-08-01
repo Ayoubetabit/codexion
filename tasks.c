@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   tasks.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ayoube <ayoube@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/08/01 17:18:01 by ayoube            #+#    #+#             */
+/*   Updated: 2026/08/01 18:41:27 by ayoube           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "codexion.h"
 
 
@@ -32,7 +44,9 @@ int compile(void *arg)
     res = pthread_cond_timedwait(&infos->cond, &infos->sim_mutex, &ts);
     pthread_mutex_unlock(&infos->sim_mutex);
     if (res == 0)
-    return (1);
+    {
+        return (1);
+    }
     else
     return (0);
 }

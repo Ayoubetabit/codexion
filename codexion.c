@@ -1,4 +1,15 @@
-#include "codexion.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   codexion.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ayoube <ayoube@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/08/01 17:15:59 by ayoube            #+#    #+#             */
+/*   Updated: 2026/08/01 19:04:27 by ayoube           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 
 
     // Time units work in factors of 1,000:
@@ -12,8 +23,7 @@
     // Therefore, 1 second = 1,000,000,000 nanoseconds (1 billion, or 10^9).
 
 
-// #include <errno.h>
-
+#include "codexion.h"
 
 
 void *coder_routine(void *arg)
@@ -86,11 +96,12 @@ int monitor_task(t_sim *sim)
             
             if (time_state >= sim->time_burnout)
             {
-                printf("\t\t|time state %lld\n", time_state);
-                printf("\t\t|time burnout %d\n", sim->time_burnout);
+                // printf("\t\t|time state %lld\n", time_state);
+                // printf("\t\t|time burnout %d\n", sim->time_burnout);
                 pthread_mutex_lock(&sim->infos->sim_mutex);
                 sim->infos->simulation_state = 0;
                 pthread_cond_broadcast(&sim->infos->cond);
+                // wake_all(sim);
                 pthread_mutex_unlock(&sim->infos->sim_mutex);
                 pthread_mutex_lock(&sim->infos->print_mutex);
                 printf("%lld %d burned out\n\n\n\n", get_time_ms() - sim_start(sim->infos), coders[i]->id);
@@ -166,12 +177,16 @@ void start_routine(t_sim *sim)
     pthread_cond_broadcast(&sim->infos->cond);
     pthread_cond_broadcast(&sim->monitor->cond);
     pthread_mutex_unlock(&sim->infos->sim_mutex);
+    // printf("joining monitor\n");
     pthread_join(sim->monitor->thread, NULL);
+    // printf("monitor joined\n");
     i = 0;
     while(i < coder_nbr)
     {
         coder = sim->coders[i];
+        // printf("joining coder %d\n", coder->id);
         pthread_join(coder->thread, NULL);
+        // printf("coder %d joined\n", coder->id);
         i++;
     }
 }

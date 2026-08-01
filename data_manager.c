@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   data_manager.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ayoube <ayoube@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/08/01 17:16:44 by ayoube            #+#    #+#             */
+/*   Updated: 2026/08/01 18:00:47 by ayoube           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "codexion.h"
 
 
@@ -47,7 +59,6 @@ t_dongle ** create_dongles(int nbr, t_sim * sim)
         dongles[i]->heap->schedular = 0;
         if (strcmp(ft_strip(sim->scheduler), "edf") == 0)
         dongles[i]->heap->schedular = 1;
-        pthread_mutex_init(&dongles[i]->mutex, NULL);
         i++;
     }
     return (dongles);
@@ -69,6 +80,8 @@ void fill_data(int argc, char ** argv, t_sim ** simulation)
     (*simulation)->coders = create_coders(ft_atoi(argv[1]), (*simulation)->dongles);
     pthread_mutex_init(&(*simulation)->infos->sim_mutex, NULL);
     pthread_mutex_init(&(*simulation)->infos->print_mutex, NULL);
+    pthread_cond_init(&(*simulation)->infos->cond, NULL);
+    pthread_cond_init(&(*simulation)->monitor->cond, NULL);
 }
 
 void free_data(t_sim *sim)

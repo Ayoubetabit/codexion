@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   dongles_manager.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ayoube <ayoube@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/08/01 17:17:04 by ayoube            #+#    #+#             */
+/*   Updated: 2026/08/01 18:52:07 by ayoube           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "codexion.h"
 
 
@@ -13,9 +25,9 @@ int wait_dongle_cooldown(t_dongle *dongle, t_infos *infos)
         pthread_mutex_unlock(&dongle->mutex);
         return (1);
     }
-    pthread_mutex_unlock(&dongle->mutex);
     remaining = infos->dongle_coldown
               - (get_time_ms() - dongle->relese_time);
+    pthread_mutex_unlock(&dongle->mutex);
 
     if (remaining <= 0)
         return (1);
@@ -139,6 +151,8 @@ int try_claim(t_dongle *d1, t_dongle *d2, t_coder *coder)
         
         return (0);
     }
+    if (!sim_start(coder->infos))
+            return (0);
     lock_dongle(first, coder);
     lock_dongle(second, coder);
     pick_root(first->heap);
@@ -159,7 +173,7 @@ int take_dongles(t_coder *coder)
     if (d1_result == 0 || d2_result == 0)
         return (1);
 
-    while (!try_claim(coder->dongle_first, coder->dongle_second, coder))
+    while (sim_state(coder->infos) && !try_claim(coder->dongle_first, coder->dongle_second, coder))
     {
         if (!sim_state(coder->infos))
             return (1);
@@ -183,11 +197,15 @@ int take_dongles(t_coder *coder)
             pthread_cond_wait(&coder->dongle_first->cond, &coder->dongle_first->mutex);
             pthread_mutex_unlock(&coder->dongle_first->mutex);
         }
+        if (!sim_start(coder->infos))
+            return (1);
 
         if (!wait_dongle_cooldown(coder->dongle_first, coder->infos)
             || !wait_dongle_cooldown(coder->dongle_second, coder->infos))
             return (0);
     }
+    if (!sim_start(coder->infos))
+            return (1);
     return (0);
 }
 
