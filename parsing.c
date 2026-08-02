@@ -6,7 +6,7 @@
 /*   By: ayoube <ayoube@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:17:51 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/01 17:17:54 by ayoube           ###   ########.fr       */
+/*   Updated: 2026/08/02 18:01:19 by ayoube           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int pars_args(int argc, char **argv)
     if (strcmp(ft_strip(argv[8]), "edf") != 0 &&
         strcmp(ft_strip(argv[8]), "fifo") != 0)
     {
-        printf("last argument (scheduler) must be 'edf' or 'fifo'");
+        fprintf(stderr,"last argument (scheduler) must be 'edf' or 'fifo'");
         return (0);
     }
     argc -= 2;
@@ -31,7 +31,7 @@ int pars_args(int argc, char **argv)
     {
         if (is_valid_nbr(argv[argc]) == 0 || check_int_max(argv[argc]))
         {
-            printf("Invalid arguments: %s.\n it must be a positive integer.", argv[argc]);
+            fprintf(stderr,"Invalid argument: %s.\n it must be a positive integer.\n", argv[argc]);
             return (0);
         }
         argc --;

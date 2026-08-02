@@ -6,7 +6,7 @@
 /*   By: ayoube <ayoube@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:15:59 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/01 19:04:27 by ayoube           ###   ########.fr       */
+/*   Updated: 2026/08/02 18:28:11 by ayoube           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,10 +35,7 @@ void *coder_routine(void *arg)
     i = 0;
     pthread_mutex_lock(&coder->infos->sim_mutex);
     while (coder->infos->simulation_state == 0)
-    {
-        printf("||%d||\n", coder->infos->simulation_state);
         pthread_cond_wait(&coder->infos->cond, &coder->infos->sim_mutex);
-    }
     pthread_mutex_unlock(&coder->infos->sim_mutex);
     pthread_mutex_lock(&coder->last_cmp_mutex);
     coder->last_compile = get_time_ms();
@@ -98,12 +95,9 @@ int monitor_task(t_sim *sim)
             
             if (time_state >= sim->time_burnout)
             {
-                // printf("\t\t|time state %lld\n", time_state);
-                // printf("\t\t|time burnout %d\n", sim->time_burnout);
                 pthread_mutex_lock(&sim->infos->sim_mutex);
                 sim->infos->simulation_state = 0;
                 pthread_cond_broadcast(&sim->infos->cond);
-                // wake_all(sim);
                 pthread_mutex_unlock(&sim->infos->sim_mutex);
                 pthread_mutex_lock(&sim->infos->print_mutex);
                 printf("%lld %d burned out\n\n\n\n", get_time_ms() - sim_start(sim->infos), coders[i]->id);
@@ -142,7 +136,7 @@ void *monitor_routine(void *arg)
     return (NULL);
 }
 
-void start_routine(t_sim *sim)
+int start_routine(t_sim *sim)
 {
     int coder_nbr;
     int i;
@@ -168,7 +162,7 @@ void start_routine(t_sim *sim)
                 pthread_join(coder->thread, NULL);
                 i --;
             }
-            return;
+            return (0);
         }
         i++;
     }
@@ -185,7 +179,7 @@ void start_routine(t_sim *sim)
             pthread_join(coder->thread, NULL);
             i++;
         }
-        return;
+        return (0);
     }
     pthread_mutex_lock(&sim->infos->sim_mutex);
     sim->infos->simulation_state = 1;
@@ -193,37 +187,43 @@ void start_routine(t_sim *sim)
     pthread_cond_broadcast(&sim->infos->cond);
     pthread_cond_broadcast(&sim->monitor->cond);
     pthread_mutex_unlock(&sim->infos->sim_mutex);
-    // printf("joining monitor\n");
     pthread_join(sim->monitor->thread, NULL);
-    // printf("monitor joined\n");
     i = 0;
     while(i < coder_nbr)
     {
         coder = sim->coders[i];
-        // printf("joining coder %d\n", coder->id);
         pthread_join(coder->thread, NULL);
-        // printf("coder %d joined\n", coder->id);
         i++;
     }
+    return (1);
 }
 
-void cheack_leaks(void)
-{
-    system("leaks a.out");
-}
 
 int main(int argc, char **argv)
 {
     t_sim * sim;
 
     sim = malloc(sizeof(t_sim));
+    if (!sim)
+    {
+        fprintf(stderr, "Error\n");
+        return (0);
+    }
     if (pars_args(argc, argv) == 0)
-        return (0); 
+        return (0);
     else
     {
-        fill_data(argc, argv, &sim);
+        if (!fill_data(argc, argv, &sim))
+        {
+            fprintf(stderr, "Error\n");
+            return (0);
+        }
     }
-    start_routine(sim);
+    if(!start_routine(sim))
+    {
+            fprintf(stderr, "Error\n");
+            return (0);
+    }
     free_data(sim);
     // atexit(cheack_leaks);
 }

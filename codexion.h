@@ -6,7 +6,7 @@
 /*   By: ayoube <ayoube@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:16:30 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/01 18:48:05 by ayoube           ###   ########.fr       */
+/*   Updated: 2026/08/02 18:16:59 by ayoube           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,7 +93,7 @@ typedef struct s_sim{
 int         ft_atoi(char *str);
 char        *ft_strip(char *str);
 int         is_valid_nbr(char *nbr);
-void        fill_data(int argc, char ** argv, t_sim ** simulation);
+int         fill_data(int argc, char ** argv, t_sim ** simulation);
 void        free_data(t_sim *sim);
 long long	get_time_ms(void);
 int         pars_args(int argc, char **argv);
