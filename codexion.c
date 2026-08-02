@@ -35,15 +35,17 @@ void *coder_routine(void *arg)
     i = 0;
     pthread_mutex_lock(&coder->infos->sim_mutex);
     while (coder->infos->simulation_state == 0)
+    {
+        printf("||%d||\n", coder->infos->simulation_state);
         pthread_cond_wait(&coder->infos->cond, &coder->infos->sim_mutex);
+    }
     pthread_mutex_unlock(&coder->infos->sim_mutex);
     pthread_mutex_lock(&coder->last_cmp_mutex);
     coder->last_compile = get_time_ms();
     pthread_mutex_unlock(&coder->last_cmp_mutex);
-    // if (coder->id % 2 == 0 && sim_state(coder->infos))
-    //     smart_sleep(1, coder->infos);
-    
-    while (i < coder->infos->nbr_of_compiles && sim_state(coder->infos))
+    if (coder->id % 2 == 0 && sim_state(coder->infos) == 1)
+        smart_sleep(1, coder->infos);
+    while (i < coder->infos->nbr_of_compiles && sim_state(coder->infos) == 1)
     { 
         if (take_dongles(coder))
             break;
@@ -156,20 +158,34 @@ void start_routine(t_sim *sim)
         if (pthread_create(&coder->thread, NULL, coder_routine, coder))
         {
             pthread_mutex_lock(&sim->infos->sim_mutex);
-            sim->infos->simulation_state = 0;
+            sim->infos->simulation_state = 2;
             pthread_cond_broadcast(&sim->infos->cond);
-            pthread_cond_broadcast(&sim->monitor->cond);
             pthread_mutex_unlock(&sim->infos->sim_mutex);
+            i--;
+            while (i >= 0)
+            {
+                coder = sim->coders[i];
+                pthread_join(coder->thread, NULL);
+                i --;
+            }
+            return;
         }
         i++;
     }
     if (pthread_create(&sim->monitor->thread, NULL, monitor_routine, sim))
     {
         pthread_mutex_lock(&sim->infos->sim_mutex);
-        sim->infos->simulation_state = 0;
+        sim->infos->simulation_state = 2;
         pthread_cond_broadcast(&sim->infos->cond);
-        pthread_cond_broadcast(&sim->monitor->cond);
         pthread_mutex_unlock(&sim->infos->sim_mutex);
+        i = 0;
+        while(i < coder_nbr)
+        {
+            coder = sim->coders[i];
+            pthread_join(coder->thread, NULL);
+            i++;
+        }
+        return;
     }
     pthread_mutex_lock(&sim->infos->sim_mutex);
     sim->infos->simulation_state = 1;

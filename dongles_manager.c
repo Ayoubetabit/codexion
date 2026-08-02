@@ -18,16 +18,18 @@ int wait_dongle_cooldown(t_dongle *dongle, t_infos *infos)
     long long       remaining;
     struct timespec ts;
     int             ret;
+    long long       time_release;
 
     pthread_mutex_lock(&dongle->mutex);
-    if (dongle->relese_time == 0)
+    time_release  = dongle->relese_time;
+    pthread_mutex_unlock(&dongle->mutex);
+    if (time_release == 0)
     {
-        pthread_mutex_unlock(&dongle->mutex);
+        
         return (1);
     }
     remaining = infos->dongle_coldown
-              - (get_time_ms() - dongle->relese_time);
-    pthread_mutex_unlock(&dongle->mutex);
+              - (get_time_ms() - time_release);
 
     if (remaining <= 0)
         return (1);
