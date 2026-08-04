@@ -95,7 +95,7 @@ long long	get_time_ms(void)
 void smart_sleep(int time, t_infos *infos)
 {
     long long start = get_time_ms();
-    while(get_time_ms() - start < time && infos->simulation_state)
+    while(get_time_ms() - start < time && sim_state(infos))
     {
         usleep(50);
     }

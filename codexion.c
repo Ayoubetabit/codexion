@@ -44,17 +44,17 @@ void *coder_routine(void *arg)
         smart_sleep(1, coder->infos);
     while (i < coder->infos->nbr_of_compiles && sim_state(coder->infos) == 1)
     { 
-        if (take_dongles(coder))
+        if (!take_dongles(coder))
             break;
-        if (compile(coder))
+        if (!compile(coder))
         {
             release_dongles(coder);
             break;
         }
         release_dongles(coder);
-        if(debug(coder))
+        if(!debug(coder))
             break;
-        if (refactor(coder))
+        if (!refactor(coder))
             break;
         pthread_mutex_lock(&coder->cmp_times_mutex);
         coder->compiling_times += 1;
@@ -106,7 +106,7 @@ int monitor_task(t_sim *sim)
             }
         }
         i ++;
-    }   
+    }
     if (l == atoi(sim->parsed_arguments[1]))
     {
         pthread_mutex_lock(&sim->infos->sim_mutex);
@@ -130,7 +130,7 @@ void *monitor_routine(void *arg)
     {
         if (monitor_task(sim))
             break;
-            usleep(300);
+        usleep(300);
     }
 
     return (NULL);

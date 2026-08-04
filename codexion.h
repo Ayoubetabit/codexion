@@ -111,5 +111,4 @@ void        heapify_down(t_heap *heap);
 void        heapify_up(t_heap *heap);
 int         add_node(t_coder *coder, t_dongle *dongle);
 t_coder     *pick_root(t_heap *heap);
-// void wake_all(t_sim *sim);
 int check_int_max(char *str);

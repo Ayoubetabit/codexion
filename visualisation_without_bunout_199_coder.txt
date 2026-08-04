@@ -1,0 +1,2200 @@
+➜  codexion git:(main) ✗ valgrind --tool=helgrind ./a.out 199 30550 100 20 20 2 600 edf
+==427437== Helgrind, a thread error detector
+==427437== Copyright (C) 2007-2017, and GNU GPL'd, by OpenWorks LLP et al.
+==427437== Using Valgrind-3.18.1 and LibVEX; rerun with -h for copyright info
+==427437== Command: ./a.out 199 30550 100 20 20 2 600 edf
+==427437== 
+31 197 has taken a dongle -196 
+63 197 has taken a dongle -197 
+64 197 is compiling
+67 3 has taken a dongle -2 
+67 3 has taken a dongle -3 
+68 3 is compiling
+71 5 has taken a dongle -4 
+72 5 has taken a dongle -5 
+72 5 is compiling
+94 1 has taken a dongle -1 
+95 1 has taken a dongle -199 
+96 1 is compiling
+98 11 has taken a dongle -10 
+98 11 has taken a dongle -11 
+99 11 is compiling
+104 25 has taken a dongle -24 
+104 25 has taken a dongle -25 
+104 25 is compiling
+105 9 has taken a dongle -8 
+105 9 has taken a dongle -9 
+106 9 is compiling
+136 37 has taken a dongle -36 
+136 37 has taken a dongle -37 
+136 37 is compiling
+137 19 has taken a dongle -18 
+138 19 has taken a dongle -19 
+138 19 is compiling
+138 23 has taken a dongle -22 
+138 23 has taken a dongle -23 
+139 23 is compiling
+140 15 has taken a dongle -14 
+140 15 has taken a dongle -15 
+143 15 is compiling
+147 17 has taken a dongle -16 
+147 17 has taken a dongle -17 
+148 17 is compiling
+175 43 has taken a dongle -42 
+175 43 has taken a dongle -43 
+175 43 is compiling
+178 197 is debugging
+180 5 is debugging
+182 21 has taken a dongle -20 
+183 21 has taken a dongle -21 
+183 21 is compiling
+184 28 has taken a dongle -27 
+185 28 has taken a dongle -28 
+231 28 is compiling
+232 1 is debugging
+233 25 is debugging
+237 47 has taken a dongle -46 
+237 47 has taken a dongle -47 
+237 47 is compiling
+238 197 is refactoring
+241 9 is debugging
+243 37 is debugging
+244 15 is debugging
+244 5 is refactoring
+267 55 has taken a dongle -54 
+277 55 has taken a dongle -55 
+283 55 is compiling
+333 95 has taken a dongle -94 
+333 95 has taken a dongle -95 
+333 95 is compiling
+334 81 has taken a dongle -80 
+335 81 has taken a dongle -81 
+335 81 is compiling
+336 83 has taken a dongle -82 
+336 83 has taken a dongle -83 
+337 83 is compiling
+338 99 has taken a dongle -98 
+338 99 has taken a dongle -99 
+339 99 is compiling
+366 89 has taken a dongle -88 
+366 89 has taken a dongle -89 
+366 89 is compiling
+368 105 has taken a dongle -104 
+368 105 has taken a dongle -105 
+369 105 is compiling
+370 93 has taken a dongle -92 
+370 93 has taken a dongle -93 
+371 93 is compiling
+374 97 has taken a dongle -96 
+374 97 has taken a dongle -97 
+375 97 is compiling
+382 47 is debugging
+454 115 has taken a dongle -114 
+455 115 has taken a dongle -115 
+455 115 is compiling
+456 91 has taken a dongle -90 
+456 91 has taken a dongle -91 
+457 91 is compiling
+457 28 is debugging
+459 63 has taken a dongle -62 
+459 63 has taken a dongle -63 
+459 63 is compiling
+461 110 has taken a dongle -109 
+462 110 has taken a dongle -110 
+462 110 is compiling
+466 113 has taken a dongle -112 
+466 113 has taken a dongle -113 
+466 113 is compiling
+467 55 is debugging
+468 81 is debugging
+493 127 has taken a dongle -126 
+508 127 has taken a dongle -127 
+508 127 is compiling
+509 145 has taken a dongle -144 
+509 145 has taken a dongle -145 
+510 145 is compiling
+511 143 has taken a dongle -142 
+511 143 has taken a dongle -143 
+540 143 is compiling
+541 131 has taken a dongle -130 
+541 131 has taken a dongle -131 
+542 131 is compiling
+544 175 has taken a dongle -174 
+544 175 has taken a dongle -175 
+545 175 is compiling
+547 181 has taken a dongle -180 
+548 181 has taken a dongle -181 
+548 181 is compiling
+549 184 has taken a dongle -183 
+549 184 has taken a dongle -184 
+550 184 is compiling
+554 163 has taken a dongle -162 
+554 163 has taken a dongle -163 
+555 163 is compiling
+556 189 has taken a dongle -188 
+557 189 has taken a dongle -189 
+557 189 is compiling
+558 97 is debugging
+612 110 is debugging
+616 113 is debugging
+630 115 is debugging
+631 145 is debugging
+632 51 has taken a dongle -50 
+632 51 has taken a dongle -51 
+633 51 is compiling
+636 127 is debugging
+637 97 is refactoring
+645 110 is refactoring
+668 184 is debugging
+668 189 is debugging
+670 181 is debugging
+671 163 is debugging
+703 175 is debugging
+705 19 is debugging
+706 189 is refactoring
+706 11 is debugging
+709 184 is refactoring
+729 115 is refactoring
+761 163 is refactoring
+762 37 is refactoring
+783 145 is refactoring
+784 65 has taken a dongle -64 
+784 65 has taken a dongle -65 
+784 65 is compiling
+785 19 is refactoring
+785 61 has taken a dongle -60 
+786 61 has taken a dongle -61 
+786 61 is compiling
+787 6 has taken a dongle -5 
+788 6 has taken a dongle -6 
+788 6 is compiling
+789 198 has taken a dongle -197 
+789 198 has taken a dongle -198 
+789 198 is compiling
+791 4 has taken a dongle -3 
+791 4 has taken a dongle -4 
+791 4 is compiling
+792 23 is debugging
+793 51 is debugging
+793 1 is refactoring
+794 43 is debugging
+829 25 is refactoring
+830 23 is refactoring
+854 73 has taken a dongle -72 
+854 73 has taken a dongle -73 
+855 73 is compiling
+856 2 has taken a dongle -1 
+857 2 has taken a dongle -2 
+857 2 is compiling
+859 38 has taken a dongle -37 
+859 38 has taken a dongle -38 
+859 38 is compiling
+861 40 has taken a dongle -39 
+861 40 has taken a dongle -40 
+862 40 is compiling
+864 51 is refactoring
+865 24 has taken a dongle -23 
+865 24 has taken a dongle -24 
+866 24 is compiling
+868 43 is refactoring
+868 53 has taken a dongle -52 
+870 53 has taken a dongle -53 
+872 53 is compiling
+873 12 has taken a dongle -11 
+873 12 has taken a dongle -12 
+883 12 is compiling
+885 10 has taken a dongle -9 
+885 10 has taken a dongle -10 
+886 10 is compiling
+886 44 has taken a dongle -43 
+887 44 has taken a dongle -44 
+888 44 is compiling
+890 65 is debugging
+892 42 has taken a dongle -41 
+892 42 has taken a dongle -42 
+892 42 is compiling
+893 6 is debugging
+895 4 is debugging
+896 18 has taken a dongle -17 
+897 18 has taken a dongle -18 
+897 18 is compiling
+898 198 is debugging
+920 79 has taken a dongle -78 
+920 79 has taken a dongle -79 
+921 79 is compiling
+921 4 is refactoring
+922 61 is debugging
+923 16 has taken a dongle -15 
+923 16 has taken a dongle -16 
+924 16 is compiling
+924 6 is refactoring
+955 65 is refactoring
+978 198 is refactoring
+979 40 is debugging
+1003 12 is debugging
+1004 18 is debugging
+1005 24 is debugging
+1005 67 has taken a dongle -66 
+1005 67 has taken a dongle -67 
+1006 67 is compiling
+1018 53 is debugging
+1045 16 is debugging
+1068 53 is refactoring
+1104 16 is refactoring
+1104 85 has taken a dongle -84 
+1104 85 has taken a dongle -85 
+1105 85 is compiling
+1124 82 has taken a dongle -81 
+1124 82 has taken a dongle -82 
+1125 82 is compiling
+1126 67 is debugging
+1126 106 has taken a dongle -105 
+1127 106 has taken a dongle -106 
+1127 106 is compiling
+1128 75 has taken a dongle -74 
+1128 75 has taken a dongle -75 
+1160 75 is compiling
+1161 92 has taken a dongle -91 
+1162 92 has taken a dongle -92 
+1162 92 is compiling
+1180 98 has taken a dongle -97 
+1181 98 has taken a dongle -98 
+1181 98 is compiling
+1182 94 has taken a dongle -93 
+1183 94 has taken a dongle -94 
+1183 94 is compiling
+1203 67 is refactoring
+1203 77 has taken a dongle -76 
+1205 77 has taken a dongle -77 
+1205 77 is compiling
+1206 3 is debugging
+1236 108 has taken a dongle -107 
+1236 108 has taken a dongle -108 
+1237 90 has taken a dongle -89 
+1237 90 has taken a dongle -90 
+1238 90 is compiling
+1238 82 is debugging
+1258 85 is debugging
+1261 111 has taken a dongle -110 
+1261 111 has taken a dongle -111 
+1262 111 is compiling
+1264 3 is refactoring
+1265 145 has taken a dongle -144 
+1266 145 has taken a dongle -145 
+1266 145 is compiling
+1267 82 is refactoring
+1268 114 has taken a dongle -113 
+1269 114 has taken a dongle -114 
+1269 114 is compiling
+1270 75 is debugging
+1270 120 has taken a dongle -119 
+1270 120 has taken a dongle -120 
+1271 120 is compiling
+1272 132 has taken a dongle -131 
+1272 132 has taken a dongle -132 
+1272 132 is compiling
+1273 128 has taken a dongle -127 
+1273 128 has taken a dongle -128 
+1274 128 is compiling
+1276 180 has taken a dongle -179 
+1276 180 has taken a dongle -180 
+1276 180 is compiling
+1277 62 has taken a dongle -61 
+1277 62 has taken a dongle -62 
+1277 62 is compiling
+1278 108 is compiling
+1280 188 has taken a dongle -187 
+1280 188 has taken a dongle -188 
+1281 188 is compiling
+1284 182 has taken a dongle -181 
+1284 182 has taken a dongle -182 
+1285 182 is compiling
+1328 75 is refactoring
+1330 174 has taken a dongle -173 
+1330 174 has taken a dongle -174 
+1330 174 is compiling
+1332 77 is debugging
+1332 106 is debugging
+1351 101 has taken a dongle -100 
+1352 101 has taken a dongle -101 
+1387 106 is refactoring
+1388 111 is debugging
+1389 128 is debugging
+1390 188 is debugging
+1390 139 has taken a dongle -138 
+1390 139 has taken a dongle -139 
+1391 139 is compiling
+1392 180 is debugging
+1393 108 is debugging
+1394 125 has taken a dongle -124 
+1394 125 has taken a dongle -125 
+1395 120 is debugging
+1396 50 has taken a dongle -49 
+1396 50 has taken a dongle -50 
+1397 50 is compiling
+1397 101 is compiling
+1398 89 is debugging
+1399 62 is debugging
+1401 83 is debugging
+1404 125 is compiling
+1405 105 is debugging
+1406 145 is debugging
+1426 28 is refactoring
+1428 128 is refactoring
+1428 108 is refactoring
+1429 62 is refactoring
+1429 145 is refactoring
+1430 132 is debugging
+1431 182 is debugging
+1431 120 is refactoring
+1431 105 is refactoring
+1451 132 is refactoring
+coder 145 EXIT
+1473 182 is refactoring
+1474 147 has taken a dongle -146 
+1475 147 has taken a dongle -147 
+1475 147 is compiling
+1477 117 has taken a dongle -116 
+1478 117 has taken a dongle -117 
+1478 117 is compiling
+1503 64 has taken a dongle -63 
+1504 64 has taken a dongle -64 
+1505 64 is compiling
+1506 197 has taken a dongle -196 
+1507 197 has taken a dongle -197 
+1507 197 is compiling
+1508 149 has taken a dongle -148 
+1508 149 has taken a dongle -149 
+1508 149 is compiling
+1509 139 is debugging
+1510 125 is debugging
+1525 101 is debugging
+1529 7 has taken a dongle -6 
+1530 7 has taken a dongle -7 
+1530 7 is compiling
+1532 5 has taken a dongle -4 
+1532 5 has taken a dongle -5 
+1533 5 is compiling
+1536 139 is refactoring
+1537 60 has taken a dongle -59 
+1538 60 has taken a dongle -60 
+1538 60 is compiling
+1541 199 has taken a dongle -198 
+1541 199 has taken a dongle -199 
+1542 199 is compiling
+1563 123 has taken a dongle -122 
+1563 123 has taken a dongle -123 
+1564 123 is compiling
+1565 101 is refactoring
+1566 50 is debugging
+1567 152 has taken a dongle -151 
+1567 152 has taken a dongle -152 
+1568 152 is compiling
+1569 125 is refactoring
+1592 147 is debugging
+1608 50 is refactoring
+1627 117 is debugging
+1628 39 has taken a dongle -38 
+1628 39 has taken a dongle -39 
+1629 39 is compiling
+1630 25 has taken a dongle -24 
+1654 25 has taken a dongle -25 
+1655 25 is compiling
+1656 149 is debugging
+1657 41 has taken a dongle -40 
+1658 41 has taken a dongle -41 
+1658 41 is compiling
+1659 199 is debugging
+1660 1 has taken a dongle -1 
+1660 1 has taken a dongle -199 
+1660 1 is compiling
+1662 19 has taken a dongle -18 
+1663 19 has taken a dongle -19 
+1663 19 is compiling
+1664 157 has taken a dongle -156 
+1669 157 has taken a dongle -157 
+1669 157 is compiling
+1670 60 is debugging
+1703 13 has taken a dongle -12 
+1704 13 has taken a dongle -13 
+1704 13 is compiling
+1706 45 has taken a dongle -44 
+1706 45 has taken a dongle -45 
+1707 45 is compiling
+1707 149 is refactoring
+1728 152 is debugging
+1729 123 is debugging
+1768 60 is refactoring
+1768 152 is refactoring
+1769 1 is debugging
+1790 39 is debugging
+1791 25 is debugging
+1792 157 is debugging
+1793 117 is refactoring
+1813 93 is debugging
+1815 41 is debugging
+1815 39 is refactoring
+1847 13 is debugging
+1848 45 is debugging
+1870 13 is refactoring
+1871 74 has taken a dongle -73 
+1872 74 has taken a dongle -74 
+1872 74 is compiling
+1873 82 has taken a dongle -81 
+1874 82 has taken a dongle -82 
+1874 82 is compiling
+1875 35 has taken a dongle -34 
+1876 35 has taken a dongle -35 
+1876 35 is compiling
+1877 84 has taken a dongle -83 
+1878 84 has taken a dongle -84 
+1879 84 is compiling
+1879 169 has taken a dongle -168 
+1880 169 has taken a dongle -169 
+1936 169 is compiling
+1954 191 has taken a dongle -190 
+1954 191 has taken a dongle -191 
+1955 191 is compiling
+1955 195 has taken a dongle -194 
+1956 195 has taken a dongle -195 
+1956 195 is compiling
+1957 171 has taken a dongle -170 
+1957 171 has taken a dongle -171 
+1957 171 is compiling
+1958 33 has taken a dongle -32 
+1958 33 has taken a dongle -33 
+1959 33 is compiling
+1960 105 has taken a dongle -104 
+1961 105 has taken a dongle -105 
+1961 105 is compiling
+1993 178 has taken a dongle -177 
+1994 178 has taken a dongle -178 
+1995 178 is compiling
+1996 82 is debugging
+1997 110 has taken a dongle -109 
+1998 110 has taken a dongle -110 
+1998 110 is compiling
+2018 107 has taken a dongle -106 
+2018 107 has taken a dongle -107 
+2019 107 is compiling
+2021 35 is debugging
+2024 144 has taken a dongle -143 
+2025 144 has taken a dongle -144 
+2025 144 is compiling
+2026 47 is refactoring
+2027 121 has taken a dongle -120 
+2028 121 has taken a dongle -121 
+2028 121 is compiling
+2029 62 has taken a dongle -61 
+2030 62 has taken a dongle -62 
+2030 62 is compiling
+2031 161 has taken a dongle -160 
+2032 161 has taken a dongle -161 
+2032 161 is compiling
+2069 95 is debugging
+2119 171 is debugging
+2120 110 is debugging
+2121 126 has taken a dongle -125 
+2121 126 has taken a dongle -126 
+2122 126 is compiling
+2123 165 has taken a dongle -164 
+2123 165 has taken a dongle -165 
+2123 165 is compiling
+2161 95 is refactoring
+2163 193 has taken a dongle -192 
+2163 193 has taken a dongle -193 
+2164 193 is compiling
+2167 124 has taken a dongle -123 
+2167 124 has taken a dongle -124 
+2168 124 is compiling
+2168 100 has taken a dongle -99 
+2169 100 has taken a dongle -100 
+2169 100 is compiling
+2170 62 is debugging
+2171 171 is refactoring
+2171 91 is debugging
+2172 63 is debugging
+2173 161 is debugging
+2195 169 is debugging
+2195 143 is debugging
+2199 63 is refactoring
+2236 113 is refactoring
+2237 91 is refactoring
+2237 31 has taken a dongle -30 
+2237 31 has taken a dongle -31 
+2238 126 is debugging
+2239 148 has taken a dongle -147 
+2240 148 has taken a dongle -148 
+2240 148 is compiling
+2241 62 is refactoring
+2242 161 is refactoring
+2242 131 is debugging
+2266 121 is debugging
+2267 55 is refactoring
+2268 143 is refactoring
+2268 127 is refactoring
+2269 118 has taken a dongle -117 
+2271 118 has taken a dongle -118 
+2272 118 is compiling
+2274 91 has taken a dongle -90 
+2274 91 has taken a dongle -91 
+2275 91 is compiling
+2276 193 is debugging
+2277 110 is refactoring
+2288 198 has taken a dongle -197 
+2291 198 has taken a dongle -198 
+2291 198 is compiling
+2292 17 is debugging
+2324 9 is refactoring
+coder 110 EXIT
+2326 61 is refactoring
+2327 193 is refactoring
+2327 21 is debugging
+2327 17 is refactoring
+2351 48 has taken a dongle -47 
+2352 48 has taken a dongle -48 
+2353 48 is compiling
+2354 9 has taken a dongle -8 
+2354 9 has taken a dongle -9 
+2355 9 is compiling
+2408 122 has taken a dongle -121 
+2409 122 has taken a dongle -122 
+2409 122 is compiling
+2410 91 is debugging
+2411 39 has taken a dongle -38 
+2411 39 has taken a dongle -39 
+2412 39 is compiling
+2431 21 is refactoring
+2473 14 has taken a dongle -13 
+2473 14 has taken a dongle -14 
+2473 14 is compiling
+2474 38 is debugging
+2475 198 is debugging
+2476 48 is debugging
+2477 91 is refactoring
+2477 9 is debugging
+2478 6 has taken a dongle -5 
+2479 6 has taken a dongle -6 
+2479 6 is compiling
+2480 10 is debugging
+2480 73 is debugging
+2500 69 has taken a dongle -68 
+2501 69 has taken a dongle -69 
+2502 69 is compiling
+2502 71 has taken a dongle -70 
+2503 71 has taken a dongle -71 
+2503 71 is compiling
+2504 38 is refactoring
+coder 91 EXIT
+2542 79 is debugging
+2543 44 is debugging
+2546 39 is debugging
+2546 10 is refactoring
+2548 48 is refactoring
+2549 122 is debugging
+2550 73 is refactoring
+2551 24 is refactoring
+2551 198 is refactoring
+2572 2 is debugging
+2573 79 is refactoring
+2608 39 is refactoring
+2632 15 is refactoring
+2635 2 is refactoring
+2637 34 has taken a dongle -33 
+2638 34 has taken a dongle -34 
+2638 34 is compiling
+2639 80 has taken a dongle -79 
+2639 80 has taken a dongle -80 
+2640 80 is compiling
+2640 54 has taken a dongle -53 
+2640 54 has taken a dongle -54 
+2641 54 is compiling
+2641 56 has taken a dongle -55 
+2642 56 has taken a dongle -56 
+2642 56 is compiling
+2643 87 has taken a dongle -86 
+2643 87 has taken a dongle -87 
+2644 87 is compiling
+2644 96 has taken a dongle -95 
+2644 96 has taken a dongle -96 
+2645 96 is compiling
+2645 130 has taken a dongle -129 
+2645 130 has taken a dongle -130 
+2646 130 is compiling
+2666 92 is debugging
+2702 85 is refactoring
+2727 190 has taken a dongle -189 
+2728 190 has taken a dongle -190 
+2729 190 is compiling
+2771 34 is debugging
+2772 56 is debugging
+2773 63 has taken a dongle -62 
+2774 63 has taken a dongle -63 
+2774 63 is compiling
+2775 54 is debugging
+2776 96 is debugging
+2779 170 has taken a dongle -169 
+2780 170 has taken a dongle -170 
+2780 170 is compiling
+2783 130 is debugging
+2784 80 is debugging
+2785 61 has taken a dongle -60 
+2786 61 has taken a dongle -61 
+2786 61 is compiling
+2787 87 is debugging
+2788 94 is debugging
+2790 135 has taken a dongle -134 
+2791 135 has taken a dongle -135 
+2792 135 is compiling
+2792 98 is debugging
+2795 56 is refactoring
+2814 176 has taken a dongle -175 
+2815 176 has taken a dongle -176 
+2815 176 is compiling
+2816 130 is refactoring
+2817 94 is refactoring
+2818 90 is debugging
+2820 34 is refactoring
+2821 96 is refactoring
+2821 80 is refactoring
+2855 77 is refactoring
+2859 90 is refactoring
+2859 137 has taken a dongle -136 
+2860 137 has taken a dongle -137 
+2880 87 is refactoring
+2882 137 is compiling
+2886 192 has taken a dongle -191 
+2887 192 has taken a dongle -192 
+2887 192 is compiling
+2889 111 is refactoring
+2889 114 is debugging
+2890 127 has taken a dongle -126 
+2891 127 has taken a dongle -127 
+2891 127 is compiling
+2892 164 has taken a dongle -163 
+2892 164 has taken a dongle -164 
+2893 164 is compiling
+2927 190 is debugging
+2927 61 is debugging
+2929 176 is debugging
+2951 81 is refactoring
+2976 114 is refactoring
+2977 190 is refactoring
+3012 28 has taken a dongle -27 
+3013 28 has taken a dongle -28 
+3013 28 is compiling
+3014 192 is debugging
+3015 90 has taken a dongle -89 
+3016 90 has taken a dongle -90 
+3016 90 is compiling
+3017 137 is debugging
+3039 176 is refactoring
+3065 127 is debugging
+3066 83 is refactoring
+3068 174 is debugging
+3105 49 has taken a dongle -48 
+3105 49 has taken a dongle -49 
+3106 49 is compiling
+3107 83 has taken a dongle -82 
+3108 83 has taken a dongle -83 
+3108 83 is compiling
+3109 10 has taken a dongle -9 
+3109 10 has taken a dongle -10 
+3110 10 is compiling
+3110 89 is refactoring
+3111 8 has taken a dongle -7 
+3111 8 has taken a dongle -8 
+3112 8 is compiling
+3113 47 has taken a dongle -46 
+3114 47 has taken a dongle -47 
+3114 47 is compiling
+3115 28 is debugging
+3136 155 has taken a dongle -154 
+3137 155 has taken a dongle -155 
+3137 155 is compiling
+3138 127 is refactoring
+3139 174 is refactoring
+3177 64 is debugging
+coder 127 EXIT
+3179 90 is debugging
+3179 28 is refactoring
+3201 64 is refactoring
+3201 90 is refactoring
+3201 103 has taken a dongle -102 
+3202 103 has taken a dongle -103 
+3225 13 has taken a dongle -12 
+3225 13 has taken a dongle -13 
+3226 13 is compiling
+3227 83 is debugging
+3228 72 has taken a dongle -71 
+3229 72 has taken a dongle -72 
+3229 72 is compiling
+coder 28 EXIT
+3246 68 has taken a dongle -67 
+3272 68 has taken a dongle -68 
+3273 68 is compiling
+3294 37 has taken a dongle -36 
+3294 37 has taken a dongle -37 
+3295 37 is compiling
+3329 13 is debugging
+3401 5 is debugging
+3409 86 has taken a dongle -85 
+3410 86 has taken a dongle -86 
+3410 86 is compiling
+3430 78 has taken a dongle -77 
+3431 78 has taken a dongle -78 
+3431 78 is compiling
+3432 5 is refactoring
+3433 43 has taken a dongle -42 
+3433 43 has taken a dongle -43 
+3434 43 is compiling
+3434 3 has taken a dongle -2 
+3435 3 has taken a dongle -3 
+3435 3 is compiling
+3437 197 is debugging
+3469 16 has taken a dongle -15 
+3470 16 has taken a dongle -16 
+3471 16 is compiling
+coder 5 EXIT
+3494 197 is refactoring
+3517 86 is debugging
+coder 197 EXIT
+3554 189 has taken a dongle -188 
+3554 189 has taken a dongle -189 
+3555 189 is compiling
+3556 43 is debugging
+3557 134 has taken a dongle -133 
+3557 134 has taken a dongle -134 
+3557 134 is compiling
+3558 177 has taken a dongle -176 
+3558 177 has taken a dongle -177 
+3559 177 is compiling
+3559 66 has taken a dongle -65 
+3560 66 has taken a dongle -66 
+3560 66 is compiling
+3561 3 is debugging
+3562 86 is refactoring
+3563 159 has taken a dongle -158 
+3563 159 has taken a dongle -159 
+3564 159 is compiling
+3564 19 is debugging
+3587 123 is refactoring
+3590 16 is debugging
+3593 43 is refactoring
+3634 1 is refactoring
+coder 43 EXIT
+3658 123 has taken a dongle -122 
+3658 123 has taken a dongle -123 
+3659 123 is compiling
+3660 163 has taken a dongle -162 
+3661 163 has taken a dongle -163 
+3662 163 is compiling
+3662 134 is debugging
+3663 177 is debugging
+3664 16 is refactoring
+3665 136 has taken a dongle -135 
+3665 136 has taken a dongle -136 
+3665 136 is compiling
+3688 189 is debugging
+3689 134 is refactoring
+coder 16 EXIT
+3690 66 is debugging
+3691 177 is refactoring
+3691 159 is debugging
+3693 138 has taken a dongle -137 
+3693 138 has taken a dongle -138 
+3693 138 is compiling
+3694 99 is debugging
+coder 1 EXIT
+3730 167 has taken a dongle -166 
+3730 167 has taken a dongle -167 
+3732 99 is refactoring
+3732 189 is refactoring
+3733 66 is refactoring
+3757 99 has taken a dongle -98 
+3758 99 has taken a dongle -99 
+3758 99 is compiling
+3759 167 is compiling
+coder 189 EXIT
+3760 123 is debugging
+3760 25 is refactoring
+3762 159 is refactoring
+3762 157 is refactoring
+3797 163 is debugging
+coder 25 EXIT
+3819 123 is refactoring
+3820 138 is debugging
+3821 163 is refactoring
+3823 136 is debugging
+3823 7 is debugging
+3824 93 is refactoring
+3845 93 has taken a dongle -92 
+3846 93 has taken a dongle -93 
+3847 93 is compiling
+coder 163 EXIT
+3848 41 is refactoring
+3848 7 is refactoring
+3882 45 is refactoring
+3884 7 has taken a dongle -6 
+3884 7 has taken a dongle -7 
+3884 7 is compiling
+3906 99 is debugging
+3907 41 has taken a dongle -40 
+3907 41 has taken a dongle -41 
+3908 41 is compiling
+3909 167 is debugging
+3910 156 has taken a dongle -155 
+3910 156 has taken a dongle -156 
+3910 156 is compiling
+3911 46 has taken a dongle -45 
+3912 46 has taken a dongle -46 
+3912 46 is compiling
+3912 76 has taken a dongle -75 
+3913 76 has taken a dongle -76 
+3913 76 is compiling
+3914 84 is debugging
+3937 48 has taken a dongle -47 
+3937 48 has taken a dongle -48 
+3938 48 is compiling
+3938 82 is refactoring
+3939 167 is refactoring
+3939 99 is refactoring
+3973 35 is refactoring
+coder 82 EXIT
+3975 73 has taken a dongle -72 
+3976 73 has taken a dongle -73 
+3976 73 is compiling
+3997 191 is debugging
+3998 7 is debugging
+4017 93 is debugging
+4022 7 is refactoring
+coder 99 EXIT
+4023 191 is refactoring
+4024 36 has taken a dongle -35 
+4025 36 has taken a dongle -36 
+4026 36 is compiling
+4039 74 is debugging
+4040 41 is debugging
+4062 46 is debugging
+4063 191 has taken a dongle -190 
+4064 191 has taken a dongle -191 
+4064 191 is compiling
+4065 48 is debugging
+coder 7 EXIT
+4116 74 is refactoring
+4157 85 has taken a dongle -84 
+4200 85 has taken a dongle -85 
+4200 85 is compiling
+4201 77 has taken a dongle -76 
+4201 77 has taken a dongle -77 
+4202 77 is compiling
+4223 105 is debugging
+4242 2 has taken a dongle -1 
+4243 2 has taken a dongle -2 
+4244 2 is compiling
+4244 178 is debugging
+4278 107 is debugging
+4279 105 is refactoring
+4299 17 has taken a dongle -16 
+4300 17 has taken a dongle -17 
+4300 17 is compiling
+4302 176 has taken a dongle -175 
+4302 176 has taken a dongle -176 
+4303 176 is compiling
+4304 160 has taken a dongle -159 
+4304 160 has taken a dongle -160 
+4305 160 is compiling
+4305 107 is refactoring
+4306 169 is refactoring
+4308 77 is debugging
+4310 65 has taken a dongle -64 
+4386 65 has taken a dongle -65 
+4387 65 is compiling
+4440 17 is debugging
+4440 124 is debugging
+4461 124 is refactoring
+4461 175 is refactoring
+4463 162 has taken a dongle -161 
+4463 162 has taken a dongle -162 
+4463 162 is compiling
+4464 100 is debugging
+4464 17 is refactoring
+4465 150 has taken a dongle -149 
+4465 150 has taken a dongle -150 
+4466 176 is debugging
+4466 150 is compiling
+4488 160 is debugging
+coder 17 EXIT
+4490 126 is refactoring
+4505 176 is refactoring
+4526 65 is debugging
+4528 168 has taken a dongle -167 
+4528 168 has taken a dongle -168 
+4529 168 is compiling
+coder 62 EXIT
+4551 100 is refactoring
+4588 146 has taken a dongle -145 
+4589 146 has taken a dongle -146 
+4589 146 is compiling
+4610 150 is debugging
+4613 165 is debugging
+4615 11 is refactoring
+4616 144 is debugging
+4635 131 is refactoring
+4674 168 is debugging
+4674 121 is refactoring
+4675 165 is refactoring
+4695 150 is refactoring
+4696 45 has taken a dongle -44 
+4696 45 has taken a dongle -45 
+4697 45 is compiling
+4698 153 has taken a dongle -152 
+4699 153 has taken a dongle -153 
+4699 153 is compiling
+4701 11 has taken a dongle -10 
+4725 11 has taken a dongle -11 
+4727 11 is compiling
+4760 20 has taken a dongle -19 
+4761 20 has taken a dongle -20 
+4762 20 is compiling
+4780 148 is debugging
+4802 168 is refactoring
+4802 45 is debugging
+4803 148 is refactoring
+4803 118 is debugging
+4805 190 has taken a dongle -189 
+4805 190 has taken a dongle -190 
+4806 190 is compiling
+4806 153 is debugging
+4845 118 is refactoring
+4846 11 is debugging
+4863 45 is refactoring
+4885 20 is debugging
+coder 45 EXIT
+4918 20 is refactoring
+4938 9 is refactoring
+4959 42 is debugging
+coder 198 EXIT
+5014 42 is refactoring
+5015 122 is refactoring
+coder 9 EXIT
+5092 175 has taken a dongle -174 
+5093 175 has taken a dongle -175 
+5093 175 is compiling
+5094 6 is debugging
+5112 71 is debugging
+5148 64 has taken a dongle -63 
+5148 64 has taken a dongle -64 
+5148 64 is compiling
+5149 6 is refactoring
+5150 44 is refactoring
+5170 69 is debugging
+5189 71 is refactoring
+coder 6 EXIT
+5224 40 is refactoring
+5226 175 is debugging
+5271 64 is debugging
+5271 185 has taken a dongle -184 
+5272 185 has taken a dongle -185 
+5272 185 is compiling
+5273 179 has taken a dongle -178 
+5273 179 has taken a dongle -179 
+5275 179 is compiling
+5310 106 has taken a dongle -105 
+5311 106 has taken a dongle -106 
+5312 106 is compiling
+5334 40 has taken a dongle -39 
+5334 40 has taken a dongle -40 
+5335 40 is compiling
+5336 109 has taken a dongle -108 
+5337 109 has taken a dongle -109 
+5338 109 is compiling
+5339 169 has taken a dongle -168 
+5339 169 has taken a dongle -169 
+5340 169 is compiling
+5340 175 is refactoring
+coder 39 EXIT
+coder 175 EXIT
+5363 172 has taken a dongle -171 
+5400 54 is refactoring
+5401 179 is debugging
+5401 98 is refactoring
+5402 172 has taken a dongle -172 
+5425 172 is compiling
+5426 154 has taken a dongle -153 
+5427 154 has taken a dongle -154 
+5427 154 is compiling
+5427 125 has taken a dongle -124 
+5451 125 has taken a dongle -125 
+5453 40 is debugging
+5454 170 is debugging
+5455 125 is compiling
+5494 109 is debugging
+5494 170 is refactoring
+5495 169 is debugging
+5497 188 is refactoring
+5515 143 has taken a dongle -142 
+5516 143 has taken a dongle -143 
+5517 143 is compiling
+5538 40 is refactoring
+5592 109 is refactoring
+5592 61 is refactoring
+5610 169 is refactoring
+5611 172 is debugging
+5648 164 is debugging
+5650 143 is debugging
+coder 40 EXIT
+coder 169 EXIT
+5674 143 is refactoring
+5675 125 is debugging
+5676 164 is refactoring
+coder 61 EXIT
+5738 125 is refactoring
+5738 172 is refactoring
+coder 143 EXIT
+5757 192 is refactoring
+5759 119 has taken a dongle -118 
+5760 119 has taken a dongle -119 
+5760 119 is compiling
+coder 125 EXIT
+5762 180 is refactoring
+5762 137 is refactoring
+5801 70 has taken a dongle -69 
+5801 70 has taken a dongle -70 
+5802 70 is compiling
+5844 147 is refactoring
+5881 119 is debugging
+5883 49 is debugging
+5883 8 is debugging
+5901 47 is debugging
+5906 119 is refactoring
+5907 49 is refactoring
+coder 90 EXIT
+5928 47 is refactoring
+5929 155 is debugging
+5961 52 has taken a dongle -51 
+5962 52 has taken a dongle -52 
+5963 52 is compiling
+coder 47 EXIT
+5967 103 is compiling
+5968 72 is debugging
+5969 70 is debugging
+5970 34 has taken a dongle -33 
+5970 34 has taken a dongle -34 
+5970 34 is compiling
+5989 57 has taken a dongle -56 
+5990 57 has taken a dongle -57 
+5990 57 is compiling
+5991 72 is refactoring
+5992 97 has taken a dongle -96 
+5993 97 has taken a dongle -97 
+5994 97 is compiling
+5994 23 has taken a dongle -22 
+5996 23 has taken a dongle -23 
+6017 23 is compiling
+6018 184 has taken a dongle -183 
+6019 184 has taken a dongle -184 
+6019 184 is compiling
+6053 70 is refactoring
+6054 186 has taken a dongle -185 
+6055 186 has taken a dongle -186 
+6056 186 is compiling
+6076 81 has taken a dongle -80 
+6077 81 has taken a dongle -81 
+6078 81 is compiling
+6079 34 is debugging
+6079 37 is debugging
+6080 52 is debugging
+6100 13 is refactoring
+6101 95 has taken a dongle -94 
+6101 95 has taken a dongle -95 
+6101 95 is compiling
+6103 108 has taken a dongle -107 
+6103 108 has taken a dongle -108 
+6103 108 is compiling
+6104 34 is refactoring
+6106 180 has taken a dongle -179 
+6106 180 has taken a dongle -180 
+6107 180 is compiling
+6111 57 is debugging
+6152 129 has taken a dongle -128 
+6153 129 has taken a dongle -129 
+6153 129 is compiling
+6156 37 is refactoring
+coder 13 EXIT
+6196 88 has taken a dongle -87 
+6196 88 has taken a dongle -88 
+6197 88 is compiling
+coder 34 EXIT
+coder 37 EXIT
+6219 199 is refactoring
+6220 95 is debugging
+6250 19 is refactoring
+6269 138 is refactoring
+6306 136 is refactoring
+6307 129 is debugging
+6308 126 has taken a dongle -125 
+6308 126 has taken a dongle -126 
+6309 126 is compiling
+6311 88 is debugging
+coder 19 EXIT
+6331 95 is refactoring
+6335 88 is refactoring
+6337 129 is refactoring
+coder 123 EXIT
+6338 33 is debugging
+6340 84 is refactoring
+6340 38 has taken a dongle -37 
+6341 38 has taken a dongle -38 
+6342 38 is compiling
+6342 67 has taken a dongle -66 
+6343 67 has taken a dongle -67 
+6363 67 is compiling
+6364 33 is refactoring
+coder 95 EXIT
+6366 41 is refactoring
+6401 93 is refactoring
+6403 84 has taken a dongle -83 
+6404 84 has taken a dongle -84 
+6404 84 is compiling
+6405 73 is debugging
+6423 48 is refactoring
+coder 93 EXIT
+6425 112 has taken a dongle -111 
+6433 112 has taken a dongle -112 
+6434 112 is compiling
+6451 46 is refactoring
+6454 38 is debugging
+6455 126 is debugging
+6456 73 is refactoring
+6487 115 has taken a dongle -114 
+6487 115 has taken a dongle -115 
+6488 115 is compiling
+6489 126 is refactoring
+6513 84 is debugging
+6536 36 is debugging
+6537 112 is debugging
+6538 4 has taken a dongle -3 
+6538 4 has taken a dongle -4 
+6538 4 is compiling
+6540 195 is debugging
+6541 84 is refactoring
+6542 79 has taken a dongle -78 
+6542 79 has taken a dongle -79 
+6542 79 is compiling
+6543 15 has taken a dongle -14 
+6543 15 has taken a dongle -15 
+6544 15 is compiling
+6544 191 is debugging
+coder 126 EXIT
+6582 158 has taken a dongle -157 
+6583 158 has taken a dongle -158 
+6584 112 is refactoring
+6653 133 has taken a dongle -132 
+6654 133 has taken a dongle -133 
+6654 133 is compiling
+6655 4 is debugging
+6655 15 is debugging
+6671 79 is debugging
+6690 85 is debugging
+6693 35 has taken a dongle -34 
+6694 35 has taken a dongle -35 
+6695 35 is compiling
+6746 85 is refactoring
+coder 105 EXIT
+6763 133 is debugging
+6765 2 is debugging
+6765 181 is refactoring
+6799 166 has taken a dongle -165 
+6800 166 has taken a dongle -166 
+6820 166 is compiling
+6843 96 has taken a dongle -95 
+6882 96 has taken a dongle -96 
+6883 96 is compiling
+6885 187 has taken a dongle -186 
+6885 187 has taken a dongle -187 
+6886 187 is compiling
+6902 31 is compiling
+6920 65 is refactoring
+6956 89 has taken a dongle -88 
+6957 89 has taken a dongle -89 
+6957 89 is compiling
+6957 75 has taken a dongle -74 
+6958 75 has taken a dongle -75 
+6958 75 is compiling
+6959 144 is refactoring
+6961 166 is debugging
+6962 146 is debugging
+6963 131 has taken a dongle -130 
+6964 131 has taken a dongle -131 
+6964 131 is compiling
+6965 128 has taken a dongle -127 
+6966 128 has taken a dongle -128 
+6967 128 is compiling
+6987 26 has taken a dongle -25 
+6988 26 has taken a dongle -26 
+6988 26 is compiling
+6989 96 is debugging
+coder 65 EXIT
+6990 166 is refactoring
+7010 144 has taken a dongle -143 
+7011 144 has taken a dongle -144 
+7011 144 is compiling
+7012 31 is debugging
+7013 146 is refactoring
+7047 96 is refactoring
+7047 12 is refactoring
+7049 31 is refactoring
+7067 187 is debugging
+7069 75 is debugging
+7070 128 is debugging
+coder 96 EXIT
+7071 131 is debugging
+7073 89 is debugging
+7075 12 has taken a dongle -11 
+7075 12 has taken a dongle -12 
+7075 12 is compiling
+7092 187 is refactoring
+7093 128 is refactoring
+7094 131 is refactoring
+7146 75 is refactoring
+7147 113 has taken a dongle -112 
+7147 113 has taken a dongle -113 
+7148 113 is compiling
+coder 128 EXIT
+7149 144 is debugging
+7150 111 has taken a dongle -110 
+7150 111 has taken a dongle -111 
+7151 111 is compiling
+7166 18 is refactoring
+coder 75 EXIT
+coder 131 EXIT
+7202 190 is debugging
+7223 12 is debugging
+7224 116 has taken a dongle -115 
+7224 116 has taken a dongle -116 
+7225 116 is compiling
+7225 190 is refactoring
+7226 11 is refactoring
+7242 14 is debugging
+7273 42 has taken a dongle -41 
+7274 42 has taken a dongle -42 
+7275 42 is compiling
+7275 111 is debugging
+7293 12 is refactoring
+7312 14 is refactoring
+7313 177 has taken a dongle -176 
+7314 177 has taken a dongle -177 
+7314 177 is compiling
+7331 80 has taken a dongle -79 
+7333 80 has taken a dongle -80 
+7366 80 is compiling
+7367 132 has taken a dongle -131 
+7367 132 has taken a dongle -132 
+7368 132 is compiling
+7369 134 has taken a dongle -133 
+7388 134 has taken a dongle -134 
+7389 134 is compiling
+7391 14 has taken a dongle -13 
+7392 14 has taken a dongle -14 
+7393 14 is compiling
+7415 194 has taken a dongle -193 
+7415 194 has taken a dongle -194 
+7416 194 is compiling
+7416 42 is debugging
+7417 177 is debugging
+7417 92 is refactoring
+7418 161 has taken a dongle -160 
+7418 161 has taken a dongle -161 
+7419 161 is compiling
+7420 64 is refactoring
+7453 44 has taken a dongle -43 
+7453 44 has taken a dongle -44 
+7454 44 is compiling
+7455 185 is debugging
+7455 177 is refactoring
+coder 64 EXIT
+7457 179 is refactoring
+7457 42 is refactoring
+7475 63 is debugging
+7476 80 is debugging
+7476 106 is debugging
+7477 135 is debugging
+7477 185 is refactoring
+7478 154 is debugging
+7478 83 is refactoring
+7480 92 has taken a dongle -91 
+7480 92 has taken a dongle -92 
+7480 92 is compiling
+7482 179 has taken a dongle -178 
+7482 179 has taken a dongle -179 
+7483 179 is compiling
+coder 177 EXIT
+7485 147 has taken a dongle -146 
+7538 147 has taken a dongle -147 
+7538 147 is compiling
+7557 185 has taken a dongle -184 
+7559 185 has taken a dongle -185 
+7560 185 is compiling
+7561 8 is refactoring
+7562 106 is refactoring
+7579 165 has taken a dongle -164 
+7580 165 has taken a dongle -165 
+7581 165 is compiling
+coder 83 EXIT
+7616 44 is debugging
+7618 92 is debugging
+7641 32 has taken a dongle -31 
+7642 32 has taken a dongle -32 
+7643 32 is compiling
+7643 44 is refactoring
+7644 10 is debugging
+7662 147 is debugging
+7662 52 is refactoring
+7695 185 is debugging
+7695 68 is debugging
+7696 188 has taken a dongle -187 
+7697 188 has taken a dongle -188 
+7697 188 is compiling
+7698 147 is refactoring
+7717 92 is refactoring
+7720 74 has taken a dongle -73 
+7721 74 has taken a dongle -74 
+7721 74 is compiling
+7737 97 is debugging
+7739 27 has taken a dongle -26 
+7740 27 has taken a dongle -27 
+7741 27 is compiling
+7742 103 is debugging
+7776 97 is refactoring
+7777 165 is debugging
+coder 92 EXIT
+7779 32 is debugging
+7795 108 is debugging
+7814 103 is refactoring
+7815 165 is refactoring
+7815 173 has taken a dongle -172 
+7816 173 has taken a dongle -173 
+7817 173 is compiling
+coder 97 EXIT
+7837 32 is refactoring
+coder 165 EXIT
+7871 74 is debugging
+7872 188 is debugging
+7889 27 is debugging
+7889 108 is refactoring
+7890 171 has taken a dongle -170 
+7890 171 has taken a dongle -171 
+7891 171 is compiling
+7891 124 has taken a dongle -123 
+7892 124 has taken a dongle -124 
+7892 124 is compiling
+7894 74 is refactoring
+7894 78 is debugging
+7896 188 is refactoring
+7900 180 is debugging
+7917 186 is debugging
+coder 74 EXIT
+7919 173 is debugging
+7920 27 is refactoring
+coder 188 EXIT
+7922 78 is refactoring
+7923 23 is debugging
+coder 108 EXIT
+7956 199 has taken a dongle -198 
+7957 199 has taken a dongle -199 
+7957 199 is compiling
+7958 180 is refactoring
+7959 3 is refactoring
+7993 141 has taken a dongle -140 
+7994 141 has taken a dongle -141 
+7995 141 is compiling
+7996 117 has taken a dongle -116 
+7996 117 has taken a dongle -117 
+7997 117 is compiling
+coder 3 EXIT
+7997 156 is debugging
+coder 180 EXIT
+8096 76 is debugging
+coder 73 EXIT
+coder 48 EXIT
+8186 67 is debugging
+8188 193 has taken a dongle -192 
+8188 193 has taken a dongle -193 
+8189 193 is compiling
+8189 38 is refactoring
+8207 120 has taken a dongle -119 
+8207 120 has taken a dongle -120 
+8208 120 is compiling
+coder 41 EXIT
+8209 46 has taken a dongle -45 
+8209 46 has taken a dongle -46 
+8210 46 is compiling
+coder 84 EXIT
+8210 67 is refactoring
+8227 71 has taken a dongle -70 
+8229 71 has taken a dongle -71 
+8230 71 is compiling
+8230 196 has taken a dongle -195 
+8231 196 has taken a dongle -196 
+8232 196 is compiling
+8263 158 is compiling
+8264 146 has taken a dongle -145 
+8265 146 has taken a dongle -146 
+8265 146 is compiling
+coder 67 EXIT
+8302 193 is debugging
+8319 178 is refactoring
+8353 46 is debugging
+8354 193 is refactoring
+8356 178 has taken a dongle -177 
+8356 178 has taken a dongle -178 
+8356 178 is compiling
+8357 71 is debugging
+8358 36 is refactoring
+8359 196 is debugging
+8360 120 is debugging
+8360 191 is refactoring
+8377 164 has taken a dongle -163 
+8378 164 has taken a dongle -164 
+8380 164 is compiling
+8381 115 is debugging
+coder 193 EXIT
+8387 33 has taken a dongle -32 
+8388 33 has taken a dongle -33 
+8388 33 is compiling
+8404 196 is refactoring
+coder 191 EXIT
+8439 4 is refactoring
+8456 115 is refactoring
+8474 77 is refactoring
+8475 187 has taken a dongle -186 
+8539 187 has taken a dongle -187 
+8540 187 is compiling
+8541 27 has taken a dongle -26 
+8541 27 has taken a dongle -27 
+8541 27 is compiling
+8542 15 is refactoring
+8542 33 is debugging
+8543 172 has taken a dongle -171 
+8544 172 has taken a dongle -172 
+8544 172 is compiling
+8573 174 has taken a dongle -173 
+8574 174 has taken a dongle -174 
+8575 174 is compiling
+8575 58 has taken a dongle -57 
+8576 58 has taken a dongle -58 
+8576 58 is compiling
+8577 51 has taken a dongle -50 
+8578 51 has taken a dongle -51 
+8579 51 is compiling
+8579 53 has taken a dongle -52 
+8580 53 has taken a dongle -53 
+8580 53 is compiling
+coder 77 EXIT
+coder 15 EXIT
+8613 33 is refactoring
+8614 2 is refactoring
+8615 79 is refactoring
+coder 85 EXIT
+8616 160 is refactoring
+8616 94 has taken a dongle -93 
+8617 94 has taken a dongle -94 
+8617 94 is compiling
+8633 98 has taken a dongle -97 
+8634 98 has taken a dongle -98 
+8635 98 is compiling
+8637 170 has taken a dongle -169 
+8637 170 has taken a dongle -170 
+8638 170 is compiling
+coder 79 EXIT
+8639 102 has taken a dongle -101 
+8675 102 has taken a dongle -102 
+8676 102 is compiling
+coder 33 EXIT
+8691 183 has taken a dongle -182 
+8692 183 has taken a dongle -183 
+8693 183 is compiling
+8693 51 is debugging
+8694 187 is debugging
+8695 133 is refactoring
+8696 58 is debugging
+8712 27 is debugging
+8712 107 has taken a dongle -106 
+8713 107 has taken a dongle -107 
+8713 107 is compiling
+8745 53 is debugging
+8746 51 is refactoring
+8747 133 has taken a dongle -132 
+8747 133 has taken a dongle -133 
+8747 133 is compiling
+8748 27 is refactoring
+8748 162 is debugging
+8749 174 is debugging
+8750 172 is debugging
+8751 118 has taken a dongle -117 
+8752 118 has taken a dongle -118 
+8752 118 is compiling
+8769 109 has taken a dongle -108 
+8772 109 has taken a dongle -109 
+8773 109 is compiling
+8774 94 is debugging
+8774 162 is refactoring
+8775 181 has taken a dongle -180 
+8775 181 has taken a dongle -181 
+8775 181 is compiling
+8790 172 is refactoring
+8791 24 has taken a dongle -23 
+8795 24 has taken a dongle -24 
+8796 24 is compiling
+8796 104 has taken a dongle -103 
+8797 104 has taken a dongle -104 
+8798 104 is compiling
+8834 35 is debugging
+coder 172 EXIT
+8837 107 is debugging
+8838 162 has taken a dongle -161 
+8838 162 has taken a dongle -162 
+8839 162 is compiling
+8839 22 has taken a dongle -21 
+8840 22 has taken a dongle -22 
+8840 22 is compiling
+8840 94 is refactoring
+8841 183 is debugging
+coder 51 EXIT
+8860 87 has taken a dongle -86 
+8879 87 has taken a dongle -87 
+8880 87 is compiling
+8897 181 is debugging
+8898 66 has taken a dongle -65 
+8898 66 has taken a dongle -66 
+8899 66 is compiling
+8900 104 is debugging
+8932 109 is debugging
+8934 192 has taken a dongle -191 
+8934 192 has taken a dongle -192 
+8935 192 is compiling
+8936 181 is refactoring
+8953 153 is refactoring
+8954 162 is debugging
+8970 104 is refactoring
+8971 22 is debugging
+8973 72 has taken a dongle -71 
+8973 72 has taken a dongle -72 
+8974 72 is compiling
+9004 24 is debugging
+9006 196 has taken a dongle -195 
+9006 196 has taken a dongle -196 
+9007 196 is compiling
+9007 162 is refactoring
+9009 159 has taken a dongle -158 
+9010 159 has taken a dongle -159 
+9011 159 is compiling
+9013 70 has taken a dongle -69 
+9014 70 has taken a dongle -70 
+9014 70 is compiling
+9016 157 has taken a dongle -156 
+9016 157 has taken a dongle -157 
+9016 157 is compiling
+coder 181 EXIT
+9018 121 has taken a dongle -120 
+9018 121 has taken a dongle -121 
+9018 121 is compiling
+9019 66 is debugging
+9020 89 is refactoring
+9020 87 is debugging
+9022 144 is refactoring
+9038 119 has taken a dongle -118 
+9039 119 has taken a dongle -119 
+9040 119 is compiling
+9041 24 is refactoring
+9042 192 is debugging
+9043 26 is debugging
+coder 144 EXIT
+9045 66 is refactoring
+9046 113 is debugging
+coder 162 EXIT
+9048 22 is refactoring
+coder 190 EXIT
+9065 87 is refactoring
+9095 113 is refactoring
+coder 11 EXIT
+9114 159 is debugging
+9115 72 is debugging
+coder 87 EXIT
+coder 12 EXIT
+9150 70 is debugging
+9151 121 is debugging
+9152 72 is refactoring
+coder 113 EXIT
+9154 69 is refactoring
+9155 159 is refactoring
+9193 111 is refactoring
+9195 119 is debugging
+coder 159 EXIT
+coder 111 EXIT
+9240 119 is refactoring
+9240 132 is debugging
+9241 196 is debugging
+coder 42 EXIT
+9242 121 is refactoring
+9242 137 has taken a dongle -136 
+9282 137 has taken a dongle -137 
+coder 121 EXIT
+coder 119 EXIT
+9301 14 is debugging
+9302 132 is refactoring
+9320 137 is compiling
+9322 80 is refactoring
+9325 196 is refactoring
+coder 80 EXIT
+9388 52 has taken a dongle -51 
+9389 52 has taken a dongle -52 
+9390 52 is compiling
+9404 154 is refactoring
+coder 196 EXIT
+9423 134 is debugging
+9456 101 has taken a dongle -100 
+9456 101 has taken a dongle -101 
+9457 101 is compiling
+9458 134 is refactoring
+9458 194 is debugging
+9459 137 is debugging
+9459 63 is refactoring
+9486 182 has taken a dongle -181 
+9487 182 has taken a dongle -182 
+9488 182 is compiling
+9488 55 has taken a dongle -54 
+9488 55 has taken a dongle -55 
+9489 55 is compiling
+coder 134 EXIT
+9490 137 is refactoring
+9512 194 is refactoring
+9513 52 is debugging
+coder 137 EXIT
+coder 63 EXIT
+9516 103 has taken a dongle -102 
+9516 103 has taken a dongle -103 
+9517 103 is compiling
+coder 106 EXIT
+9555 194 has taken a dongle -193 
+9555 194 has taken a dongle -194 
+9556 194 is compiling
+9556 179 is debugging
+9574 101 is debugging
+9576 21 has taken a dongle -20 
+9576 21 has taken a dongle -21 
+9576 21 is compiling
+9590 30 has taken a dongle -29 
+9593 30 has taken a dongle -30 
+9593 30 is compiling
+9595 52 is refactoring
+9610 155 is refactoring
+9612 8 has taken a dongle -7 
+9612 8 has taken a dongle -8 
+9613 8 is compiling
+9613 167 has taken a dongle -166 
+9613 167 has taken a dongle -167 
+9614 167 is compiling
+9614 161 is debugging
+9647 101 is refactoring
+9648 103 is debugging
+9649 161 is refactoring
+coder 52 EXIT
+9666 88 has taken a dongle -87 
+9687 88 has taken a dongle -88 
+9688 88 is compiling
+9691 194 is debugging
+9691 185 is refactoring
+9692 130 has taken a dongle -129 
+9692 130 has taken a dongle -130 
+9693 130 is compiling
+coder 44 EXIT
+coder 147 EXIT
+9708 30 is debugging
+9709 184 is debugging
+9709 68 is refactoring
+9710 81 is debugging
+9742 112 has taken a dongle -111 
+9744 112 has taken a dongle -112 
+9761 112 is compiling
+9763 69 has taken a dongle -68 
+9764 69 has taken a dongle -69 
+9764 69 is compiling
+9765 122 has taken a dongle -121 
+9766 122 has taken a dongle -122 
+9766 122 is compiling
+9767 81 is refactoring
+9815 160 has taken a dongle -159 
+9815 160 has taken a dongle -160 
+9816 160 is compiling
+9817 88 is debugging
+coder 81 EXIT
+9818 173 is refactoring
+9833 130 is debugging
+9834 57 is refactoring
+9836 124 is debugging
+9851 23 is refactoring
+9865 88 is refactoring
+9866 130 is refactoring
+9869 112 is debugging
+9900 171 is debugging
+9901 124 is refactoring
+9903 173 has taken a dongle -172 
+9951 173 has taken a dongle -173 
+9952 173 is compiling
+9952 156 is refactoring
+9953 171 is refactoring
+9953 117 is debugging
+coder 88 EXIT
+9982 141 is debugging
+9983 117 is refactoring
+coder 171 EXIT
+10001 142 has taken a dongle -141 
+10002 142 has taken a dongle -142 
+10002 142 is compiling
+10017 76 is refactoring
+10034 141 is refactoring
+coder 117 EXIT
+coder 38 EXIT
+10066 46 is refactoring
+10102 136 has taken a dongle -135 
+10131 136 has taken a dongle -136 
+10133 136 is compiling
+10134 142 is debugging
+10150 195 is refactoring
+coder 46 EXIT
+10165 36 has taken a dongle -35 
+10166 36 has taken a dongle -36 
+10167 36 is compiling
+10168 71 is refactoring
+10169 142 is refactoring
+10169 120 is refactoring
+10169 146 is debugging
+10184 178 is debugging
+coder 4 EXIT
+10217 146 is refactoring
+10217 178 is refactoring
+coder 71 EXIT
+coder 120 EXIT
+10220 54 has taken a dongle -53 
+10220 54 has taken a dongle -54 
+10220 54 is compiling
+10222 56 has taken a dongle -55 
+10223 56 has taken a dongle -56 
+10224 56 is compiling
+10239 164 is debugging
+coder 146 EXIT
+10242 100 has taken a dongle -99 
+10242 100 has taken a dongle -100 
+10243 100 is compiling
+coder 115 EXIT
+coder 2 EXIT
+10276 164 is refactoring
+coder 176 EXIT
+10278 36 is debugging
+10309 187 is refactoring
+10310 22 has taken a dongle -21 
+10310 22 has taken a dongle -22 
+10310 22 is compiling
+10311 104 has taken a dongle -103 
+10311 104 has taken a dongle -104 
+10312 104 is compiling
+coder 164 EXIT
+10313 20 has taken a dongle -19 
+10314 20 has taken a dongle -20 
+10315 20 is compiling
+10316 58 is refactoring
+10317 36 is refactoring
+10318 195 has taken a dongle -194 
+10318 195 has taken a dongle -195 
+10319 195 is compiling
+10320 29 has taken a dongle -28 
+10321 29 has taken a dongle -29 
+10321 29 is compiling
+10336 54 is debugging
+coder 187 EXIT
+10353 56 is debugging
+10354 168 has taken a dongle -167 
+10355 168 has taken a dongle -168 
+10356 168 is compiling
+coder 36 EXIT
+10371 54 is refactoring
+10372 166 has taken a dongle -165 
+10373 166 has taken a dongle -166 
+10373 166 is compiling
+10374 100 is debugging
+10374 98 is debugging
+10404 56 is refactoring
+coder 54 EXIT
+10406 53 is refactoring
+10422 100 is refactoring
+10423 22 is debugging
+10424 195 is debugging
+10436 98 is refactoring
+10438 29 is debugging
+coder 53 EXIT
+coder 27 EXIT
+10455 104 is debugging
+coder 98 EXIT
+10518 104 is refactoring
+10532 102 is debugging
+10533 68 has taken a dongle -67 
+10534 68 has taken a dongle -68 
+10535 68 is compiling
+10535 140 has taken a dongle -139 
+10536 140 has taken a dongle -140 
+10537 140 is compiling
+10567 133 is debugging
+coder 104 EXIT
+10582 102 is refactoring
+10597 107 is refactoring
+10598 133 is refactoring
+10599 183 is refactoring
+10614 35 is refactoring
+coder 107 EXIT
+coder 94 EXIT
+10662 68 is debugging
+coder 133 EXIT
+10665 102 has taken a dongle -101 
+10665 102 has taken a dongle -102 
+10666 102 is compiling
+coder 89 EXIT
+10667 109 is refactoring
+coder 35 EXIT
+10682 151 has taken a dongle -150 
+10683 151 has taken a dongle -151 
+10683 151 is compiling
+10684 149 has taken a dongle -148 
+10684 149 has taken a dongle -149 
+10684 149 is compiling
+10702 18 has taken a dongle -17 
+10702 18 has taken a dongle -18 
+10703 18 is compiling
+coder 66 EXIT
+10750 192 is refactoring
+10751 32 has taken a dongle -31 
+10752 32 has taken a dongle -32 
+10752 32 is compiling
+10753 116 is debugging
+10768 70 is refactoring
+10769 102 is debugging
+coder 72 EXIT
+10812 116 is refactoring
+10814 151 is debugging
+10814 157 is debugging
+coder 70 EXIT
+coder 192 EXIT
+10832 50 has taken a dongle -49 
+10832 50 has taken a dongle -50 
+10833 50 is compiling
+10846 102 is refactoring
+10848 116 has taken a dongle -115 
+10848 116 has taken a dongle -116 
+10848 116 is compiling
+10863 149 is debugging
+10865 18 is debugging
+10896 135 is refactoring
+10897 149 is refactoring
+10897 14 is refactoring
+coder 102 EXIT
+coder 14 EXIT
+10940 179 is refactoring
+10942 50 is debugging
+10943 55 is debugging
+coder 149 EXIT
+10973 135 has taken a dongle -134 
+10974 135 has taken a dongle -135 
+10975 135 is compiling
+10977 155 has taken a dongle -154 
+10979 155 has taken a dongle -155 
+10980 155 is compiling
+10980 182 is debugging
+10994 103 is refactoring
+coder 179 EXIT
+10995 86 has taken a dongle -85 
+10996 86 has taken a dongle -86 
+10997 86 is compiling
+10998 10 is refactoring
+10999 50 is refactoring
+coder 101 EXIT
+11014 182 is refactoring
+11014 55 is refactoring
+11026 21 is debugging
+coder 161 EXIT
+coder 103 EXIT
+coder 10 EXIT
+11072 194 is refactoring
+11087 135 is debugging
+11101 8 is debugging
+11144 86 is debugging
+coder 182 EXIT
+coder 194 EXIT
+11159 135 is refactoring
+11160 8 is refactoring
+11173 30 is refactoring
+11186 86 is refactoring
+coder 135 EXIT
+coder 185 EXIT
+coder 8 EXIT
+11223 114 has taken a dongle -113 
+11223 114 has taken a dongle -114 
+11224 114 is compiling
+coder 86 EXIT
+11226 186 is refactoring
+11240 78 has taken a dongle -77 
+11240 78 has taken a dongle -78 
+11261 78 is compiling
+11263 186 has taken a dongle -185 
+11263 186 has taken a dongle -186 
+11264 186 is compiling
+coder 23 EXIT
+11265 139 has taken a dongle -138 
+11265 139 has taken a dongle -139 
+11266 139 is compiling
+11282 199 is debugging
+11299 69 is debugging
+11338 114 is debugging
+11363 160 is debugging
+11384 69 is refactoring
+11385 186 is debugging
+11386 160 is refactoring
+11386 112 is refactoring
+11387 78 is debugging
+11387 122 is debugging
+11388 139 is debugging
+11388 114 is refactoring
+coder 124 EXIT
+11389 76 has taken a dongle -75 
+11390 76 has taken a dongle -76 
+11391 76 is compiling
+11391 158 is debugging
+coder 178 EXIT
+coder 112 EXIT
+11442 186 is refactoring
+11460 136 is debugging
+11478 148 has taken a dongle -147 
+11479 148 has taken a dongle -148 
+11479 148 is compiling
+11480 31 has taken a dongle -30 
+11515 31 has taken a dongle -31 
+11516 31 is compiling
+11516 129 has taken a dongle -128 
+11517 129 has taken a dongle -129 
+11517 129 is compiling
+coder 100 EXIT
+11532 195 is refactoring
+11546 136 is refactoring
+11548 49 has taken a dongle -48 
+11548 49 has taken a dongle -49 
+11549 49 is compiling
+11563 76 is debugging
+11564 168 is debugging
+coder 195 EXIT
+11576 29 is refactoring
+11605 20 is debugging
+11606 76 is refactoring
+coder 136 EXIT
+11621 168 is refactoring
+11623 31 is debugging
+11625 148 is debugging
+11625 174 is refactoring
+11638 170 is debugging
+11639 129 is debugging
+coder 76 EXIT
+11641 166 is debugging
+11656 20 is refactoring
+11657 31 is refactoring
+11657 118 is debugging
+11658 148 is refactoring
+coder 168 EXIT
+coder 174 EXIT
+11659 183 has taken a dongle -182 
+11659 183 has taken a dongle -183 
+11660 183 is compiling
+11660 170 is refactoring
+11661 49 is debugging
+11692 166 is refactoring
+coder 31 EXIT
+coder 170 EXIT
+coder 20 EXIT
+11694 49 is refactoring
+11695 118 is refactoring
+coder 24 EXIT
+coder 148 EXIT
+11715 156 has taken a dongle -155 
+11715 156 has taken a dongle -156 
+11716 156 is compiling
+coder 166 EXIT
+11717 68 is refactoring
+coder 118 EXIT
+coder 49 EXIT
+11718 26 is refactoring
+11730 141 has taken a dongle -140 
+11730 141 has taken a dongle -141 
+11731 141 is compiling
+coder 109 EXIT
+coder 68 EXIT
+11746 157 is refactoring
+11749 32 is debugging
+11760 59 has taken a dongle -58 
+11761 183 is debugging
+11761 151 is refactoring
+11791 32 is refactoring
+coder 157 EXIT
+11806 18 is refactoring
+11817 156 is debugging
+11818 183 is refactoring
+coder 132 EXIT
+coder 32 EXIT
+coder 18 EXIT
+11859 141 is debugging
+coder 50 EXIT
+coder 55 EXIT
+11912 167 is debugging
+11913 141 is refactoring
+11944 155 is debugging
+11956 167 is refactoring
+coder 141 EXIT
+11957 21 is refactoring
+11968 184 is refactoring
+11968 155 is refactoring
+coder 130 EXIT
+coder 21 EXIT
+coder 155 EXIT
+coder 184 EXIT
+12043 173 is debugging
+coder 69 EXIT
+coder 160 EXIT
+coder 114 EXIT
+12084 78 is refactoring
+12085 150 has taken a dongle -149 
+12086 150 has taken a dongle -150 
+12086 150 is compiling
+12087 122 is refactoring
+12116 152 has taken a dongle -151 
+12116 152 has taken a dongle -152 
+12117 152 is compiling
+12117 158 is refactoring
+coder 78 EXIT
+12130 22 is refactoring
+coder 122 EXIT
+coder 56 EXIT
+coder 186 EXIT
+12159 158 has taken a dongle -157 
+12159 158 has taken a dongle -158 
+12160 158 is compiling
+12160 139 is refactoring
+coder 22 EXIT
+12201 129 is refactoring
+coder 139 EXIT
+12203 140 is debugging
+12215 150 is debugging
+12226 26 has taken a dongle -25 
+12227 26 has taken a dongle -26 
+12227 26 is compiling
+12228 152 is debugging
+12229 140 is refactoring
+12242 59 has taken a dongle -59 
+12242 59 is compiling
+coder 129 EXIT
+12244 150 is refactoring
+12255 57 has taken a dongle -56 
+12256 57 has taken a dongle -57 
+12257 57 is compiling
+12259 30 has taken a dongle -29 
+12259 30 has taken a dongle -30 
+12259 30 is compiling
+12286 156 is refactoring
+12288 152 is refactoring
+coder 150 EXIT
+12289 116 is debugging
+12302 158 is debugging
+coder 183 EXIT
+coder 167 EXIT
+coder 156 EXIT
+12329 158 is refactoring
+coder 152 EXIT
+12339 138 has taken a dongle -137 
+12340 138 has taken a dongle -138 
+12340 138 is compiling
+12341 26 is debugging
+12351 199 is refactoring
+12384 173 is refactoring
+12399 57 is debugging
+coder 199 EXIT
+12411 116 is refactoring
+12422 59 is debugging
+coder 158 EXIT
+coder 173 EXIT
+12433 57 is refactoring
+coder 116 EXIT
+12443 30 is debugging
+12453 138 is debugging
+12454 59 is refactoring
+12455 26 is refactoring
+coder 57 EXIT
+12481 142 has taken a dongle -141 
+12483 142 has taken a dongle -142 
+12483 142 is compiling
+12494 138 is refactoring
+coder 26 EXIT
+12505 140 has taken a dongle -139 
+12505 140 has taken a dongle -140 
+12518 140 is compiling
+coder 138 EXIT
+12540 30 is refactoring
+coder 30 EXIT
+12611 142 is debugging
+12639 140 is debugging
+12647 142 is refactoring
+12682 140 is refactoring
+coder 142 EXIT
+coder 140 EXIT
+12835 151 has taken a dongle -150 
+12835 151 has taken a dongle -151 
+12835 151 is compiling
+12844 153 has taken a dongle -152 
+12844 153 has taken a dongle -153 
+12845 153 is compiling
+12941 151 is debugging
+12958 153 is debugging
+12982 151 is refactoring
+12991 153 is refactoring
+13000 29 has taken a dongle -28 
+13000 29 has taken a dongle -29 
+13001 29 is compiling
+13009 60 has taken a dongle -59 
+13009 60 has taken a dongle -60 
+13010 60 is compiling
+13012 58 has taken a dongle -57 
+13012 58 has taken a dongle -58 
+13013 58 is compiling
+coder 153 EXIT
+coder 151 EXIT
+13105 29 is debugging
+13114 60 is debugging
+13123 58 is debugging
+13149 29 is refactoring
+13150 60 is refactoring
+13156 58 is refactoring
+coder 60 EXIT
+coder 58 EXIT
+coder 29 EXIT
+13557 154 has taken a dongle -153 
+13566 154 has taken a dongle -154 
+13577 154 is compiling
+13684 154 is debugging
+13706 154 is refactoring
+13723 59 has taken a dongle -58 
+13732 59 has taken a dongle -59 
+13733 59 is compiling
+coder 154 EXIT
+13837 59 is debugging
+13865 59 is refactoring
+coder 59 EXIT
+==427437== 
+==427437== Use --history-level=approx or =none to gain increased speed, at
+==427437== the cost of reduced accuracy of conflicting-access information
+==427437== For lists of detected and suppressed errors, rerun with: -s
+==427437== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 109537 from 392)

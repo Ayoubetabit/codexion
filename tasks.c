@@ -31,24 +31,25 @@ int compile(void *arg)
 
     coder = (t_coder *)arg;
     infos = coder->infos;
+    res = 0;
     if (!sim_state(infos))
-        return 1;
+        return (0);
     pthread_mutex_lock(&coder->last_cmp_mutex);
     coder->last_compile = get_time_ms();
     pthread_mutex_unlock(&coder->last_cmp_mutex);
     pthread_mutex_lock(&infos->print_mutex);
-    printf("%lld %d is compiling\n", get_time_ms() - sim_start(infos), coder->id);
+    if (sim_state(infos))
+        printf("%lld %d is compiling\n", get_time_ms() - sim_start(infos), coder->id);
     pthread_mutex_unlock(&infos->print_mutex);
     deadline(&ts, infos->compile_time);
     pthread_mutex_lock(&infos->sim_mutex);
-    res = pthread_cond_timedwait(&infos->cond, &infos->sim_mutex, &ts);
+    if (infos->simulation_state)
+        res = pthread_cond_timedwait(&infos->cond, &infos->sim_mutex, &ts);
     pthread_mutex_unlock(&infos->sim_mutex);
     if (res == 0)
-    {
-        return (1);
-    }
+        return (0);
     else
-    return (0);
+        return (1);
 }
 
 
@@ -61,20 +62,23 @@ int refactor(void *arg)
     int             res;
 
     coder = (t_coder *)arg;
+    res = 0;
     infos = coder->infos;
     if (!sim_state(infos))
-        return 1;
+        return (0);
     pthread_mutex_lock(&infos->print_mutex);
-    printf("%lld %d is refactoring\n", get_time_ms() - sim_start(infos), coder->id);
+    if (sim_state(infos))
+        printf("%lld %d is refactoring\n", get_time_ms() - sim_start(infos), coder->id);
     pthread_mutex_unlock(&infos->print_mutex);
     deadline(&ts, infos->refactor_time);
     pthread_mutex_lock(&infos->sim_mutex);
-    res = pthread_cond_timedwait(&infos->cond, &infos->sim_mutex, &ts);
+    if (infos->simulation_state)
+        res = pthread_cond_timedwait(&infos->cond, &infos->sim_mutex, &ts);
     pthread_mutex_unlock(&infos->sim_mutex);
     if (res == 0)
-    return (1);
+        return (0);
     else
-    return (0);
+        return (1);
 }
 
 int debug(void *arg)
@@ -86,17 +90,20 @@ int debug(void *arg)
 
     coder = (t_coder *)arg;
     infos = coder->infos;
+    res = 0;
     if (!sim_state(infos))
-        return (1);
+        return (0);
     pthread_mutex_lock(&infos->print_mutex);
-    printf("%lld %d is debugging\n", get_time_ms() - sim_start(infos), coder->id);
+    if (sim_state(infos))
+        printf("%lld %d is debugging\n", get_time_ms() - sim_start(infos), coder->id);
     pthread_mutex_unlock(&infos->print_mutex);
     deadline(&ts, infos->debug_time);
     pthread_mutex_lock(&infos->sim_mutex);
-    res = pthread_cond_timedwait(&infos->cond, &infos->sim_mutex, &ts);
+    if (infos->simulation_state)
+        res = pthread_cond_timedwait(&infos->cond, &infos->sim_mutex, &ts);
     pthread_mutex_unlock(&infos->sim_mutex);
     if (res == 0)
-    return (1);
+        return (0);
     else
-    return (0);
+        return (1);
 }

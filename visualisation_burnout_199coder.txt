@@ -1,0 +1,1376 @@
+➜  codexion git:(main) ✗ valgrind --tool=helgrind ./a.out 199 3550 100 20 20 2 600 edf
+==426848== Helgrind, a thread error detector
+==426848== Copyright (C) 2007-2017, and GNU GPL'd, by OpenWorks LLP et al.
+==426848== Using Valgrind-3.18.1 and LibVEX; rerun with -h for copyright info
+==426848== Command: ./a.out 199 3550 100 20 20 2 600 edf
+==426848== 
+14 199 has taken a dongle -198 
+20 199 has taken a dongle -199 
+21 199 is compiling
+40 175 has taken a dongle -174 
+41 175 has taken a dongle -175 
+41 175 is compiling
+42 115 has taken a dongle -114 
+43 115 has taken a dongle -115 
+44 115 is compiling
+45 7 has taken a dongle -6 
+45 7 has taken a dongle -7 
+45 7 is compiling
+47 159 has taken a dongle -158 
+48 159 has taken a dongle -159 
+48 159 is compiling
+49 196 has taken a dongle -195 
+74 196 has taken a dongle -196 
+75 196 is compiling
+76 4 has taken a dongle -3 
+76 4 has taken a dongle -4 
+76 4 is compiling
+78 9 has taken a dongle -8 
+111 9 has taken a dongle -9 
+136 9 is compiling
+139 15 has taken a dongle -14 
+139 15 has taken a dongle -15 
+139 15 is compiling
+140 24 has taken a dongle -23 
+141 24 has taken a dongle -24 
+141 24 is compiling
+142 18 has taken a dongle -17 
+143 18 has taken a dongle -18 
+143 18 is compiling
+151 199 is debugging
+154 29 has taken a dongle -28 
+154 29 has taken a dongle -29 
+154 29 is compiling
+157 115 is debugging
+158 39 has taken a dongle -38 
+158 39 has taken a dongle -39 
+158 39 is compiling
+159 31 has taken a dongle -30 
+159 31 has taken a dongle -31 
+159 31 is compiling
+160 175 is debugging
+163 35 has taken a dongle -34 
+163 35 has taken a dongle -35 
+164 35 is compiling
+189 37 has taken a dongle -36 
+189 37 has taken a dongle -37 
+190 37 is compiling
+191 21 has taken a dongle -20 
+191 21 has taken a dongle -21 
+191 21 is compiling
+194 199 is refactoring
+194 115 is refactoring
+226 11 has taken a dongle -10 
+226 11 has taken a dongle -11 
+227 11 is compiling
+228 33 has taken a dongle -32 
+228 33 has taken a dongle -33 
+228 33 is compiling
+229 175 is refactoring
+260 7 is debugging
+266 41 has taken a dongle -40 
+267 41 has taken a dongle -41 
+267 41 is compiling
+268 43 has taken a dongle -42 
+268 43 has taken a dongle -43 
+269 43 is compiling
+269 9 is debugging
+296 39 is debugging
+297 45 has taken a dongle -44 
+298 45 has taken a dongle -45 
+298 45 is compiling
+301 31 is debugging
+302 35 is debugging
+303 4 is debugging
+305 55 has taken a dongle -54 
+305 55 has taken a dongle -55 
+305 55 is compiling
+306 29 is debugging
+307 21 is debugging
+308 49 has taken a dongle -48 
+308 49 has taken a dongle -49 
+308 49 is compiling
+310 53 has taken a dongle -52 
+310 53 has taken a dongle -53 
+311 53 is compiling
+313 65 has taken a dongle -64 
+313 65 has taken a dongle -65 
+313 65 is compiling
+314 51 has taken a dongle -50 
+315 51 has taken a dongle -51 
+315 51 is compiling
+317 15 is debugging
+318 57 has taken a dongle -56 
+319 57 has taken a dongle -57 
+319 57 is compiling
+320 37 is debugging
+343 73 has taken a dongle -72 
+344 73 has taken a dongle -73 
+344 73 is compiling
+346 75 has taken a dongle -74 
+347 75 has taken a dongle -75 
+347 75 is compiling
+351 77 has taken a dongle -76 
+351 77 has taken a dongle -77 
+372 77 is compiling
+374 80 has taken a dongle -79 
+374 80 has taken a dongle -80 
+374 80 is compiling
+378 93 has taken a dongle -92 
+426 39 is refactoring
+430 123 has taken a dongle -122 
+430 123 has taken a dongle -123 
+430 123 is compiling
+436 49 is debugging
+438 101 has taken a dongle -100 
+438 101 has taken a dongle -101 
+438 101 is compiling
+440 103 has taken a dongle -102 
+440 103 has taken a dongle -103 
+441 103 is compiling
+442 157 has taken a dongle -156 
+442 157 has taken a dongle -157 
+443 157 is compiling
+444 108 has taken a dongle -107 
+444 108 has taken a dongle -108 
+445 108 is compiling
+568 186 has taken a dongle -185 
+568 186 has taken a dongle -186 
+568 186 is compiling
+571 196 is debugging
+574 55 is debugging
+578 65 is debugging
+680 31 is refactoring
+681 108 is debugging
+681 4 is refactoring
+682 21 is refactoring
+700 33 is debugging
+701 65 is refactoring
+702 108 is refactoring
+723 37 is refactoring
+723 33 is refactoring
+755 199 has taken a dongle -198 
+756 199 has taken a dongle -199 
+758 199 is compiling
+759 115 has taken a dongle -114 
+759 115 has taken a dongle -115 
+759 115 is compiling
+760 85 has taken a dongle -84 
+760 85 has taken a dongle -85 
+760 85 is compiling
+778 47 has taken a dongle -46 
+778 47 has taken a dongle -47 
+779 47 is compiling
+781 175 has taken a dongle -174 
+781 175 has taken a dongle -175 
+782 175 is compiling
+782 87 has taken a dongle -86 
+783 87 has taken a dongle -87 
+784 87 is compiling
+785 89 has taken a dongle -88 
+785 89 has taken a dongle -89 
+786 95 has taken a dongle -94 
+787 95 has taken a dongle -95 
+787 95 is compiling
+815 24 is debugging
+817 89 is compiling
+817 71 has taken a dongle -70 
+818 71 has taken a dongle -71 
+819 71 is compiling
+842 24 is refactoring
+884 6 has taken a dongle -5 
+885 6 has taken a dongle -6 
+885 6 is compiling
+886 47 is debugging
+887 199 is debugging
+887 85 is debugging
+887 99 has taken a dongle -98 
+888 99 has taken a dongle -99 
+888 99 is compiling
+889 8 has taken a dongle -7 
+889 8 has taken a dongle -8 
+889 8 is compiling
+890 115 is debugging
+891 87 is debugging
+891 175 is debugging
+891 35 is refactoring
+920 39 has taken a dongle -38 
+921 39 has taken a dongle -39 
+921 39 is compiling
+923 4 has taken a dongle -3 
+923 4 has taken a dongle -4 
+923 4 is compiling
+924 85 is refactoring
+984 87 is refactoring
+984 71 is debugging
+986 23 has taken a dongle -22 
+987 23 has taken a dongle -23 
+987 23 is compiling
+988 11 is debugging
+989 99 is debugging
+990 10 has taken a dongle -9 
+990 10 has taken a dongle -10 
+990 10 is compiling
+993 6 is debugging
+994 12 has taken a dongle -11 
+994 12 has taken a dongle -12 
+995 12 is compiling
+1025 8 is debugging
+1025 105 has taken a dongle -104 
+1025 105 has taken a dongle -105 
+1026 105 is compiling
+1026 99 is refactoring
+1029 39 is debugging
+1030 4 is debugging
+1031 71 is refactoring
+1032 6 is refactoring
+1035 16 has taken a dongle -15 
+1035 16 has taken a dongle -16 
+1036 16 is compiling
+1037 11 is refactoring
+1037 43 is debugging
+1039 42 has taken a dongle -41 
+1039 42 has taken a dongle -42 
+1040 42 is compiling
+1041 44 has taken a dongle -43 
+1041 44 has taken a dongle -44 
+1041 44 is compiling
+1064 48 has taken a dongle -47 
+1064 48 has taken a dongle -48 
+1065 48 is compiling
+1066 56 has taken a dongle -55 
+1067 56 has taken a dongle -56 
+1067 56 is compiling
+1068 113 has taken a dongle -112 
+1069 113 has taken a dongle -113 
+1078 113 is compiling
+1099 8 is refactoring
+1100 39 is refactoring
+1101 58 has taken a dongle -57 
+1101 58 has taken a dongle -58 
+1102 58 is compiling
+1103 67 has taken a dongle -66 
+1103 67 has taken a dongle -67 
+1104 43 is refactoring
+1104 50 has taken a dongle -49 
+1105 50 has taken a dongle -50 
+1105 50 is compiling
+1106 4 is refactoring
+1106 67 is compiling
+1107 10 is debugging
+1126 91 has taken a dongle -90 
+1127 91 has taken a dongle -91 
+1128 23 is debugging
+coder 4 EXIT
+1132 12 is debugging
+coder 39 EXIT
+1134 10 is refactoring
+1135 76 has taken a dongle -75 
+1136 76 has taken a dongle -76 
+1136 76 is compiling
+1167 69 has taken a dongle -68 
+1167 69 has taken a dongle -69 
+1168 78 has taken a dongle -77 
+1168 78 has taken a dongle -78 
+1169 78 is compiling
+1169 44 is debugging
+1170 74 has taken a dongle -73 
+1170 74 has taken a dongle -74 
+1171 74 is compiling
+1173 52 has taken a dongle -51 
+1173 52 has taken a dongle -52 
+1174 52 is compiling
+1175 54 has taken a dongle -53 
+1175 54 has taken a dongle -54 
+1175 54 is compiling
+1176 12 is refactoring
+1177 48 is debugging
+1178 91 is compiling
+1178 69 is compiling
+1180 56 is debugging
+1180 23 is refactoring
+1181 72 has taken a dongle -71 
+1182 72 has taken a dongle -72 
+1182 72 is compiling
+1184 113 is debugging
+1185 100 has taken a dongle -99 
+1189 100 has taken a dongle -100 
+1192 100 is compiling
+1223 42 is debugging
+1224 44 is refactoring
+1224 56 is refactoring
+1224 113 is refactoring
+1226 83 has taken a dongle -82 
+1227 83 has taken a dongle -83 
+1227 83 is compiling
+1228 67 is debugging
+1228 7 is refactoring
+1230 58 is debugging
+1230 102 has taken a dongle -101 
+1231 102 has taken a dongle -102 
+1231 102 is compiling
+1231 127 has taken a dongle -126 
+1232 127 has taken a dongle -127 
+1234 127 is compiling
+1235 50 is debugging
+1255 41 is debugging
+1312 76 is debugging
+1313 185 has taken a dongle -184 
+1313 185 has taken a dongle -185 
+1314 185 is compiling
+1334 110 has taken a dongle -109 
+1334 110 has taken a dongle -110 
+1334 110 is compiling
+1335 83 is debugging
+1336 78 is debugging
+1336 45 is debugging
+1338 100 is debugging
+1375 78 is refactoring
+1394 83 is refactoring
+1395 132 has taken a dongle -131 
+1430 132 has taken a dongle -132 
+1454 132 is compiling
+1457 100 is refactoring
+1489 135 has taken a dongle -134 
+1489 135 has taken a dongle -135 
+1490 46 has taken a dongle -45 
+1494 46 has taken a dongle -46 
+1494 46 is compiling
+1497 1 has taken a dongle -1 
+1497 1 has taken a dongle -199 
+1498 1 is compiling
+1518 167 has taken a dongle -166 
+1519 167 has taken a dongle -167 
+1520 167 is compiling
+1521 93 has taken a dongle -93 
+1521 93 is compiling
+1522 138 has taken a dongle -137 
+1522 138 has taken a dongle -138 
+1555 18 is debugging
+1555 138 is compiling
+1557 88 has taken a dongle -87 
+1558 88 has taken a dongle -88 
+1558 88 is compiling
+1559 143 has taken a dongle -142 
+1559 143 has taken a dongle -143 
+1560 143 is compiling
+1580 173 has taken a dongle -172 
+1581 173 has taken a dongle -173 
+1581 173 is compiling
+1582 18 is refactoring
+1583 147 has taken a dongle -146 
+1583 147 has taken a dongle -147 
+1584 147 is compiling
+1606 132 is debugging
+1608 46 is debugging
+1609 149 has taken a dongle -148 
+1609 149 has taken a dongle -149 
+1609 149 is compiling
+1610 5 has taken a dongle -4 
+1611 5 has taken a dongle -5 
+1611 5 is compiling
+1612 179 has taken a dongle -178 
+1612 179 has taken a dongle -179 
+1613 179 is compiling
+1613 1 is debugging
+1614 145 has taken a dongle -144 
+1614 145 has taken a dongle -145 
+1646 153 has taken a dongle -152 
+1647 153 has taken a dongle -153 
+1648 7 has taken a dongle -6 
+1648 7 has taken a dongle -7 
+1648 7 is compiling
+1649 132 is refactoring
+1650 38 has taken a dongle -37 
+1651 38 has taken a dongle -38 
+1651 38 is compiling
+1653 70 has taken a dongle -69 
+1653 70 has taken a dongle -70 
+1654 70 is compiling
+1656 167 is debugging
+1657 40 has taken a dongle -39 
+1657 40 has taken a dongle -40 
+1658 40 is compiling
+1658 155 has taken a dongle -154 
+1659 155 has taken a dongle -155 
+1659 155 is compiling
+1661 138 is debugging
+1690 167 is refactoring
+1729 51 is debugging
+1730 138 is refactoring
+1731 179 is debugging
+1749 161 has taken a dongle -160 
+1749 161 has taken a dongle -161 
+1750 161 is compiling
+1752 7 is debugging
+1752 159 is debugging
+1753 5 is debugging
+1754 22 has taken a dongle -21 
+1844 22 has taken a dongle -22 
+1845 22 is compiling
+1846 155 is debugging
+1847 43 has taken a dongle -42 
+1847 43 has taken a dongle -43 
+1848 43 is compiling
+1867 56 has taken a dongle -55 
+1867 56 has taken a dongle -56 
+1868 56 is compiling
+1868 155 is refactoring
+1869 179 is refactoring
+1869 191 has taken a dongle -190 
+1870 191 has taken a dongle -191 
+1870 191 is compiling
+1871 161 is debugging
+1871 193 has taken a dongle -192 
+1872 193 has taken a dongle -193 
+1873 193 is compiling
+1896 141 has taken a dongle -140 
+1898 141 has taken a dongle -141 
+1899 141 is compiling
+1933 171 has taken a dongle -170 
+1934 171 has taken a dongle -171 
+1934 171 is compiling
+1935 68 has taken a dongle -67 
+1936 68 has taken a dongle -68 
+1936 68 is compiling
+1937 59 has taken a dongle -58 
+1937 59 has taken a dongle -59 
+1938 59 is compiling
+1939 49 is refactoring
+1940 99 has taken a dongle -98 
+1941 99 has taken a dongle -99 
+1941 99 is compiling
+1942 79 has taken a dongle -78 
+1942 79 has taken a dongle -79 
+1942 79 is compiling
+1944 71 has taken a dongle -70 
+1944 71 has taken a dongle -71 
+1945 71 is compiling
+1946 90 has taken a dongle -89 
+1947 90 has taken a dongle -90 
+1947 90 is compiling
+1948 82 has taken a dongle -81 
+1948 82 has taken a dongle -82 
+1949 82 is compiling
+1950 43 is debugging
+1969 22 is debugging
+1999 56 is debugging
+2000 43 is refactoring
+2001 22 is refactoring
+2020 177 has taken a dongle -176 
+2021 177 has taken a dongle -177 
+2021 177 is compiling
+2022 191 is debugging
+2024 49 has taken a dongle -48 
+2024 49 has taken a dongle -49 
+2025 49 is compiling
+2026 193 is debugging
+coder 43 EXIT
+2028 53 is debugging
+2028 56 is refactoring
+2031 141 is debugging
+2052 68 is debugging
+2052 191 is refactoring
+2090 68 is refactoring
+2091 193 is refactoring
+2191 73 is debugging
+2191 101 is debugging
+2221 157 is debugging
+2280 2 has taken a dongle -1 
+2280 2 has taken a dongle -2 
+2281 2 is compiling
+2282 80 is debugging
+2302 73 is refactoring
+2303 157 is refactoring
+2304 172 has taken a dongle -171 
+2305 172 has taken a dongle -172 
+2305 172 is compiling
+2306 168 has taken a dongle -167 
+2306 168 has taken a dongle -168 
+2307 168 is compiling
+2308 92 has taken a dongle -91 
+2308 92 has taken a dongle -92 
+2309 92 is compiling
+2333 80 is refactoring
+2336 178 has taken a dongle -177 
+2336 178 has taken a dongle -178 
+2337 178 is compiling
+2338 142 has taken a dongle -141 
+2338 142 has taken a dongle -142 
+2339 142 is compiling
+2373 103 is debugging
+2375 94 has taken a dongle -93 
+2375 94 has taken a dongle -94 
+2375 94 is compiling
+2397 73 has taken a dongle -72 
+2398 73 has taken a dongle -73 
+2398 73 is compiling
+2400 2 is debugging
+2401 55 is refactoring
+2402 174 has taken a dongle -173 
+2403 174 has taken a dongle -174 
+2403 174 is compiling
+2404 103 is refactoring
+2405 6 has taken a dongle -5 
+2405 6 has taken a dongle -6 
+2406 6 is compiling
+2438 8 has taken a dongle -7 
+2438 8 has taken a dongle -8 
+2439 8 is compiling
+2440 92 is debugging
+2441 188 has taken a dongle -187 
+2442 188 has taken a dongle -188 
+2442 188 is compiling
+2443 2 is refactoring
+2444 168 is debugging
+2445 172 is debugging
+2448 142 is debugging
+2449 150 has taken a dongle -149 
+2449 150 has taken a dongle -150 
+2450 150 is compiling
+2451 148 has taken a dongle -147 
+2451 148 has taken a dongle -148 
+2451 148 is compiling
+2452 178 is debugging
+2475 196 is refactoring
+2479 168 is refactoring
+2480 162 has taken a dongle -161 
+2481 162 has taken a dongle -162 
+2481 162 is compiling
+2483 94 is debugging
+2483 172 is refactoring
+2484 178 is refactoring
+2485 92 is refactoring
+2486 160 has taken a dongle -159 
+2486 160 has taken a dongle -160 
+2486 160 is compiling
+2521 9 is refactoring
+2523 174 is debugging
+2547 123 is debugging
+2548 6 is debugging
+2549 188 is debugging
+2550 73 is debugging
+2552 44 has taken a dongle -43 
+2552 44 has taken a dongle -44 
+2553 44 is compiling
+2554 8 is debugging
+2586 94 is refactoring
+2586 174 is refactoring
+2587 148 is debugging
+2632 97 has taken a dongle -96 
+2633 97 has taken a dongle -97 
+2633 97 is compiling
+2634 148 is refactoring
+2634 47 is refactoring
+2635 190 has taken a dongle -189 
+2641 190 has taken a dongle -190 
+2641 190 is compiling
+2642 20 has taken a dongle -19 
+2642 20 has taken a dongle -20 
+2676 175 is refactoring
+2679 44 is debugging
+2681 170 has taken a dongle -169 
+2681 170 has taken a dongle -170 
+2682 170 is compiling
+2683 20 is compiling
+2684 78 has taken a dongle -77 
+2684 78 has taken a dongle -78 
+2684 78 is compiling
+2684 89 is debugging
+2687 80 has taken a dongle -79 
+2688 80 has taken a dongle -80 
+2688 80 is compiling
+2689 60 has taken a dongle -59 
+2690 60 has taken a dongle -60 
+2690 60 is compiling
+2691 18 has taken a dongle -17 
+2691 18 has taken a dongle -18 
+2692 18 is compiling
+2712 95 is debugging
+2715 100 has taken a dongle -99 
+2716 100 has taken a dongle -100 
+2716 100 is compiling
+2717 31 has taken a dongle -30 
+2717 31 has taken a dongle -31 
+2753 31 is compiling
+2753 36 has taken a dongle -35 
+2754 36 has taken a dongle -36 
+2754 36 is compiling
+2776 199 is refactoring
+2778 190 is debugging
+2816 20 is debugging
+coder 199 EXIT
+2818 78 is debugging
+2819 60 is debugging
+2819 95 is refactoring
+2820 170 is debugging
+2820 100 is debugging
+2841 29 is refactoring
+2843 18 is debugging
+2843 60 is refactoring
+2844 100 is refactoring
+2844 195 has taken a dongle -194 
+2845 195 has taken a dongle -195 
+2845 195 is compiling
+2867 64 has taken a dongle -63 
+2867 64 has taken a dongle -64 
+2868 64 is compiling
+2869 170 is refactoring
+coder 100 EXIT
+2871 16 is debugging
+2884 31 is debugging
+2885 80 is debugging
+2886 105 is debugging
+2887 18 is refactoring
+2908 20 is refactoring
+2909 36 is debugging
+2910 31 is refactoring
+coder 18 EXIT
+2911 78 is refactoring
+2912 80 is refactoring
+2933 158 has taken a dongle -157 
+2934 158 has taken a dongle -158 
+2935 158 is compiling
+2936 190 is refactoring
+coder 31 EXIT
+2938 121 has taken a dongle -120 
+2939 121 has taken a dongle -121 
+2939 121 is compiling
+coder 78 EXIT
+2940 16 is refactoring
+2941 105 is refactoring
+coder 80 EXIT
+2978 64 is debugging
+2979 195 is debugging
+2979 125 has taken a dongle -124 
+2980 125 has taken a dongle -125 
+2980 125 is compiling
+3003 64 is refactoring
+3036 48 is refactoring
+3037 195 is refactoring
+3038 158 is debugging
+3039 58 is refactoring
+3040 121 is debugging
+3040 129 has taken a dongle -128 
+3041 129 has taken a dongle -129 
+3042 129 is compiling
+3044 92 has taken a dongle -91 
+3070 92 has taken a dongle -92 
+3075 92 is compiling
+3075 158 is refactoring
+3077 172 has taken a dongle -171 
+3077 172 has taken a dongle -172 
+3077 172 is compiling
+3078 50 is refactoring
+3079 54 is debugging
+3079 72 is debugging
+3080 67 is refactoring
+3080 41 is refactoring
+3101 121 is refactoring
+3120 54 is refactoring
+3121 52 is debugging
+3122 41 has taken a dongle -40 
+3123 41 has taken a dongle -41 
+3123 41 is compiling
+3146 174 has taken a dongle -173 
+3147 174 has taken a dongle -174 
+3147 174 is compiling
+3148 129 is debugging
+3173 187 has taken a dongle -186 
+3174 187 has taken a dongle -187 
+3174 187 is compiling
+3177 92 is debugging
+3177 102 is debugging
+3178 9 has taken a dongle -8 
+3179 9 has taken a dongle -9 
+3179 9 is compiling
+3179 127 is debugging
+3214 172 is debugging
+3238 127 is refactoring
+3238 185 is debugging
+3239 92 is refactoring
+3239 62 has taken a dongle -61 
+3240 62 has taken a dongle -62 
+3240 62 is compiling
+3241 86 has taken a dongle -85 
+3241 86 has taken a dongle -86 
+3242 86 is compiling
+3262 84 has taken a dongle -83 
+3266 84 has taken a dongle -84 
+3267 84 is compiling
+3268 172 is refactoring
+3302 187 is debugging
+3322 185 is refactoring
+3358 198 has taken a dongle -197 
+3359 198 has taken a dongle -198 
+3360 198 is compiling
+3361 62 is debugging
+3362 114 has taken a dongle -113 
+3363 114 has taken a dongle -114 
+3363 114 is compiling
+3364 86 is debugging
+3384 57 is debugging
+3387 185 has taken a dongle -184 
+3387 185 has taken a dongle -185 
+3388 185 is compiling
+3389 96 has taken a dongle -95 
+3390 96 has taken a dongle -96 
+3390 96 is compiling
+3392 98 has taken a dongle -97 
+3393 98 has taken a dongle -98 
+3393 98 is compiling
+3395 62 is refactoring
+3415 86 is refactoring
+3416 84 is debugging
+3417 57 is refactoring
+3418 187 is refactoring
+3419 19 has taken a dongle -18 
+3420 19 has taken a dongle -19 
+3421 19 is compiling
+3454 189 has taken a dongle -188 
+3455 189 has taken a dongle -189 
+3455 189 is compiling
+3456 21 has taken a dongle -20 
+3457 21 has taken a dongle -21 
+3457 21 is compiling
+3458 169 has taken a dongle -168 
+3459 169 has taken a dongle -169 
+3459 169 is compiling
+3460 17 has taken a dongle -16 
+3460 17 has taken a dongle -17 
+3461 17 is compiling
+3463 84 is refactoring
+3464 135 is compiling
+3466 198 is debugging
+3488 114 is debugging
+3490 81 has taken a dongle -80 
+3490 81 has taken a dongle -81 
+3491 81 is compiling
+3491 185 is debugging
+3492 198 is refactoring
+3493 96 is debugging
+3493 30 has taken a dongle -29 
+3494 30 has taken a dongle -30 
+3494 30 is compiling
+3528 98 is debugging
+3529 35 has taken a dongle -34 
+3529 35 has taken a dongle -35 
+3530 35 is compiling
+3530 181 has taken a dongle -180 
+3531 181 has taken a dongle -181 
+3531 181 is compiling
+3532 19 is debugging
+3533 114 is refactoring
+3556 88 is debugging
+==426848== ---Thread-Announcement------------------------------------------
+==426848== 
+==426848== Thread #18 was created
+==426848==    at 0x499DA33: clone (clone.S:76)
+==426848==    by 0x499E92E: __clone_internal (clone-internal.c:83)
+==426848==    by 0x490C698: create_thread (pthread_create.c:295)
+==426848==    by 0x490D1BF: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==426848==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x401804: start_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x401B10: main (in /home/atabit/Desktop/codexion/a.out)
+==426848== 
+==426848== ----------------------------------------------------------------
+==426848== 
+==426848== Thread #18: pthread_cond_{signal,broadcast}: associated lock is not held by calling thread
+==426848==    at 0x48513D6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x490BFEE: __pthread_cond_wait_common (pthread_cond_wait.c:516)
+==426848==    by 0x490BFEE: pthread_cond_timedwait@@GLIBC_2.3.2 (pthread_cond_wait.c:652)
+==426848==    by 0x48545D4: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x402AA6: compile (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x40139D: coder_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x490CA82: start_thread (pthread_create.c:442)
+==426848==    by 0x499DA43: clone (clone.S:100)
+==426848== 
+==426848== ---Thread-Announcement------------------------------------------
+==426848== 
+==426848== Thread #136 was created
+==426848==    at 0x499DA33: clone (clone.S:76)
+==426848==    by 0x499E92E: __clone_internal (clone-internal.c:83)
+==426848==    by 0x490C698: create_thread (pthread_create.c:295)
+==426848==    by 0x490D1BF: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==426848==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x401804: start_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x401B10: main (in /home/atabit/Desktop/codexion/a.out)
+==426848== 
+==426848== ----------------------------------------------------------------
+==426848== 
+==426848== Thread #136: pthread_cond_{signal,broadcast}: associated lock is not held by calling thread
+==426848==    at 0x48513D6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x490BFEE: __pthread_cond_wait_common (pthread_cond_wait.c:516)
+==426848==    by 0x490BFEE: pthread_cond_timedwait@@GLIBC_2.3.2 (pthread_cond_wait.c:652)
+==426848==    by 0x48545D4: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x402AA6: compile (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x40139D: coder_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x490CA82: start_thread (pthread_create.c:442)
+==426848==    by 0x499DA43: clone (clone.S:100)
+==426848== 
+==426848== ---Thread-Announcement------------------------------------------
+==426848== 
+==426848== Thread #66 was created
+==426848==    at 0x499DA33: clone (clone.S:76)
+==426848==    by 0x499E92E: __clone_internal (clone-internal.c:83)
+==426848==    by 0x490C698: create_thread (pthread_create.c:295)
+==426848==    by 0x490D1BF: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==426848==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x401804: start_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x401B10: main (in /home/atabit/Desktop/codexion/a.out)
+==426848== 
+==426848== ----------------------------------------------------------------
+==426848== 
+==426848== Thread #66: pthread_cond_{signal,broadcast}: associated lock is not held by calling thread
+==426848==    at 0x48513D6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x490BFEE: __pthread_cond_wait_common (pthread_cond_wait.c:516)
+==426848==    by 0x490BFEE: pthread_cond_timedwait@@GLIBC_2.3.2 (pthread_cond_wait.c:652)
+==426848==    by 0x48545D4: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x402ED2: wait_dongle_cooldown (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x40352D: take_dongles (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x401386: coder_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x490CA82: start_thread (pthread_create.c:442)
+==426848==    by 0x499DA43: clone (clone.S:100)
+==426848== 
+==426848== ---Thread-Announcement------------------------------------------
+==426848== 
+==426848== Thread #82 was created
+==426848==    at 0x499DA33: clone (clone.S:76)
+==426848==    by 0x499E92E: __clone_internal (clone-internal.c:83)
+==426848==    by 0x490C698: create_thread (pthread_create.c:295)
+==426848==    by 0x490D1BF: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==426848==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x401804: start_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x401B10: main (in /home/atabit/Desktop/codexion/a.out)
+==426848== 
+==426848== ----------------------------------------------------------------
+==426848== 
+==426848== Thread #82: pthread_cond_{signal,broadcast}: associated lock is not held by calling thread
+==426848==    at 0x48513D6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x490BFEE: __pthread_cond_wait_common (pthread_cond_wait.c:516)
+==426848==    by 0x490BFEE: pthread_cond_timedwait@@GLIBC_2.3.2 (pthread_cond_wait.c:652)
+==426848==    by 0x48545D4: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x402AA6: compile (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x40139D: coder_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x490CA82: start_thread (pthread_create.c:442)
+==426848==    by 0x499DA43: clone (clone.S:100)
+==426848== 
+==426848== ---Thread-Announcement------------------------------------------
+==426848== 
+==426848== Thread #31 was created
+==426848==    at 0x499DA33: clone (clone.S:76)
+==426848==    by 0x499E92E: __clone_internal (clone-internal.c:83)
+==426848==    by 0x490C698: create_thread (pthread_create.c:295)
+==426848==    by 0x490D1BF: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==426848==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x401804: start_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x401B10: main (in /home/atabit/Desktop/codexion/a.out)
+==426848== 
+==426848== ----------------------------------------------------------------
+==426848== 
+==426848== Thread #31: pthread_cond_{signal,broadcast}: associated lock is not held by calling thread
+==426848==    at 0x48513D6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x490BFEE: __pthread_cond_wait_common (pthread_cond_wait.c:516)
+==426848==    by 0x490BFEE: pthread_cond_timedwait@@GLIBC_2.3.2 (pthread_cond_wait.c:652)
+==426848==    by 0x48545D4: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x402AA6: compile (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x40139D: coder_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x490CA82: start_thread (pthread_create.c:442)
+==426848==    by 0x499DA43: clone (clone.S:100)
+==426848== 
+==426848== ---Thread-Announcement------------------------------------------
+==426848== 
+==426848== Thread #99 was created
+==426848==    at 0x499DA33: clone (clone.S:76)
+==426848==    by 0x499E92E: __clone_internal (clone-internal.c:83)
+==426848==    by 0x490C698: create_thread (pthread_create.c:295)
+==426848==    by 0x490D1BF: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==426848==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x401804: start_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x401B10: main (in /home/atabit/Desktop/codexion/a.out)
+==426848== 
+==426848== ----------------------------------------------------------------
+==426848== 
+==426848== Thread #99: pthread_cond_{signal,broadcast}: associated lock is not held by calling thread
+==426848==    at 0x48513D6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x490BFEE: __pthread_cond_wait_common (pthread_cond_wait.c:516)
+==426848==    by 0x490BFEE: pthread_cond_timedwait@@GLIBC_2.3.2 (pthread_cond_wait.c:652)
+==426848==    by 0x48545D4: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x402CCD: debug (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x4013C6: coder_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x490CA82: start_thread (pthread_create.c:442)
+==426848==    by 0x499DA43: clone (clone.S:100)
+==426848== 
+==426848== ---Thread-Announcement------------------------------------------
+==426848== 
+==426848== Thread #20 was created
+==426848==    at 0x499DA33: clone (clone.S:76)
+==426848==    by 0x499E92E: __clone_internal (clone-internal.c:83)
+==426848==    by 0x490C698: create_thread (pthread_create.c:295)
+==426848==    by 0x490D1BF: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==426848==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x401804: start_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x401B10: main (in /home/atabit/Desktop/codexion/a.out)
+==426848== 
+==426848== ----------------------------------------------------------------
+==426848== 
+==426848== Thread #20: pthread_cond_{signal,broadcast}: associated lock is not held by calling thread
+==426848==    at 0x48513D6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x490BFEE: __pthread_cond_wait_common (pthread_cond_wait.c:516)
+==426848==    by 0x490BFEE: pthread_cond_timedwait@@GLIBC_2.3.2 (pthread_cond_wait.c:652)
+==426848==    by 0x48545D4: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x402CCD: debug (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x4013C6: coder_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x490CA82: start_thread (pthread_create.c:442)
+==426848==    by 0x499DA43: clone (clone.S:100)
+==426848== 
+==426848== ---Thread-Announcement------------------------------------------
+==426848== 
+==426848== Thread #115 was created
+==426848==    at 0x499DA33: clone (clone.S:76)
+==426848==    by 0x499E92E: __clone_internal (clone-internal.c:83)
+==426848==    by 0x490C698: create_thread (pthread_create.c:295)
+==426848==    by 0x490D1BF: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==426848==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x401804: start_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x401B10: main (in /home/atabit/Desktop/codexion/a.out)
+==426848== 
+==426848== ----------------------------------------------------------------
+==426848== 
+==426848== Thread #115: pthread_cond_{signal,broadcast}: associated lock is not held by calling thread
+==426848==    at 0x48513D6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x490BFEE: __pthread_cond_wait_common (pthread_cond_wait.c:516)
+==426848==    by 0x490BFEE: pthread_cond_timedwait@@GLIBC_2.3.2 (pthread_cond_wait.c:652)
+==426848==    by 0x48545D4: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x402BBD: refactor (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x4013DD: coder_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x490CA82: start_thread (pthread_create.c:442)
+==426848==    by 0x499DA43: clone (clone.S:100)
+==426848== 
+3613 159 burned out
+
+
+
+==426848== ---Thread-Announcement------------------------------------------
+==426848== 
+==426848== Thread #197 was created
+==426848==    at 0x499DA33: clone (clone.S:76)
+==426848==    by 0x499E92E: __clone_internal (clone-internal.c:83)
+==426848==    by 0x490C698: create_thread (pthread_create.c:295)
+==426848==    by 0x490D1BF: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==426848==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x401804: start_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x401B10: main (in /home/atabit/Desktop/codexion/a.out)
+==426848== 
+==426848== ----------------------------------------------------------------
+==426848== 
+==426848== Thread #197: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==426848==    at 0x48513D6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x490BFEE: __pthread_cond_wait_common (pthread_cond_wait.c:516)
+==426848==    by 0x490BFEE: pthread_cond_timedwait@@GLIBC_2.3.2 (pthread_cond_wait.c:652)
+==426848==    by 0x48545D4: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x402ED2: wait_dongle_cooldown (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x40352D: take_dongles (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x401386: coder_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x490CA82: start_thread (pthread_create.c:442)
+==426848==    by 0x499DA43: clone (clone.S:100)
+==426848== 
+3614  wait_dongle_cooldown fail coder id -> 196  
+coder 196 EXIT
+3615  wait_dongle_cooldown fail coder id -> 128  
+coder 128 EXIT
+coder 86 EXIT
+3616  wait_dongle_cooldown fail coder id -> 197  
+coder 197 EXIT
+3616 153 is compiling
+3617  wait_dongle_cooldown fail coder id -> 61  
+coder 61 EXIT
+coder 84 EXIT
+3618  wait_dongle_cooldown fail coder id -> 124  
+coder 124 EXIT
+coder 135 EXIT
+==426848== ---Thread-Announcement------------------------------------------
+==426848== 
+==426848== Thread #22 was created
+==426848==    at 0x499DA33: clone (clone.S:76)
+==426848==    by 0x499E92E: __clone_internal (clone-internal.c:83)
+==426848==    by 0x490C698: create_thread (pthread_create.c:295)
+==426848==    by 0x490D1BF: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==426848==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x401804: start_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x401B10: main (in /home/atabit/Desktop/codexion/a.out)
+==426848== 
+==426848== ----------------------------------------------------------------
+==426848== 
+==426848== Thread #22: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==426848==    at 0x48513D6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x490BFEE: __pthread_cond_wait_common (pthread_cond_wait.c:516)
+==426848==    by 0x490BFEE: pthread_cond_timedwait@@GLIBC_2.3.2 (pthread_cond_wait.c:652)
+==426848==    by 0x48545D4: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x402AA6: compile (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x40139D: coder_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x490CA82: start_thread (pthread_create.c:442)
+==426848==    by 0x499DA43: clone (clone.S:100)
+==426848== 
+coder 21 EXIT
+coder 121 EXIT
+==426848== ---Thread-Announcement------------------------------------------
+==426848== 
+==426848== Thread #65 was created
+==426848==    at 0x499DA33: clone (clone.S:76)
+==426848==    by 0x499E92E: __clone_internal (clone-internal.c:83)
+==426848==    by 0x490C698: create_thread (pthread_create.c:295)
+==426848==    by 0x490D1BF: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==426848==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x401804: start_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x401B10: main (in /home/atabit/Desktop/codexion/a.out)
+==426848== 
+==426848== ----------------------------------------------------------------
+==426848== 
+==426848== Thread #65: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==426848==    at 0x48513D6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x490BFEE: __pthread_cond_wait_common (pthread_cond_wait.c:516)
+==426848==    by 0x490BFEE: pthread_cond_timedwait@@GLIBC_2.3.2 (pthread_cond_wait.c:652)
+==426848==    by 0x48545D4: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x402ED2: wait_dongle_cooldown (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x4030B0: take_dongle (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x40331C: take_dongles (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x401386: coder_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x490CA82: start_thread (pthread_create.c:442)
+==426848==    by 0x499DA43: clone (clone.S:100)
+==426848== 
+3633  wait_dongle_cooldown fail coder id -> 154  
+coder 154 EXIT
+3634  wait_dongle_cooldown fail coder id -> 152  
+coder 152 EXIT
+3634 1 is refactoring
+3635 145 is compiling
+3635 93 is debugging
+3636 173 is debugging
+3636 143 is debugging
+3636 147 is debugging
+3637 165 has taken a dongle -164 
+3637 165 has taken a dongle -165 
+3638 51 is refactoring
+coder 164 EXIT
+3640 75 is debugging
+coder 165 EXIT
+3641 24 has taken a dongle -23 
+3642 149 is debugging
+3643 70 is debugging
+3643 7 is refactoring
+3644 5 is refactoring
+3644 112 has taken a dongle -111 
+3645 112 has taken a dongle -112 
+3645 106 has taken a dongle -105 
+3646 106 has taken a dongle -106 
+coder 106 EXIT
+3647 11 has taken a dongle -10 
+coder 113 EXIT
+3648 11 has taken a dongle -11 
+3650  wait_dongle_cooldown fail coder id -> 107  
+coder 107 EXIT
+3651 40 is debugging
+coder 11 EXIT
+3653  wait_dongle_cooldown fail coder id -> 10  
+coder 10 EXIT
+3653 161 is refactoring
+3654 71 is debugging
+coder 1 EXIT
+3656 77 is debugging
+coder 173 EXIT
+3657 90 is debugging
+coder 93 EXIT
+coder 56 EXIT
+3658 171 is debugging
+coder 51 EXIT
+3659 141 is refactoring
+3660 79 is debugging
+3660 53 is refactoring
+3660 59 is debugging
+3661 109 has taken a dongle -108 
+3661 109 has taken a dongle -109 
+3662 82 is debugging
+coder 109 EXIT
+3663  wait_dongle_cooldown fail coder id -> 108  
+coder 108 EXIT
+3664 131 has taken a dongle -130 
+3664 131 has taken a dongle -131 
+coder 7 EXIT
+3666 188 is refactoring
+3667 8 is refactoring
+3667 186 is debugging
+3667 150 is debugging
+3668 160 is debugging
+3668 6 is refactoring
+3669 162 is debugging
+3670 142 is refactoring
+3670 73 is refactoring
+3671 140 has taken a dongle -139 
+3672 140 has taken a dongle -140 
+coder 140 EXIT
+3673 55 has taken a dongle -54 
+3673 55 has taken a dongle -55 
+coder 55 EXIT
+coder 161 EXIT
+coder 54 EXIT
+3676 68 has taken a dongle -67 
+3676 68 has taken a dongle -68 
+coder 68 EXIT
+3677 47 has taken a dongle -46 
+3677 47 has taken a dongle -47 
+coder 47 EXIT
+3679 115 is refactoring
+coder 71 EXIT
+coder 48 EXIT
+coder 171 EXIT
+coder 175 EXIT
+3682 89 is refactoring
+3683 44 is refactoring
+coder 79 EXIT
+coder 90 EXIT
+3686 97 is debugging
+3687 14 has taken a dongle -13 
+3687 14 has taken a dongle -14 
+3688 28 has taken a dongle -27 
+3688 28 has taken a dongle -28 
+coder 28 EXIT
+3692 36 is refactoring
+3692 167 has taken a dongle -166 
+3704 167 has taken a dongle -167 
+coder 167 EXIT
+coder 89 EXIT
+coder 44 EXIT
+3708 58 has taken a dongle -57 
+3709 58 has taken a dongle -58 
+coder 58 EXIT
+3710 69 is debugging
+coder 57 EXIT
+3711 125 is debugging
+3712 76 is refactoring
+3713 94 has taken a dongle -93 
+3713 94 has taken a dongle -94 
+coder 94 EXIT
+3715 72 is refactoring
+coder 36 EXIT
+3716 91 is debugging
+3717 129 is refactoring
+3717 117 has taken a dongle -116 
+3718 117 has taken a dongle -117 
+coder 117 EXIT
+3718 148 has taken a dongle -147 
+coder 116 EXIT
+coder 118 EXIT
+3720 45 is refactoring
+3721 174 is debugging
+3721 41 is debugging
+coder 92 EXIT
+3722 110 is debugging
+coder 172 EXIT
+3722 9 is debugging
+3723 185 is refactoring
+3723 189 is debugging
+3724 37 has taken a dongle -36 
+3724 37 has taken a dongle -37 
+coder 37 EXIT
+3725 63 has taken a dongle -62 
+3725 63 has taken a dongle -63 
+coder 63 EXIT
+3726 15 is refactoring
+coder 158 EXIT
+coder 181 EXIT
+coder 187 EXIT
+3727  wait_dongle_cooldown fail coder id -> 122  
+coder 122 EXIT
+coder 30 EXIT
+3727  wait_dongle_cooldown fail coder id -> 83  
+coder 83 EXIT
+3728  wait_dongle_cooldown fail coder id -> 134  
+coder 134 EXIT
+coder 19 EXIT
+3728  wait_dongle_cooldown fail coder id -> 20  
+coder 20 EXIT
+3729  wait_dongle_cooldown fail coder id -> 157  
+coder 157 EXIT
+3730  wait_dongle_cooldown fail coder id -> 180  
+coder 180 EXIT
+3731  wait_dongle_cooldown fail coder id -> 126  
+coder 126 EXIT
+3731  wait_dongle_cooldown fail coder id -> 87  
+coder 87 EXIT
+coder 125 EXIT
+3733  wait_dongle_cooldown fail coder id -> 170  
+coder 170 EXIT
+coder 98 EXIT
+3733  wait_dongle_cooldown fail coder id -> 34  
+coder 34 EXIT
+3734 46 is refactoring
+coder 114 EXIT
+coder 72 EXIT
+3737  wait_dongle_cooldown fail coder id -> 146  
+coder 146 EXIT
+3738  wait_dongle_cooldown fail coder id -> 144  
+coder 144 EXIT
+coder 129 EXIT
+coder 91 EXIT
+coder 64 EXIT
+coder 88 EXIT
+coder 153 EXIT
+3740  wait_dongle_cooldown fail coder id -> 136  
+coder 136 EXIT
+3741 24 has taken a dongle -24 
+coder 24 EXIT
+coder 112 EXIT
+coder 174 EXIT
+3744  wait_dongle_cooldown fail coder id -> 25  
+coder 25 EXIT
+3747  wait_dongle_cooldown fail coder id -> 111  
+coder 111 EXIT
+3748 104 has taken a dongle -103 
+3748 104 has taken a dongle -104 
+coder 147 EXIT
+coder 103 EXIT
+3750 99 is debugging
+coder 75 EXIT
+3751 177 is debugging
+3752 49 is debugging
+coder 149 EXIT
+3752 183 has taken a dongle -182 
+3753 183 has taken a dongle -183 
+coder 183 EXIT
+coder 182 EXIT
+coder 184 EXIT
+3757 123 is refactoring
+coder 46 EXIT
+coder 130 EXIT
+coder 131 EXIT
+coder 40 EXIT
+3759 192 has taken a dongle -191 
+3759  wait_dongle_cooldown fail coder id -> 139  
+coder 139 EXIT
+coder 59 EXIT
+coder 53 EXIT
+coder 82 EXIT
+coder 67 EXIT
+3761 176 has taken a dongle -175 
+3762 176 has taken a dongle -176 
+coder 176 EXIT
+coder 150 EXIT
+coder 188 EXIT
+coder 186 EXIT
+coder 14 EXIT
+coder 162 EXIT
+3764  wait_dongle_cooldown fail coder id -> 27  
+coder 27 EXIT
+coder 6 EXIT
+3765  wait_dongle_cooldown fail coder id -> 13  
+coder 13 EXIT
+coder 29 EXIT
+coder 160 EXIT
+coder 73 EXIT
+3766 74 is debugging
+coder 115 EXIT
+3767 3 has taken a dongle -2 
+3767 3 has taken a dongle -3 
+coder 3 EXIT
+3769  wait_dongle_cooldown fail coder id -> 2  
+coder 2 EXIT
+coder 166 EXIT
+3771 42 is refactoring
+coder 95 EXIT
+3772 50 has taken a dongle -49 
+3772 50 has taken a dongle -50 
+coder 50 EXIT
+3774 52 is refactoring
+3775 102 is refactoring
+3775 148 has taken a dongle -148 
+coder 148 EXIT
+3777 169 is debugging
+coder 123 EXIT
+3778  wait_dongle_cooldown fail coder id -> 194  
+coder 194 EXIT
+coder 17 EXIT
+coder 62 EXIT
+coder 35 EXIT
+3780  wait_dongle_cooldown fail coder id -> 65  
+coder 65 EXIT
+3780  wait_dongle_cooldown fail coder id -> 120  
+coder 120 EXIT
+coder 76 EXIT
+coder 198 EXIT
+coder 145 EXIT
+3782  wait_dongle_cooldown fail coder id -> 85  
+coder 85 EXIT
+3782  wait_dongle_cooldown fail coder id -> 16  
+coder 16 EXIT
+3782  wait_dongle_cooldown fail coder id -> 23  
+coder 23 EXIT
+coder 185 EXIT
+coder 45 EXIT
+coder 41 EXIT
+coder 9 EXIT
+coder 189 EXIT
+coder 110 EXIT
+coder 15 EXIT
+3785 159 is refactoring
+coder 143 EXIT
+coder 104 EXIT
+coder 105 EXIT
+coder 70 EXIT
+3786 101 is refactoring
+coder 5 EXIT
+coder 132 EXIT
+3788 192 has taken a dongle -192 
+coder 141 EXIT
+coder 77 EXIT
+coder 8 EXIT
+coder 142 EXIT
+coder 97 EXIT
+coder 42 EXIT
+coder 168 EXIT
+coder 99 EXIT
+coder 177 EXIT
+coder 49 EXIT
+3794 96 is refactoring
+coder 81 EXIT
+coder 52 EXIT
+coder 69 EXIT
+3796  wait_dongle_cooldown fail coder id -> 163  
+coder 163 EXIT
+coder 74 EXIT
+coder 192 EXIT
+coder 191 EXIT
+3797  wait_dongle_cooldown fail coder id -> 190  
+coder 190 EXIT
+3798 38 is debugging
+coder 102 EXIT
+coder 169 EXIT
+coder 159 EXIT
+coder 101 EXIT
+coder 96 EXIT
+coder 38 EXIT
+^C==426848== 
+==426848== Process terminating with default action of signal 2 (SIGINT)
+==426848==    at 0x49090D7: __futex_abstimed_wait_common64 (futex-internal.c:57)
+==426848==    by 0x49090D7: __futex_abstimed_wait_common (futex-internal.c:87)
+==426848==    by 0x49090D7: __futex_abstimed_wait_cancelable64 (futex-internal.c:139)
+==426848==    by 0x490E5E3: __pthread_clockjoin_ex (pthread_join_common.c:105)
+==426848==    by 0x48508F5: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==426848==    by 0x401A23: start_routine (in /home/atabit/Desktop/codexion/a.out)
+==426848==    by 0x401B10: main (in /home/atabit/Desktop/codexion/a.out)
+==426848== 
+==426848== Use --history-level=approx or =none to gain increased speed, at
+==426848== the cost of reduced accuracy of conflicting-access information
+==426848== For lists of detected and suppressed errors, rerun with: -s
+==426848== ERROR SUMMARY: 11 errors from 11 contexts (suppressed: 42076 from 451)
