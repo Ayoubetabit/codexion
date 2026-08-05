@@ -45,17 +45,32 @@ void *coder_routine(void *arg)
     while (i < coder->infos->nbr_of_compiles && sim_state(coder->infos) == 1)
     { 
         if (!take_dongles(coder))
-            break;
+        {
+            pthread_mutex_lock(&coder->infos->print_mutex);
+                    printf("\033[31mtake_dongles out fail c%d\033[0m\n", coder->id);
+                pthread_mutex_unlock(&coder->infos->print_mutex);
+                break;}
         if (!compile(coder))
         {
             release_dongles(coder);
-            break;
+            pthread_mutex_lock(&coder->infos->print_mutex);
+                    printf("\033[31mcompile fail c%d\033[0m\n", coder->id);
+                pthread_mutex_unlock(&coder->infos->print_mutex);
+                break;
         }
         release_dongles(coder);
         if(!debug(coder))
-            break;
+        {
+            pthread_mutex_lock(&coder->infos->print_mutex);
+                    printf("\033[31mdebug fail c%d\033[0m\n", coder->id);
+                pthread_mutex_unlock(&coder->infos->print_mutex);
+                break;}
         if (!refactor(coder))
-            break;
+        {
+            pthread_mutex_lock(&coder->infos->print_mutex);
+                    printf("\033[31mrefactor fail c%d\033[0m\n", coder->id);
+                pthread_mutex_unlock(&coder->infos->print_mutex);
+                break;}
         pthread_mutex_lock(&coder->cmp_times_mutex);
         coder->compiling_times += 1;
         pthread_mutex_unlock(&coder->cmp_times_mutex);
@@ -177,6 +192,7 @@ int start_routine(t_sim *sim)
         {
             coder = sim->coders[i];
             pthread_join(coder->thread, NULL);
+            
             i++;
         }
         return (0);
@@ -193,6 +209,7 @@ int start_routine(t_sim *sim)
     {
         coder = sim->coders[i];
         pthread_join(coder->thread, NULL);
+        printf("coder %d EXIT\n", coder->id);
         i++;
     }
     return (1);

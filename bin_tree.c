@@ -35,16 +35,19 @@ int add_node(t_coder *coder, t_dongle *dongle)
 
 void pop_node(t_heap *heap)
 {
+//     pthread_mutex_lock(&heap->mutex);
     heap->nodes[0] = heap->nodes[heap->current_size - 1];
     heap->current_size--;
+    heapify_down(heap);
+    // pthread_mutex_unlock(&heap->mutex);
 }
 
-t_coder *pick_root(t_heap *heap)
+int pick_root(t_heap *heap)
 {
     t_coder     *root;
 
+    pthread_mutex_lock(&heap->mutex);
     root = heap->nodes[0];
-    pop_node(heap);
-    heapify_down(heap);
-    return (root);
+    pthread_mutex_unlock(&heap->mutex);
+    return (root->id);
 }

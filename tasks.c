@@ -83,10 +83,10 @@ int refactor(void *arg)
 
 int debug(void *arg)
 {
-    t_coder         *coder;
-    t_infos         *infos;
-    struct timespec ts;
-    int             res;
+    t_coder             *coder;
+    t_infos             *infos;
+    struct timespec     ts;
+    int                 res;
 
     coder = (t_coder *)arg;
     infos = coder->infos;
