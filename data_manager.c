@@ -103,25 +103,3 @@ int fill_data(int argc, char ** argv, t_sim ** simulation)
     return (1);
 }
 
-void free_data(t_sim *sim)
-{
-    int i;
-    int coder_nbr;
-
-    i = 0;
-    coder_nbr = ft_atoi(sim->parsed_arguments[1]);
-    free(sim->infos);
-    free(sim->monitor);
-
-    i = 0;
-    while(i < coder_nbr)
-    {
-        pthread_mutex_destroy(&sim->dongles[i]->mutex);
-        free(sim->dongles[i]);
-        free(sim->coders[i]);
-        i++;
-    }
-    free(sim->dongles);
-    free(sim->coders);
-    free(sim);
-}

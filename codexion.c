@@ -1,14 +1,14 @@
-/* ************************************************************************** */
+/******************************************************************************/
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   codexion.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ayoube <ayoube@student.42.fr>              +#+  +:+       +#+        */
+/*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:15:59 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/02 18:28:11 by ayoube           ###   ########.fr       */
+/*   Updated: 2026/08/06 13:13:25 by atabit           ###   ########.fr       */
 /*                                                                            */
-/* ************************************************************************** */
+/******************************************************************************/
 
 
 
@@ -45,32 +45,17 @@ void *coder_routine(void *arg)
     while (i < coder->infos->nbr_of_compiles && sim_state(coder->infos) == 1)
     { 
         if (!take_dongles(coder))
-        {
-            pthread_mutex_lock(&coder->infos->print_mutex);
-                    printf("\033[31mtake_dongles out fail c%d\033[0m\n", coder->id);
-                pthread_mutex_unlock(&coder->infos->print_mutex);
-                break;}
+                break;
         if (!compile(coder))
         {
             release_dongles(coder);
-            pthread_mutex_lock(&coder->infos->print_mutex);
-                    printf("\033[31mcompile fail c%d\033[0m\n", coder->id);
-                pthread_mutex_unlock(&coder->infos->print_mutex);
-                break;
+            break;
         }
         release_dongles(coder);
         if(!debug(coder))
-        {
-            pthread_mutex_lock(&coder->infos->print_mutex);
-                    printf("\033[31mdebug fail c%d\033[0m\n", coder->id);
-                pthread_mutex_unlock(&coder->infos->print_mutex);
-                break;}
+            break;
         if (!refactor(coder))
-        {
-            pthread_mutex_lock(&coder->infos->print_mutex);
-                    printf("\033[31mrefactor fail c%d\033[0m\n", coder->id);
-                pthread_mutex_unlock(&coder->infos->print_mutex);
-                break;}
+            break;
         pthread_mutex_lock(&coder->cmp_times_mutex);
         coder->compiling_times += 1;
         pthread_mutex_unlock(&coder->cmp_times_mutex);
@@ -86,7 +71,6 @@ int monitor_task(t_sim *sim)
     long long time_state;
     int res;
     int l;
-
     i = 0;
     l = 0;
     res = 0;
@@ -112,7 +96,6 @@ int monitor_task(t_sim *sim)
             {
                 pthread_mutex_lock(&sim->infos->sim_mutex);
                 sim->infos->simulation_state = 0;
-                pthread_cond_broadcast(&sim->infos->cond);
                 pthread_mutex_unlock(&sim->infos->sim_mutex);
                 pthread_mutex_lock(&sim->infos->print_mutex);
                 printf("%lld %d burned out\n\n\n\n", get_time_ms() - sim_start(sim->infos), coders[i]->id);
@@ -158,7 +141,7 @@ int start_routine(t_sim *sim)
     t_coder *coder;
 
     i = 0;
-    coder_nbr = ft_atoi(sim->parsed_arguments[1]);
+    coder_nbr = atoi(sim->parsed_arguments[1]);
     
     while(i < coder_nbr)
     {
@@ -209,7 +192,6 @@ int start_routine(t_sim *sim)
     {
         coder = sim->coders[i];
         pthread_join(coder->thread, NULL);
-        printf("coder %d EXIT\n", coder->id);
         i++;
     }
     return (1);

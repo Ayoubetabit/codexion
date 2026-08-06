@@ -90,7 +90,6 @@ typedef struct s_sim{
 // printf("\033[33mWarning!\033[0m\n");
 
 
-int         ft_atoi(char *str);
 char        *ft_strip(char *str);
 int         is_valid_nbr(char *nbr);
 int         fill_data(int argc, char ** argv, t_sim ** simulation);
@@ -103,7 +102,6 @@ int         debug(void *arg);
 void        smart_sleep(int time, t_infos *infos);
 int         sim_state(t_infos *infos);
 long long   sim_start(t_infos *infos);
-void        deadline(struct timespec *ts, int time_ms);
 int         take_dongles(t_coder *coder);
 void        release_dongles(t_coder *coder);
 void        unlock_dongle(t_dongle *dongle);

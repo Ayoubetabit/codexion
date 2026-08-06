@@ -22,30 +22,3 @@ int sim_state(t_infos *infos)
     pthread_mutex_unlock(&infos->sim_mutex);
     return(state);
 }
-
-void deadline(struct timespec *ts, int time_ms)
-{
-    clock_gettime(CLOCK_REALTIME, ts);
-    ts->tv_sec += time_ms / 1000;
-    ts->tv_nsec += (time_ms % 1000) * 1000000;
-    if (ts->tv_nsec >= 1000000000)
-    {
-        ts->tv_nsec -= 1000000000;
-        ts->tv_sec ++;
-    }
-}
-
-// void wake_all(t_sim *sim)
-// {
-//     int     i;
-
-//     i = 0;
-//     while (i < atoi(sim->parsed_arguments[1]))
-//     {
-//         pthread_mutex_lock(&sim->dongles[i]->heap->mutex);
-//         pthread_cond_broadcast(&sim->dongles[i]->cond);
-//         pthread_mutex_unlock(&sim->dongles[i]->heap->mutex);
-//         i++;
-//     }
-// }
-
