@@ -1,14 +1,14 @@
-/* ************************************************************************** */
+/******************************************************************************/
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   data_manager.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ayoube <ayoube@student.42.fr>              +#+  +:+       +#+        */
+/*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:16:44 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/02 18:23:00 by ayoube           ###   ########.fr       */
+/*   Updated: 2026/08/06 19:37:35 by atabit           ###   ########.fr       */
 /*                                                                            */
-/* ************************************************************************** */
+/******************************************************************************/
 
 #include "codexion.h"
 
@@ -53,7 +53,7 @@ t_dongle ** create_dongles(int nbr, t_sim * sim)
         if (!dongles[i])
             return (NULL);
         dongles[i]->id = i + 1;
-        dongles[i]->relese_time = 0;
+        dongles[i]->time_ready = 0;
         dongles[i]->has_taken = 0;
         dongles[i]->heap = malloc(sizeof(t_heap));
         if (!dongles[i]->heap)

@@ -1,14 +1,14 @@
-/* ************************************************************************** */
+/******************************************************************************/
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   codexion.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ayoube <ayoube@student.42.fr>              +#+  +:+       +#+        */
+/*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:16:30 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/02 18:16:59 by ayoube           ###   ########.fr       */
+/*   Updated: 2026/08/06 19:42:47 by atabit           ###   ########.fr       */
 /*                                                                            */
-/* ************************************************************************** */
+/******************************************************************************/
 
 #include <pthread.h>
 #include <stddef.h>
@@ -51,7 +51,7 @@ typedef struct s_dongle{
     pthread_mutex_t mutex;
     pthread_cond_t  cond;
     int             has_taken;
-    long long       relese_time;
+    long long       time_ready;
     t_heap          *heap;
 } t_dongle;
 
@@ -104,7 +104,6 @@ int         sim_state(t_infos *infos);
 long long   sim_start(t_infos *infos);
 int         take_dongles(t_coder *coder);
 void        release_dongles(t_coder *coder);
-void        unlock_dongle(t_dongle *dongle);
 void        heapify_down(t_heap *heap);
 void        heapify_up(t_heap *heap);
 int         add_node(t_coder *coder, t_dongle *dongle);
