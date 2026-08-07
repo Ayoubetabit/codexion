@@ -6,7 +6,7 @@
 /*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:17:04 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/07 11:00:37 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/07 12:01:55 by atabit           ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -64,20 +64,9 @@ void    release_dongles(t_coder *coder)
     unlock_dongle(coder->dongle_second, coder->infos);
 }
 
-
-int try_claim(t_dongle *d1, t_dongle *d2, t_coder *coder)
+int verify_dongles(t_dongle *first, t_dongle *second, t_coder *coder)
 {
-    t_dongle *first = d1;
-    t_dongle *second = d2;
 
-    if (first->id > second->id)
-    {
-        t_dongle *tmp = first;
-        first = second;
-        second = tmp;
-    }
-    if (!sim_state(coder->infos))
-        return (1);
     pthread_mutex_lock(&first->heap->mutex);
     if (first->heap->nodes[0]->id != coder->id || dongle_state(first) ||
         first->time_ready > get_time_ms())
@@ -93,19 +82,39 @@ int try_claim(t_dongle *d1, t_dongle *d2, t_coder *coder)
         pthread_mutex_unlock(&first->heap->mutex);
         return (0);
     }
-    if (!sim_state(coder->infos))
-    {
-        pthread_mutex_unlock(&second->heap->mutex);
-        pthread_mutex_unlock(&first->heap->mutex);
-        return (1);
-    }
+    return (1);
+}
+
+void catch_dongles(t_dongle *first, t_dongle *second, t_coder *coder)
+{
     lock_dongle(first, coder);
     lock_dongle(second, coder);
     pop_node(first->heap);
     pop_node(second->heap);
     pthread_mutex_unlock(&second->heap->mutex);
     pthread_mutex_unlock(&first->heap->mutex);
-    
+}
+
+int try_claim(t_dongle *d1, t_dongle *d2, t_coder *coder)
+{
+    t_dongle *first = d1;
+    t_dongle *second = d2;
+
+    if (first->id > second->id)
+    {
+        t_dongle *tmp = first;
+        first = second;
+        second = tmp;
+    }
+    if (!verify_dongles(first, second, coder))
+        return (0);
+    if (!sim_state(coder->infos))
+    {
+        pthread_mutex_unlock(&second->heap->mutex);
+        pthread_mutex_unlock(&first->heap->mutex);
+        return (1);
+    }
+    catch_dongles(first, second, coder);
     return (1);
 }
 
@@ -115,7 +124,7 @@ int take_dongles(t_coder *coder)
     request_dongle(coder->dongle_second, coder);
     while (sim_state(coder->infos) &&
             !try_claim(coder->dongle_first, coder->dongle_second, coder))
-        usleep(1000);
+        usleep(500);
     if (!sim_state(coder->infos))
             return (0);
 
