@@ -1,14 +1,14 @@
-/* ************************************************************************** */
+/******************************************************************************/
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   bin_tree.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ayoube <ayoube@student.42.fr>              +#+  +:+       +#+        */
+/*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:16:10 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/01 17:22:56 by ayoube           ###   ########.fr       */
+/*   Updated: 2026/08/07 10:18:10 by atabit           ###   ########.fr       */
 /*                                                                            */
-/* ************************************************************************** */
+/******************************************************************************/
 
 #include "codexion.h"
 
@@ -19,14 +19,18 @@ int add_node(t_coder *coder, t_dongle *dongle)
     heap = dongle->heap;
     if (!heap->current_size)
     {
+        pthread_mutex_lock(&coder->mutex);
         coder->heap_idx = 0;
+        pthread_mutex_unlock(&coder->mutex);
         heap->nodes[0] = coder;
         heap->current_size++;
         heap->nodes[heap->current_size] = NULL;
         return (1);
     }
 
+    pthread_mutex_lock(&coder->mutex);
     coder->heap_idx = heap->current_size - 1;
+    pthread_mutex_unlock(&coder->mutex);
     heap->nodes[heap->current_size] = coder;
     heap->current_size++;
     heapify_up(heap);

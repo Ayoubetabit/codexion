@@ -1,14 +1,14 @@
-/* ************************************************************************** */
+/******************************************************************************/
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   min_heap.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ayoube <ayoube@student.42.fr>              +#+  +:+       +#+        */
+/*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:17:40 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/01 17:17:42 by ayoube           ###   ########.fr       */
+/*   Updated: 2026/08/07 10:32:41 by atabit           ###   ########.fr       */
 /*                                                                            */
-/* ************************************************************************** */
+/******************************************************************************/
 
 #include "codexion.h"
 
@@ -21,24 +21,61 @@ void    swap(t_coder ** parent, t_coder ** child)
     *child = tmp;
 }
 
+void    fill_deadline(long long *deadline_1,
+        long long *deadline_2, t_coder *c1, t_coder *c2)
+{
+    pthread_mutex_lock(&c1->mutex);
+    *deadline_1 = (get_time_ms() - c1->last_compile) * -1;
+    pthread_mutex_unlock(&c1->mutex);
+    pthread_mutex_lock(&c2->mutex);
+    *deadline_2 = (get_time_ms() - c2->last_compile) * -1;
+    pthread_mutex_unlock(&c2->mutex);
+}
+
+void    fill_coders_var(int *cmp_1,
+        int *cmp_2, t_coder *c1, t_coder *c2, int idx)
+{
+    if (!idx)
+    {
+        pthread_mutex_lock(&c1->mutex);
+        *cmp_1 = c1->compiling_times;
+        pthread_mutex_unlock(&c1->mutex);
+        pthread_mutex_lock(&c2->mutex);
+        *cmp_2 = c2->compiling_times;
+        pthread_mutex_unlock(&c2->mutex);
+    }
+    else
+    {
+        pthread_mutex_lock(&c1->mutex);
+        *cmp_1 = c1->heap_idx;
+        pthread_mutex_unlock(&c1->mutex);
+        pthread_mutex_lock(&c2->mutex);
+        *cmp_2 = c2->heap_idx;
+        pthread_mutex_unlock(&c2->mutex);
+    }
+}
+
 int sched_compar(t_coder *el1, t_coder *el2, int sched)
 {
     long long deadline1;
     long long deadline2;
-
-    deadline1 = (get_time_ms() - el1->last_compile) * -1;
-    deadline2 = (get_time_ms() - el2->last_compile) * -1;
+    int         c1_var;
+    int         c2_var;
+    
+    fill_deadline(&deadline1, &deadline2, el1, el2);
     if (sched)
     {
         if (deadline1 != deadline2)
             return (deadline1 > deadline2);
-        if (el1->compiling_times != el2->compiling_times)
-            return (el1->compiling_times > el2->compiling_times);
+        fill_coders_var(&c1_var, &c2_var, el1, el2, 0);
+        if (c1_var != c2_var)
+                return (c1_var > c2_var);
         return (el1->id > el2->id);
     }
     else
     {
-        return (el1->heap_idx > el2->heap_idx);
+        fill_coders_var(&c1_var, &c2_var, el1, el2, 1);
+        return (c1_var > c2_var);
     }
 }
 
@@ -109,7 +146,7 @@ void    heapify_down(t_heap *heap)
             break;
         if (sec_child_idx >= heap->current_size)
             detected_child = fr_child_idx;
-        if (sched_compar(nodes[fr_child_idx], nodes[sec_child_idx], heap->schedular))
+        else if (sched_compar(nodes[fr_child_idx], nodes[sec_child_idx], heap->schedular))
             detected_child = fr_child_idx;
         else if (sched_compar(nodes[sec_child_idx], nodes[fr_child_idx], heap->schedular))
             detected_child = sec_child_idx;

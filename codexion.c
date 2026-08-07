@@ -6,7 +6,7 @@
 /*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:15:59 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/06 13:13:25 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/07 10:20:37 by atabit           ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -37,9 +37,9 @@ void *coder_routine(void *arg)
     while (coder->infos->simulation_state == 0)
         pthread_cond_wait(&coder->infos->cond, &coder->infos->sim_mutex);
     pthread_mutex_unlock(&coder->infos->sim_mutex);
-    pthread_mutex_lock(&coder->last_cmp_mutex);
+    pthread_mutex_lock(&coder->mutex);
     coder->last_compile = get_time_ms();
-    pthread_mutex_unlock(&coder->last_cmp_mutex);
+    pthread_mutex_unlock(&coder->mutex);
     if (coder->id % 2 == 0 && sim_state(coder->infos) == 1)
         smart_sleep(1, coder->infos);
     while (i < coder->infos->nbr_of_compiles && sim_state(coder->infos) == 1)
@@ -56,9 +56,12 @@ void *coder_routine(void *arg)
             break;
         if (!refactor(coder))
             break;
-        pthread_mutex_lock(&coder->cmp_times_mutex);
+        // pthread_mutex_lock(&coder->infos->print_mutex);
+        //         printf("%lld coder %d finish a cycle\n\n\n\n", get_time_ms() - sim_start(coder->infos), coder->id);
+        // pthread_mutex_unlock(&coder->infos->print_mutex);
+        pthread_mutex_lock(&coder->mutex);
         coder->compiling_times += 1;
-        pthread_mutex_unlock(&coder->cmp_times_mutex);
+        pthread_mutex_unlock(&coder->mutex);
         i++;
     }
     return (NULL);
@@ -77,20 +80,20 @@ int monitor_task(t_sim *sim)
     coders = sim->coders;
     while (i < atoi(sim->parsed_arguments[1]))
     {
-        pthread_mutex_lock(&coders[i]->cmp_times_mutex);
+        pthread_mutex_lock(&coders[i]->mutex);
         if (coders[i]->compiling_times == sim->infos->nbr_of_compiles)
         {
-            pthread_mutex_unlock(&coders[i]->cmp_times_mutex);
+            pthread_mutex_unlock(&coders[i]->mutex);
             i ++;
             l ++;
             continue;
         }
         else
         {
-            pthread_mutex_unlock(&coders[i]->cmp_times_mutex);
-            pthread_mutex_lock(&coders[i]->last_cmp_mutex);
+            pthread_mutex_unlock(&coders[i]->mutex);
+            pthread_mutex_lock(&coders[i]->mutex);
             time_state = get_time_ms() - coders[i]->last_compile;
-            pthread_mutex_unlock(&coders[i]->last_cmp_mutex);
+            pthread_mutex_unlock(&coders[i]->mutex);
             
             if (time_state >= sim->time_burnout)
             {

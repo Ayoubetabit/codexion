@@ -6,7 +6,7 @@
 /*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:16:30 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/06 19:42:47 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/07 10:16:04 by atabit           ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -61,8 +61,8 @@ struct  s_coder{
     t_dongle        *dongle_first;
     t_dongle        *dongle_second;
     t_infos         *infos;
-    pthread_mutex_t cmp_times_mutex;
-    pthread_mutex_t last_cmp_mutex;
+    pthread_mutex_t mutex;
+    // pthread_mutex_t last_cmp_mutex;
     long long       last_compile;
     int             compiling_times;
     int             heap_idx;

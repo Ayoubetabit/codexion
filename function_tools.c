@@ -1,14 +1,14 @@
-/* ************************************************************************** */
+/******************************************************************************/
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   function_tools.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ayoube <ayoube@student.42.fr>              +#+  +:+       +#+        */
+/*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:17:27 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/01 17:17:30 by ayoube           ###   ########.fr       */
+/*   Updated: 2026/08/07 09:40:48 by atabit           ###   ########.fr       */
 /*                                                                            */
-/* ************************************************************************** */
+/******************************************************************************/
 
 #include "codexion.h"
 
@@ -94,9 +94,9 @@ long long	get_time_ms(void)
 
 void smart_sleep(int time, t_infos *infos)
 {
-    long long start = get_time_ms();
+    long long start;
+
+    start = get_time_ms();
     while(get_time_ms() - start < time && sim_state(infos))
-    {
-        usleep(50);
-    }
+        usleep(100);
 }

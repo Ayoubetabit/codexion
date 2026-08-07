@@ -6,7 +6,7 @@
 /*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:16:44 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/06 19:37:35 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/07 10:16:52 by atabit           ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -28,8 +28,8 @@ t_coder ** create_coders(int nbr, t_dongle **dongles)
         coders[i]->id = i + 1;
         coders[i]->compiling_times = 0;
         coders[i]->last_compile = get_time_ms();
-        pthread_mutex_init(&coders[i]->cmp_times_mutex, NULL);
-        pthread_mutex_init(&coders[i]->last_cmp_mutex, NULL);
+        pthread_mutex_init(&coders[i]->mutex, NULL);
+        pthread_mutex_init(&coders[i]->mutex, NULL);
         if (i == 0)
             coders[i]->dongle_first = dongles[nbr - 1];
         else
