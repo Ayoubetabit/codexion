@@ -6,7 +6,7 @@
 /*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:16:10 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/07 10:18:10 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/08 13:53:27 by atabit           ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -14,7 +14,7 @@
 
 int add_node(t_coder *coder, t_dongle *dongle)
 {
-    t_heap      *heap;
+    t_heap  *heap;
 
     heap = dongle->heap;
     if (!heap->current_size)
@@ -27,7 +27,6 @@ int add_node(t_coder *coder, t_dongle *dongle)
         heap->nodes[heap->current_size] = NULL;
         return (1);
     }
-
     pthread_mutex_lock(&coder->mutex);
     coder->heap_idx = heap->current_size - 1;
     pthread_mutex_unlock(&coder->mutex);

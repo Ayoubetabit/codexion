@@ -6,7 +6,7 @@
 /*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:16:44 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/07 10:16:52 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/08 13:28:23 by atabit           ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -28,7 +28,6 @@ t_coder ** create_coders(int nbr, t_dongle **dongles)
         coders[i]->id = i + 1;
         coders[i]->compiling_times = 0;
         coders[i]->last_compile = get_time_ms();
-        pthread_mutex_init(&coders[i]->mutex, NULL);
         pthread_mutex_init(&coders[i]->mutex, NULL);
         if (i == 0)
             coders[i]->dongle_first = dongles[nbr - 1];
@@ -61,7 +60,6 @@ t_dongle ** create_dongles(int nbr, t_sim * sim)
         dongles[i]->heap->current_size = 0;
         dongles[i]->heap->capacity = 2;
         pthread_mutex_init(&dongles[i]->mutex, NULL);
-        pthread_cond_init(&dongles[i]->cond, NULL);
         dongles[i]->heap->nodes = malloc(sizeof(t_coder *) * dongles[i]->heap->capacity);
         if (!dongles[i]->heap->nodes)
             return (NULL);
@@ -76,30 +74,51 @@ t_dongle ** create_dongles(int nbr, t_sim * sim)
     return (dongles);
 }
 
-int fill_data(int argc, char ** argv, t_sim ** simulation)
-{   
-    (*simulation)->time_burnout = atoi(argv[2]);
-    (*simulation)->monitor = malloc(sizeof(t_monitor));
-    (*simulation)->infos = malloc(sizeof(t_infos));
-    if (!(*simulation)->monitor || !(*simulation)->infos)
+void fill_info(t_infos *infos, char **argv)
+{
+    infos->compile_time = atoi(argv[3]);
+    infos->debug_time = atoi(argv[4]);
+    infos->refactor_time = atoi(argv[5]);
+    infos->nbr_of_compiles = atoi(argv[6]);
+    infos->dongle_coldown = atoi(argv[7]);
+    infos->simulation_state = 2;
+}
+
+int fill_simulation(t_sim *sim, char **argv)
+{
+    sim->scheduler = argv[8];
+    sim->parsed_arguments = argv;
+    sim->dongles = create_dongles(atoi(argv[1]), sim);
+    if (!sim->dongles)
+        return(0);
+    sim->coders = create_coders(atoi(argv[1]), sim->dongles);
+    if (!sim->coders)
+        return(0);
+    if (pthread_mutex_init(&sim->infos->sim_mutex, NULL) ||
+    pthread_mutex_init(&sim->infos->print_mutex, NULL) ||
+    pthread_cond_init(&sim->infos->cond, NULL) ||
+    pthread_cond_init(&sim->monitor->cond, NULL))
         return (0);
-    (*simulation)->infos->compile_time = atoi(argv[3]);
-    (*simulation)->infos->debug_time = atoi(argv[4]);
-    (*simulation)->infos->refactor_time = atoi(argv[5]);
-    (*simulation)->infos->nbr_of_compiles = atoi(argv[6]);
-    (*simulation)->infos->dongle_coldown = atoi(argv[7]);
-    (*simulation)->scheduler = argv[8];
-    (*simulation)->parsed_arguments = argv;
-    (*simulation)->dongles = create_dongles(atoi(argv[1]), (*simulation));
-    if (!(*simulation)->dongles)
-        return(0);
-    (*simulation)->coders = create_coders(atoi(argv[1]), (*simulation)->dongles);
-    if (!(*simulation)->coders)
-        return(0);
-    pthread_mutex_init(&(*simulation)->infos->sim_mutex, NULL);
-    pthread_mutex_init(&(*simulation)->infos->print_mutex, NULL);
-    pthread_cond_init(&(*simulation)->infos->cond, NULL);
-    pthread_cond_init(&(*simulation)->monitor->cond, NULL);
     return (1);
 }
 
+t_sim *fill_data(char ** argv)
+{
+    t_sim * sim;
+
+    sim = malloc(sizeof(t_sim));
+    if (!sim)
+    {
+        fprintf(stderr, "Error\n");
+        return (0);
+    }
+    sim->time_burnout = atoi(argv[2]);
+    sim->monitor = malloc(sizeof(t_monitor));
+    sim->infos = malloc(sizeof(t_infos));
+    if (!sim->monitor || !sim->infos)
+        return (0);
+    fill_info(sim->infos, argv);
+    if (!fill_simulation(sim, argv))
+        return (0);
+    return (sim);
+}

@@ -19,7 +19,7 @@ set -u
 
 # ---------- config / args ----------------------------------------------------
 
-BIN="./a.out"
+BIN="./codexion"
 RUN_HELGRIND=0
 TIMEOUT=10
 HELGRIND_TIMEOUT=60

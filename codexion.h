@@ -6,7 +6,7 @@
 /*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:16:30 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/07 10:16:04 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/08 13:28:41 by atabit           ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -49,7 +49,6 @@ typedef struct s_dongle{
     int             id;
     long long       last_use;
     pthread_mutex_t mutex;
-    pthread_cond_t  cond;
     int             has_taken;
     long long       time_ready;
     t_heap          *heap;
@@ -62,7 +61,6 @@ struct  s_coder{
     t_dongle        *dongle_second;
     t_infos         *infos;
     pthread_mutex_t mutex;
-    // pthread_mutex_t last_cmp_mutex;
     long long       last_compile;
     int             compiling_times;
     int             heap_idx;
@@ -92,7 +90,7 @@ typedef struct s_sim{
 
 char        *ft_strip(char *str);
 int         is_valid_nbr(char *nbr);
-int         fill_data(int argc, char ** argv, t_sim ** simulation);
+t_sim       *fill_data(char ** argv);
 void        free_data(t_sim *sim);
 long long	get_time_ms(void);
 int         pars_args(int argc, char **argv);
@@ -109,4 +107,4 @@ void        heapify_up(t_heap *heap);
 int         add_node(t_coder *coder, t_dongle *dongle);
 void        pop_node(t_heap *heap);
 int         pick_root(t_heap *heap);
-int check_int_max(char *str);
+int         check_int_max(char *str);

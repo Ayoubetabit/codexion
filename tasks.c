@@ -6,7 +6,7 @@
 /*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:18:01 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/07 10:18:51 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/08 13:29:15 by atabit           ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -27,7 +27,6 @@ int compile(void *arg)
     t_coder         *coder;
     t_infos         *infos;
     int             res;
-    struct timespec ts;
 
     coder = (t_coder *)arg;
     infos = coder->infos;
@@ -53,7 +52,6 @@ int refactor(void *arg)
 {
     t_coder         *coder;
     t_infos         *infos;
-    struct timespec ts;
     int             res;
 
     coder = (t_coder *)arg;
@@ -75,7 +73,6 @@ int debug(void *arg)
 {
     t_coder             *coder;
     t_infos             *infos;
-    struct timespec     ts;
     int                 res;
 
     coder = (t_coder *)arg;

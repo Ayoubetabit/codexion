@@ -6,7 +6,7 @@
 /*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:15:59 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/07 10:20:37 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/08 13:28:52 by atabit           ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -34,15 +34,12 @@ void *coder_routine(void *arg)
     coder = arg;
     i = 0;
     pthread_mutex_lock(&coder->infos->sim_mutex);
-    while (coder->infos->simulation_state == 0)
+    while (coder->infos->simulation_state == 2)
         pthread_cond_wait(&coder->infos->cond, &coder->infos->sim_mutex);
     pthread_mutex_unlock(&coder->infos->sim_mutex);
-    pthread_mutex_lock(&coder->mutex);
-    coder->last_compile = get_time_ms();
-    pthread_mutex_unlock(&coder->mutex);
-    if (coder->id % 2 == 0 && sim_state(coder->infos) == 1)
+    if (coder->id % 2 == 0 && sim_state(coder->infos))
         smart_sleep(1, coder->infos);
-    while (i < coder->infos->nbr_of_compiles && sim_state(coder->infos) == 1)
+    while (i < coder->infos->nbr_of_compiles && sim_state(coder->infos))
     { 
         if (!take_dongles(coder))
                 break;
@@ -56,15 +53,26 @@ void *coder_routine(void *arg)
             break;
         if (!refactor(coder))
             break;
-        // pthread_mutex_lock(&coder->infos->print_mutex);
-        //         printf("%lld coder %d finish a cycle\n\n\n\n", get_time_ms() - sim_start(coder->infos), coder->id);
-        // pthread_mutex_unlock(&coder->infos->print_mutex);
         pthread_mutex_lock(&coder->mutex);
         coder->compiling_times += 1;
         pthread_mutex_unlock(&coder->mutex);
         i++;
     }
     return (NULL);
+}
+
+void    set_last_cmp(t_coder **coders, int len)
+{
+    int    i;
+
+    i = 0;
+    while (i < len)
+    {
+        pthread_mutex_lock(&coders[i]->mutex);
+        coders[i]->last_compile = get_time_ms();
+        pthread_mutex_unlock(&coders[i]->mutex);
+        i++;
+    }
 }
 
 int monitor_task(t_sim *sim)
@@ -94,7 +102,6 @@ int monitor_task(t_sim *sim)
             pthread_mutex_lock(&coders[i]->mutex);
             time_state = get_time_ms() - coders[i]->last_compile;
             pthread_mutex_unlock(&coders[i]->mutex);
-            
             if (time_state >= sim->time_burnout)
             {
                 pthread_mutex_lock(&sim->infos->sim_mutex);
@@ -124,9 +131,10 @@ void *monitor_routine(void *arg)
 
     sim = (t_sim *)arg;
     pthread_mutex_lock(&sim->infos->sim_mutex);
-    while (sim->infos->simulation_state == 0)
+    while (sim->infos->simulation_state == 2)
         pthread_cond_wait(&sim->monitor->cond, &sim->infos->sim_mutex);
     pthread_mutex_unlock(&sim->infos->sim_mutex);
+    set_last_cmp(sim->coders, atoi(sim->parsed_arguments[1]));
     while (sim_state(sim->infos))
     {
         if (monitor_task(sim))
@@ -137,52 +145,30 @@ void *monitor_routine(void *arg)
     return (NULL);
 }
 
-int start_routine(t_sim *sim)
+int stop_and_join(t_sim *sim, int created)
 {
-    int coder_nbr;
-    int i;
-    t_coder *coder;
+    int         i;
+    t_coder     *coder;
 
+    pthread_mutex_lock(&sim->infos->sim_mutex);
+    sim->infos->simulation_state = 2;
+    pthread_cond_broadcast(&sim->infos->cond);
+    pthread_mutex_unlock(&sim->infos->sim_mutex);
     i = 0;
-    coder_nbr = atoi(sim->parsed_arguments[1]);
-    
-    while(i < coder_nbr)
+    while(i < created)
     {
         coder = sim->coders[i];
-        coder->infos = sim->infos;
-        if (pthread_create(&coder->thread, NULL, coder_routine, coder))
-        {
-            pthread_mutex_lock(&sim->infos->sim_mutex);
-            sim->infos->simulation_state = 2;
-            pthread_cond_broadcast(&sim->infos->cond);
-            pthread_mutex_unlock(&sim->infos->sim_mutex);
-            i--;
-            while (i >= 0)
-            {
-                coder = sim->coders[i];
-                pthread_join(coder->thread, NULL);
-                i --;
-            }
-            return (0);
-        }
+        pthread_join(coder->thread, NULL);
         i++;
     }
-    if (pthread_create(&sim->monitor->thread, NULL, monitor_routine, sim))
-    {
-        pthread_mutex_lock(&sim->infos->sim_mutex);
-        sim->infos->simulation_state = 2;
-        pthread_cond_broadcast(&sim->infos->cond);
-        pthread_mutex_unlock(&sim->infos->sim_mutex);
-        i = 0;
-        while(i < coder_nbr)
-        {
-            coder = sim->coders[i];
-            pthread_join(coder->thread, NULL);
-            
-            i++;
-        }
-        return (0);
-    }
+    return (0);
+}
+
+int start_and_join(t_sim *sim, int created)
+{
+    t_coder     *coder;
+    int         i;
+
     pthread_mutex_lock(&sim->infos->sim_mutex);
     sim->infos->simulation_state = 1;
     sim->infos->sim_start_time = get_time_ms();
@@ -191,7 +177,7 @@ int start_routine(t_sim *sim)
     pthread_mutex_unlock(&sim->infos->sim_mutex);
     pthread_join(sim->monitor->thread, NULL);
     i = 0;
-    while(i < coder_nbr)
+    while(i < created)
     {
         coder = sim->coders[i];
         pthread_join(coder->thread, NULL);
@@ -200,22 +186,37 @@ int start_routine(t_sim *sim)
     return (1);
 }
 
+int start_routine(t_sim *sim)
+{
+    int coder_nbr;
+    int i;
+    t_coder *coder;
+
+    i = 0;
+    coder_nbr = atoi(sim->parsed_arguments[1]);
+    while(i < coder_nbr)
+    {
+        coder = sim->coders[i];
+        coder->infos = sim->infos;
+        if (pthread_create(&coder->thread, NULL, coder_routine, coder))
+            return (stop_and_join(sim, i));
+        i++;
+    }
+    if (pthread_create(&sim->monitor->thread, NULL, monitor_routine, sim))
+        return (stop_and_join(sim, i));
+    return (start_and_join(sim, coder_nbr));
+}
 
 int main(int argc, char **argv)
 {
     t_sim * sim;
 
-    sim = malloc(sizeof(t_sim));
-    if (!sim)
-    {
-        fprintf(stderr, "Error\n");
-        return (0);
-    }
     if (pars_args(argc, argv) == 0)
         return (0);
     else
     {
-        if (!fill_data(argc, argv, &sim))
+        sim = fill_data(argv);
+        if (!sim)
         {
             fprintf(stderr, "Error\n");
             return (0);
@@ -227,5 +228,4 @@ int main(int argc, char **argv)
             return (0);
     }
     free_data(sim);
-    // atexit(cheack_leaks);
 }

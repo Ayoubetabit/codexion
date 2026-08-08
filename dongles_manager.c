@@ -6,7 +6,7 @@
 /*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:17:04 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/07 12:01:55 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/08 13:29:42 by atabit           ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -22,11 +22,9 @@ int     dongle_state(t_dongle *dongle)
     pthread_mutex_unlock(&dongle->mutex);
     return (res);
 }
-// void //
+
 int request_dongle(t_dongle * dongle, t_coder *coder)
 {
-    int id;
-
     pthread_mutex_lock(&dongle->heap->mutex);
     add_node(coder, dongle);
     pthread_mutex_unlock(&dongle->heap->mutex);
@@ -66,7 +64,6 @@ void    release_dongles(t_coder *coder)
 
 int verify_dongles(t_dongle *first, t_dongle *second, t_coder *coder)
 {
-
     pthread_mutex_lock(&first->heap->mutex);
     if (first->heap->nodes[0]->id != coder->id || dongle_state(first) ||
         first->time_ready > get_time_ms())
@@ -122,12 +119,18 @@ int take_dongles(t_coder *coder)
 {
     request_dongle(coder->dongle_first, coder);
     request_dongle(coder->dongle_second, coder);
+    if (coder->dongle_first->id == coder->dongle_second->id)
+    {
+        lock_dongle(coder->dongle_first, coder);
+        while (sim_state(coder->infos))
+            usleep(500);
+        return (0);
+    }
     while (sim_state(coder->infos) &&
             !try_claim(coder->dongle_first, coder->dongle_second, coder))
         usleep(500);
     if (!sim_state(coder->infos))
             return (0);
-
     return (1);
 }
 

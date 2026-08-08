@@ -6,7 +6,7 @@
 /*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/06 12:54:29 by atabit            #+#    #+#             */
-/*   Updated: 2026/08/06 12:54:46 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/08 13:53:45 by atabit           ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -21,7 +21,6 @@ void free_data(t_sim *sim)
     coder_nbr = atoi(sim->parsed_arguments[1]);
     free(sim->infos);
     free(sim->monitor);
-
     i = 0;
     while(i < coder_nbr)
     {
