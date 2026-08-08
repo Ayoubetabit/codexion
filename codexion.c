@@ -6,7 +6,7 @@
 /*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:15:59 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/08 13:28:52 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/08 16:54:59 by atabit           ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -151,7 +151,7 @@ int stop_and_join(t_sim *sim, int created)
     t_coder     *coder;
 
     pthread_mutex_lock(&sim->infos->sim_mutex);
-    sim->infos->simulation_state = 2;
+    sim->infos->simulation_state = 0;
     pthread_cond_broadcast(&sim->infos->cond);
     pthread_mutex_unlock(&sim->infos->sim_mutex);
     i = 0;

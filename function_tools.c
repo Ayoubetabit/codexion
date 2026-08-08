@@ -6,7 +6,7 @@
 /*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:17:27 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/07 09:40:48 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/08 16:35:55 by atabit           ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -43,6 +43,10 @@ int is_valid_nbr(char *nbr)
     i = 0;
     if (striped[i] == '\0')
         return (0);
+    // if (striped[0] == '-')
+    // {
+    //     while ()
+    // }
     if (striped[i] == '+' && strlen(striped) > 1)
         i++;
     while(striped[i])
