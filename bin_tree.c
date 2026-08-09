@@ -1,54 +1,54 @@
-/******************************************************************************/
+/* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   bin_tree.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
+/*   By: atabit <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/08/01 17:16:10 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/08 13:53:27 by atabit           ###   ########.fr       */
+/*   Created: 2026/08/09 10:23:56 by atabit            #+#    #+#             */
+/*   Updated: 2026/08/09 10:24:00 by atabit           ###   ########.fr       */
 /*                                                                            */
-/******************************************************************************/
+/* ************************************************************************** */
 
 #include "codexion.h"
 
-int add_node(t_coder *coder, t_dongle *dongle)
+int	add_node(t_coder *coder, t_dongle *dongle)
 {
-    t_heap  *heap;
+	t_heap	*heap;
 
-    heap = dongle->heap;
-    if (!heap->current_size)
-    {
-        pthread_mutex_lock(&coder->mutex);
-        coder->heap_idx = 0;
-        pthread_mutex_unlock(&coder->mutex);
-        heap->nodes[0] = coder;
-        heap->current_size++;
-        heap->nodes[heap->current_size] = NULL;
-        return (1);
-    }
-    pthread_mutex_lock(&coder->mutex);
-    coder->heap_idx = heap->current_size - 1;
-    pthread_mutex_unlock(&coder->mutex);
-    heap->nodes[heap->current_size] = coder;
-    heap->current_size++;
-    heapify_up(heap);
-    return (1);
+	heap = dongle->heap;
+	if (!heap->current_size)
+	{
+		pthread_mutex_lock(&coder->mutex);
+		coder->heap_idx = 0;
+		pthread_mutex_unlock(&coder->mutex);
+		heap->nodes[0] = coder;
+		heap->current_size++;
+		heap->nodes[heap->current_size] = NULL;
+		return (1);
+	}
+	pthread_mutex_lock(&coder->mutex);
+	coder->heap_idx = heap->current_size - 1;
+	pthread_mutex_unlock(&coder->mutex);
+	heap->nodes[heap->current_size] = coder;
+	heap->current_size++;
+	heapify_up(heap);
+	return (1);
 }
 
-void pop_node(t_heap *heap)
+void	pop_node(t_heap *heap)
 {
-    heap->nodes[0] = heap->nodes[heap->current_size - 1];
-    heap->current_size--;
-    heapify_down(heap);
+	heap->nodes[0] = heap->nodes[heap->current_size - 1];
+	heap->current_size--;
+	heapify_down(heap);
 }
 
-int pick_root(t_heap *heap)
+int	pick_root(t_heap *heap)
 {
-    t_coder     *root;
+	t_coder		*root;
 
-    pthread_mutex_lock(&heap->mutex);
-    root = heap->nodes[0];
-    pthread_mutex_unlock(&heap->mutex);
-    return (root->id);
+	pthread_mutex_lock(&heap->mutex);
+	root = heap->nodes[0];
+	pthread_mutex_unlock(&heap->mutex);
+	return (root->id);
 }

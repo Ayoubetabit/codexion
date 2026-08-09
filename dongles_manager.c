@@ -1,136 +1,135 @@
-/******************************************************************************/
+/* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   dongles_manager.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
+/*   By: atabit <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/08/01 17:17:04 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/08 13:29:42 by atabit           ###   ########.fr       */
+/*   Created: 2026/08/09 10:23:06 by atabit            #+#    #+#             */
+/*   Updated: 2026/08/09 10:23:10 by atabit           ###   ########.fr       */
 /*                                                                            */
-/******************************************************************************/
+/* ************************************************************************** */
 
 #include "codexion.h"
 
-
-int     dongle_state(t_dongle *dongle)
+int	dongle_state(t_dongle *dongle)
 {
-    int     res;
+	int	res;
 
-    pthread_mutex_lock(&dongle->mutex);
-    res = dongle->has_taken;
-    pthread_mutex_unlock(&dongle->mutex);
-    return (res);
+	pthread_mutex_lock(&dongle->mutex);
+	res = dongle->has_taken;
+	pthread_mutex_unlock(&dongle->mutex);
+	return (res);
 }
 
-int request_dongle(t_dongle * dongle, t_coder *coder)
+int	request_dongle(t_dongle *dongle, t_coder *coder)
 {
-    pthread_mutex_lock(&dongle->heap->mutex);
-    add_node(coder, dongle);
-    pthread_mutex_unlock(&dongle->heap->mutex);
-    return (pick_root(dongle->heap));
+	pthread_mutex_lock(&dongle->heap->mutex);
+	add_node(coder, dongle);
+	pthread_mutex_unlock(&dongle->heap->mutex);
+	return (pick_root(dongle->heap));
 }
 
-
-void    lock_dongle(t_dongle *dongle, t_coder *coder)
+void	lock_dongle(t_dongle *dongle, t_coder *coder)
 {
-    long long sim_start;
+	long long	sim_start;
 
-    sim_start = coder->infos->sim_start_time;
-    pthread_mutex_lock(&dongle->mutex);
-    dongle->has_taken = 1;
-    pthread_mutex_unlock(&dongle->mutex);
-    pthread_mutex_lock(&coder->infos->print_mutex);
-    if (sim_state(coder->infos))
-        printf("%lld %d has taken a dongle -%d \n", get_time_ms() - sim_start, coder->id, dongle->id);
-    pthread_mutex_unlock(&coder->infos->print_mutex);
+	sim_start = coder->infos->sim_start_time;
+	pthread_mutex_lock(&dongle->mutex);
+	dongle->has_taken = 1;
+	pthread_mutex_unlock(&dongle->mutex);
+	pthread_mutex_lock(&coder->infos->print_mutex);
+	if (sim_state(coder->infos))
+		printf("%lld %d has taken a dongle -%d \n",
+			get_time_ms() - sim_start, coder->id, dongle->id);
+	pthread_mutex_unlock(&coder->infos->print_mutex);
 }
 
-
-void    unlock_dongle(t_dongle *dongle, t_infos *infos)
+void	unlock_dongle(t_dongle *dongle, t_infos *infos)
 {
-    pthread_mutex_lock(&dongle->mutex);
-    dongle->has_taken = 0;
-    dongle->time_ready = get_time_ms() + infos->dongle_coldown;
-    pthread_mutex_unlock(&dongle->mutex);
+	pthread_mutex_lock(&dongle->mutex);
+	dongle->has_taken = 0;
+	dongle->time_ready = get_time_ms() + infos->dongle_coldown;
+	pthread_mutex_unlock(&dongle->mutex);
 }
 
-
-void    release_dongles(t_coder *coder)
+void	release_dongles(t_coder *coder)
 {
-    unlock_dongle(coder->dongle_first, coder->infos);
-    unlock_dongle(coder->dongle_second, coder->infos);
+	unlock_dongle(coder->dongle_first, coder->infos);
+	unlock_dongle(coder->dongle_second, coder->infos);
 }
 
-int verify_dongles(t_dongle *first, t_dongle *second, t_coder *coder)
+int	verify_dongles(t_dongle *first, t_dongle *second, t_coder *coder)
 {
-    pthread_mutex_lock(&first->heap->mutex);
-    if (first->heap->nodes[0]->id != coder->id || dongle_state(first) ||
-        first->time_ready > get_time_ms())
-    {
-        pthread_mutex_unlock(&first->heap->mutex);
-        return (0);
-    }
-    pthread_mutex_lock(&second->heap->mutex);
-    if (second->heap->nodes[0]->id != coder->id || dongle_state(second) ||
-        second->time_ready > get_time_ms())
-    {
-        pthread_mutex_unlock(&second->heap->mutex);
-        pthread_mutex_unlock(&first->heap->mutex);
-        return (0);
-    }
-    return (1);
+	pthread_mutex_lock(&first->heap->mutex);
+	if (first->heap->nodes[0]->id != coder->id || dongle_state(first)
+		|| first->time_ready > get_time_ms())
+	{
+		pthread_mutex_unlock(&first->heap->mutex);
+		return (0);
+	}
+	pthread_mutex_lock(&second->heap->mutex);
+	if (second->heap->nodes[0]->id != coder->id || dongle_state(second)
+		|| second->time_ready > get_time_ms())
+	{
+		pthread_mutex_unlock(&second->heap->mutex);
+		pthread_mutex_unlock(&first->heap->mutex);
+		return (0);
+	}
+	return (1);
 }
 
-void catch_dongles(t_dongle *first, t_dongle *second, t_coder *coder)
+void	catch_dongles(t_dongle *first, t_dongle *second, t_coder *coder)
 {
-    lock_dongle(first, coder);
-    lock_dongle(second, coder);
-    pop_node(first->heap);
-    pop_node(second->heap);
-    pthread_mutex_unlock(&second->heap->mutex);
-    pthread_mutex_unlock(&first->heap->mutex);
+	lock_dongle(first, coder);
+	lock_dongle(second, coder);
+	pop_node(first->heap);
+	pop_node(second->heap);
+	pthread_mutex_unlock(&second->heap->mutex);
+	pthread_mutex_unlock(&first->heap->mutex);
 }
 
-int try_claim(t_dongle *d1, t_dongle *d2, t_coder *coder)
+int	try_claim(t_dongle *d1, t_dongle *d2, t_coder *coder)
 {
-    t_dongle *first = d1;
-    t_dongle *second = d2;
+	t_dongle	*first;
+	t_dongle	*second;
+	t_dongle	*tmp;
 
-    if (first->id > second->id)
-    {
-        t_dongle *tmp = first;
-        first = second;
-        second = tmp;
-    }
-    if (!verify_dongles(first, second, coder))
-        return (0);
-    if (!sim_state(coder->infos))
-    {
-        pthread_mutex_unlock(&second->heap->mutex);
-        pthread_mutex_unlock(&first->heap->mutex);
-        return (1);
-    }
-    catch_dongles(first, second, coder);
-    return (1);
+	first = d1;
+	second = d2;
+	if (first->id > second->id)
+	{
+		tmp = first;
+		first = second;
+		second = tmp;
+	}
+	if (!verify_dongles(first, second, coder))
+		return (0);
+	if (!sim_state(coder->infos))
+	{
+		pthread_mutex_unlock(&second->heap->mutex);
+		pthread_mutex_unlock(&first->heap->mutex);
+		return (1);
+	}
+	catch_dongles(first, second, coder);
+	return (1);
 }
 
-int take_dongles(t_coder *coder)
+int	take_dongles(t_coder *coder)
 {
-    request_dongle(coder->dongle_first, coder);
-    request_dongle(coder->dongle_second, coder);
-    if (coder->dongle_first->id == coder->dongle_second->id)
-    {
-        lock_dongle(coder->dongle_first, coder);
-        while (sim_state(coder->infos))
-            usleep(500);
-        return (0);
-    }
-    while (sim_state(coder->infos) &&
-            !try_claim(coder->dongle_first, coder->dongle_second, coder))
-        usleep(500);
-    if (!sim_state(coder->infos))
-            return (0);
-    return (1);
+	request_dongle(coder->dongle_first, coder);
+	request_dongle(coder->dongle_second, coder);
+	if (coder->dongle_first->id == coder->dongle_second->id)
+	{
+		lock_dongle(coder->dongle_first, coder);
+		while (sim_state(coder->infos))
+			usleep(500);
+		return (0);
+	}
+	while (sim_state(coder->infos)
+		&& !try_claim(coder->dongle_first, coder->dongle_second, coder))
+		usleep(500);
+	if (!sim_state(coder->infos))
+		return (0);
+	return (1);
 }
-
