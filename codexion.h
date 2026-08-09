@@ -1,14 +1,14 @@
-/******************************************************************************/
+/* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   codexion.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/08/01 17:16:30 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/09 09:18:56 by atabit           ###   ########.fr       */
+/*   Created: 2026/08/09 18:12:35 by atabit            #+#    #+#             */
+/*   Updated: 2026/08/09 19:00:20 by atabit           ###   ########.fr       */
 /*                                                                            */
-/******************************************************************************/
+/* ************************************************************************** */
 
 #ifndef CODEXION_H
 # define CODEXION_H
@@ -22,7 +22,7 @@
 # include <stdlib.h>
 # include <stdio.h>
 
-typedef struct s_coder t_coder;
+typedef struct s_coder	t_coder;
 
 typedef struct s_infos
 {
@@ -95,14 +95,25 @@ t_sim		*fill_data(char **argv);
 void		clean_up(t_sim *sim);
 long long	get_time_ms(void);
 int			pars_args(int argc, char **argv);
+void		*coder_routine(void *arg);
+void		*monitor_routine(void *arg);
+void		wait_until_ready(t_coder *coder);
+void		set_last_cmp(t_coder **coders, int len);
+t_coder		**create_coders(int nbr, t_dongle **dongles);
+t_dongle	**create_dongles(int nbr, t_sim *sim);
 int			compile(void *arg);
 int			refactor(void *arg);
 int			debug(void *arg);
 void		smart_sleep(int time, t_infos *infos);
 int			sim_state(t_infos *infos);
 long long	sim_start(t_infos *infos);
+int			dongle_state(t_dongle *dongle);
+void		request_dongle(t_dongle *dongle, t_coder *coder);
+void		lock_dongle(t_dongle *dongle, t_coder *coder);
+void		unlock_dongle(t_dongle *dongle, t_infos *infos);
 int			take_dongles(t_coder *coder);
 void		release_dongles(t_coder *coder);
+int			sched_compar(t_coder *el1, t_coder *el2, int sched);
 void		heapify_down(t_heap *heap);
 void		heapify_up(t_heap *heap);
 int			add_node(t_coder *coder, t_dongle *dongle);

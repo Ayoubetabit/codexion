@@ -6,89 +6,13 @@
 /*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/09 10:21:46 by atabit            #+#    #+#             */
-/*   Updated: 2026/08/09 12:15:22 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/09 18:59:20 by atabit           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-t_coder	**create_coders(int nbr, t_dongle **dongles)
-{
-	t_coder	**coders;
-	int		i;
-
-	coders = (t_coder **)malloc((long)nbr * sizeof(t_coder *));
-	if (!coders)
-		return (NULL);
-	i = 0;
-	while (i < nbr)
-	{
-		coders[i] = (t_coder *)malloc(sizeof(t_coder));
-		if (!coders[i])
-			return (NULL);
-		coders[i]->id = i + 1;
-		coders[i]->compiling_times = 0;
-		coders[i]->last_compile = get_time_ms();
-		pthread_mutex_init(&coders[i]->mutex, NULL);
-		if (i == 0)
-			coders[i]->dongle_first = dongles[nbr - 1];
-		else
-			coders[i]->dongle_first = dongles[i - 1];
-		coders[i]->dongle_second = dongles[i];
-		i++;
-	}
-	return (coders);
-}
-
-t_heap	*heap_init(t_sim *sim)
-{
-	t_heap	*heap;
-
-	heap = malloc(sizeof(t_heap));
-	if (!heap)
-		return (NULL);
-	heap->current_size = 0;
-	heap->capacity = 2;
-	heap->nodes = malloc(sizeof(t_coder *)
-			* heap->capacity);
-	if (!heap->nodes)
-		return (NULL);
-	pthread_mutex_init(&heap->mutex, NULL);
-	heap->nodes[0] = NULL;
-	if (strcmp(ft_strip(sim->scheduler), "fifo") == 0)
-		heap->schedular = 0;
-	if (strcmp(ft_strip(sim->scheduler), "edf") == 0)
-		heap->schedular = 1;
-	return (heap);
-}
-
-t_dongle	**create_dongles(int nbr, t_sim *sim)
-{
-	t_dongle	**dongles;
-	int			i;
-
-	dongles = (t_dongle **)malloc((long)nbr * sizeof(t_dongle *));
-	if (!dongles)
-		return (NULL);
-	i = 0;
-	while (i < nbr)
-	{
-		dongles[i] = (t_dongle *)malloc(sizeof(t_dongle));
-		if (!dongles[i])
-			return (NULL);
-		dongles[i]->id = i + 1;
-		dongles[i]->time_ready = 0;
-		dongles[i]->has_taken = 0;
-		dongles[i]->heap = heap_init(sim);
-		if (!dongles[i]->heap)
-			return (NULL);
-		pthread_mutex_init(&dongles[i]->mutex, NULL);
-		i++;
-	}
-	return (dongles);
-}
-
-void	fill_info(t_infos *infos, char **argv)
+static void	fill_info(t_infos *infos, char **argv)
 {
 	infos->compile_time = atoi(argv[3]);
 	infos->debug_time = atoi(argv[4]);
@@ -98,7 +22,7 @@ void	fill_info(t_infos *infos, char **argv)
 	infos->simulation_state = 2;
 }
 
-int	fill_simulation(t_sim *sim, char **argv)
+static int	fill_simulation(t_sim *sim, char **argv)
 {
 	sim->scheduler = argv[8];
 	sim->parsed_arguments = argv;

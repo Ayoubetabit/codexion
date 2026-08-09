@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atabit <marvin@42.fr>                      +#+  +:+       +#+        */
+/*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/09 10:22:07 by atabit            #+#    #+#             */
-/*   Updated: 2026/08/09 10:22:12 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/09 20:51:59 by atabit           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,13 +16,13 @@ int	pars_args(int argc, char **argv)
 {
 	if (argc != 9)
 	{
-		fprintf(stderr, "invalid arguments number, required 8 arguments");
+		fprintf(stderr, "invalid arguments number, required 8 arguments\n");
 		return (0);
 	}
 	if (strcmp(ft_strip(argv[8]), "edf") != 0
 		&& strcmp(ft_strip(argv[8]), "fifo") != 0)
 	{
-		fprintf(stderr, "last argument (scheduler) must be 'edf' or 'fifo'");
+		fprintf(stderr, "last argument (scheduler) must be 'edf' or 'fifo'\n");
 		return (0);
 	}
 	argc -= 2;
@@ -30,8 +30,7 @@ int	pars_args(int argc, char **argv)
 	{
 		if (is_valid_nbr(argv[argc]) == 0 || check_int_max(argv[argc]))
 		{
-			fprintf(stderr, "Invalid argument: %s.\n \
-it must be a positive integer.\n", argv[argc]);
+			fprintf(stderr, "Invalid argument: %s\n", argv[argc]);
 			return (0);
 		}
 		argc--;

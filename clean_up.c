@@ -3,18 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   clean_up.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atabit <marvin@42.fr>                      +#+  +:+       +#+        */
+/*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/09 10:24:13 by atabit            #+#    #+#             */
-/*   Updated: 2026/08/09 10:24:20 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/09 18:57:48 by atabit           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-void	free_allocations(t_sim *sim, int idx)
+static void	free_allocations(t_sim *sim, int idx)
 {
-	pthread_mutex_destroy(&sim->dongles[idx]->mutex);
 	if (sim->dongles[idx]->heap->nodes)
 		free(sim->dongles[idx]->heap->nodes);
 	if (sim->dongles[idx]->heap)
@@ -43,7 +42,6 @@ void	clean_up(t_sim *sim)
 		pthread_mutex_destroy(&sim->dongles[i]->mutex);
 		pthread_mutex_destroy(&sim->dongles[i]->heap->mutex);
 		pthread_mutex_destroy(&sim->coders[i]->mutex);
-		pthread_mutex_destroy(&sim->dongles[i]->mutex);
 		free_allocations(sim, i);
 		i++;
 	}
