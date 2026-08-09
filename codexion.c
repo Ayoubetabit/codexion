@@ -6,7 +6,7 @@
 /*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:15:59 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/08 16:54:59 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/09 08:31:25 by atabit           ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -227,5 +227,5 @@ int main(int argc, char **argv)
             fprintf(stderr, "Error\n");
             return (0);
     }
-    free_data(sim);
+    clean_up(sim);
 }

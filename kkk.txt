@@ -1,0 +1,31 @@
+00400000-00401000 r--p 00000000 08:10 2681746                            /home/atabit/Desktop/codexion/a.out
+00401000-00402000 r-xp 00001000 08:10 2681746                            /home/atabit/Desktop/codexion/a.out
+00402000-00403000 r--p 00002000 08:10 2681746                            /home/atabit/Desktop/codexion/a.out
+00403000-00404000 r--p 00002000 08:10 2681746                            /home/atabit/Desktop/codexion/a.out
+00404000-00405000 rw-p 00003000 08:10 2681746                            /home/atabit/Desktop/codexion/a.out
+2b4d1000-2b4f2000 rw-p 00000000 00:00 0                                  [heap]
+7856a0000000-7856a0021000 rw-p 00000000 00:00 0 
+7856a0021000-7856a4000000 ---p 00000000 00:00 0 
+7856a81fe000-7856a81ff000 ---p 00000000 00:00 0 
+7856a81ff000-7856a89ff000 rw-p 00000000 00:00 0 
+7856a89ff000-7856a8a00000 ---p 00000000 00:00 0 
+7856a8a00000-7856a9200000 rw-p 00000000 00:00 0 
+7856a9200000-7856a9228000 r--p 00000000 fc:00 6819572                    /usr/lib/x86_64-linux-gnu/libc.so.6
+7856a9228000-7856a93bd000 r-xp 00028000 fc:00 6819572                    /usr/lib/x86_64-linux-gnu/libc.so.6
+7856a93bd000-7856a9415000 r--p 001bd000 fc:00 6819572                    /usr/lib/x86_64-linux-gnu/libc.so.6
+7856a9415000-7856a9416000 ---p 00215000 fc:00 6819572                    /usr/lib/x86_64-linux-gnu/libc.so.6
+7856a9416000-7856a941a000 r--p 00215000 fc:00 6819572                    /usr/lib/x86_64-linux-gnu/libc.so.6
+7856a941a000-7856a941c000 rw-p 00219000 fc:00 6819572                    /usr/lib/x86_64-linux-gnu/libc.so.6
+7856a941c000-7856a9429000 rw-p 00000000 00:00 0 
+7856a9593000-7856a9596000 rw-p 00000000 00:00 0 
+7856a95ac000-7856a95ae000 rw-p 00000000 00:00 0 
+7856a95ae000-7856a95b2000 r--p 00000000 00:00 0                          [vvar]
+7856a95b2000-7856a95b4000 r--p 00000000 00:00 0                          [vvar_vclock]
+7856a95b4000-7856a95b6000 r-xp 00000000 00:00 0                          [vdso]
+7856a95b6000-7856a95b8000 r--p 00000000 fc:00 6819455                    /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7856a95b8000-7856a95e2000 r-xp 00002000 fc:00 6819455                    /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7856a95e2000-7856a95ed000 r--p 0002c000 fc:00 6819455                    /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7856a95ee000-7856a95f0000 r--p 00037000 fc:00 6819455                    /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7856a95f0000-7856a95f2000 rw-p 00039000 fc:00 6819455                    /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7ffc38ceb000-7ffc38d0c000 rw-p 00000000 00:00 0                          [stack]
+ffffffffff600000-ffffffffff601000 --xp 00000000 00:00 0                  [vsyscall]

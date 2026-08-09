@@ -6,7 +6,7 @@
 /*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/01 17:16:30 by ayoube            #+#    #+#             */
-/*   Updated: 2026/08/08 13:28:41 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/09 08:38:44 by atabit           ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -69,7 +69,7 @@ struct  s_coder{
 typedef struct s_monitor{
     int                 id;
     pthread_t           thread;
-    pthread_cond_t   cond;
+    pthread_cond_t      cond;
 } t_monitor;
 
 typedef struct s_sim{
@@ -83,15 +83,13 @@ typedef struct s_sim{
 } t_sim;
 
 
-// printf("\033[31mError!\033[0m\n");
-// printf("\033[32mSuccess!\033[0m\n");
-// printf("\033[33mWarning!\033[0m\n");
+
 
 
 char        *ft_strip(char *str);
 int         is_valid_nbr(char *nbr);
 t_sim       *fill_data(char ** argv);
-void        free_data(t_sim *sim);
+void        clean_up(t_sim *sim);
 long long	get_time_ms(void);
 int         pars_args(int argc, char **argv);
 int         compile(void *arg);
