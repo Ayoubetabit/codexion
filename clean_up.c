@@ -57,9 +57,9 @@ static void	coder_destroy(t_coder *coder)
 
 static void	free_allocations(t_sim *sim, int idx, int type_check)
 {
-	if (type_check > 2 && sim->dongles && sim->dongles[idx])
+	if (type_check >= 2 && sim->dongles && sim->dongles[idx])
 		dongle_destroy(sim->dongles[idx]);
-	if (type_check > 3 && sim->coders && sim->coders[idx])
+	if (type_check >= 3 && sim->coders && sim->coders[idx])
 		coder_destroy(sim->coders[idx]);
 }
 
