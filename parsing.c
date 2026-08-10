@@ -12,7 +12,6 @@
 
 #include "codexion.h"
 
-
 static int	check_sched(char *str)
 {
 	char	*shcedular;
@@ -27,6 +26,7 @@ static int	check_sched(char *str)
 	free(shcedular);
 	return (0);
 }
+
 int	pars_args(int argc, char **argv)
 {
 	if (argc != 9)
