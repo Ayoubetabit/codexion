@@ -36,7 +36,10 @@ static int	fill_simulation(t_sim *sim, char **argv)
 		|| pthread_mutex_init(&sim->infos->print_mutex, NULL)
 		|| pthread_cond_init(&sim->infos->cond, NULL)
 		|| pthread_cond_init(&sim->monitor->cond, NULL))
-		return (0);
+		{
+			clean_up(sim, 3);
+			return (0);
+		}
 	return (1);
 }
 

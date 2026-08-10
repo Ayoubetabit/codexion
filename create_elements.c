@@ -44,7 +44,7 @@ t_coder	**create_coders(t_sim *sim, int nbr, t_dongle **dongles)
 
 	coders = (t_coder **)malloc((long)nbr * sizeof(t_coder *));
 	if (!coders)
-		return (NULL);
+		return (clean_up(sim, 2));
 	i = 0;
 	while (i < nbr)
 	{
@@ -72,13 +72,16 @@ t_dongle	**create_dongles(int nbr, t_sim *sim)
 
 	dongles = (t_dongle **)malloc((long)nbr * sizeof(t_dongle *));
 	if (!dongles)
-		return (NULL);
+		return (clean_up(sim, 1));
 	i = 0;
 	while (i < nbr)
 	{
 		dongles[i] = (t_dongle *)malloc(sizeof(t_dongle));
 		if (!dongles[i])
+		{
+			free(dongles);
 			return (clean_up(sim, 1));
+		}
 		dongles[i]->id = i + 1;
 		dongles[i]->time_ready = 0;
 		dongles[i]->has_taken = 0;

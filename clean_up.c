@@ -63,6 +63,16 @@ static void	free_allocations(t_sim *sim, int idx, int type_check)
 		coder_destroy(sim->coders[idx]);
 }
 
+static void	destroy_sim(t_sim *sim)
+{
+	if (sim->infos)
+		free(sim->infos);
+	if (sim->monitor)
+		free(sim->monitor);
+	if (sim)
+		free(sim);
+}
+
 void	*clean_up(t_sim *sim, int type_check)
 {
 	int		i;
@@ -82,10 +92,6 @@ void	*clean_up(t_sim *sim, int type_check)
 	if (type_check >= 3 && sim->coders)
 		free(sim->coders);
 	if (type_check >= 1)
-	{
-		free(sim->infos);
-		free(sim->monitor);
-		free(sim);
-	}
+		destroy_sim(sim);
 	return (NULL);
 }
