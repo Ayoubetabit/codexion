@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   data_manager.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
+/*   By: ayoube <ayoube@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/09 10:21:46 by atabit            #+#    #+#             */
-/*   Updated: 2026/08/10 10:30:27 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/10 14:16:15 by ayoube           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,10 +36,10 @@ static int	fill_simulation(t_sim *sim, char **argv)
 		|| pthread_mutex_init(&sim->infos->print_mutex, NULL)
 		|| pthread_cond_init(&sim->infos->cond, NULL)
 		|| pthread_cond_init(&sim->monitor->cond, NULL))
-		{
-			clean_up(sim, 3);
-			return (0);
-		}
+	{
+		clean_up(sim, 3);
+		return (0);
+	}
 	return (1);
 }
 

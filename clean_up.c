@@ -3,24 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   clean_up.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
+/*   By: ayoube <ayoube@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/09 10:24:13 by atabit            #+#    #+#             */
-/*   Updated: 2026/08/10 10:36:00 by atabit           ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
-#include "codexion.h"
-
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   clean_up.c                                         :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/08/09 10:24:13 by atabit            #+#    #+#             */
-/*   Updated: 2026/08/10 10:02:19 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/10 14:14:41 by ayoube           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,16 +49,6 @@ static void	free_allocations(t_sim *sim, int idx, int type_check)
 		coder_destroy(sim->coders[idx]);
 }
 
-static void	destroy_sim(t_sim *sim)
-{
-	if (sim->infos)
-		free(sim->infos);
-	if (sim->monitor)
-		free(sim->monitor);
-	if (sim)
-		free(sim);
-}
-
 void	*clean_up(t_sim *sim, int type_check)
 {
 	int		i;
@@ -91,7 +67,8 @@ void	*clean_up(t_sim *sim, int type_check)
 		free(sim->dongles);
 	if (type_check >= 3 && sim->coders)
 		free(sim->coders);
-	if (type_check >= 1)
-		destroy_sim(sim);
+	free(sim->infos);
+	free(sim->monitor);
+	free(sim);
 	return (NULL);
 }
