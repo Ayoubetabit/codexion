@@ -14,11 +14,9 @@
 
 void	*coder_routine(void *arg)
 {
-	int		i;
 	t_coder	*coder;
 
 	coder = arg;
-	i = 0;
 	wait_until_ready(coder);
 	while (coder->infos->nbr_of_compiles != 0 && sim_state(coder->infos))
 	{

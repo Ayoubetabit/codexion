@@ -26,11 +26,9 @@ int	compile(void *arg)
 {
 	t_coder	*coder;
 	t_infos	*infos;
-	int		res;
 
 	coder = (t_coder *)arg;
 	infos = coder->infos;
-	res = 0;
 	if (!sim_state(infos))
 		return (0);
 	pthread_mutex_lock(&coder->mutex);
@@ -51,10 +49,8 @@ int	refactor(void *arg)
 {
 	t_coder	*coder;
 	t_infos	*infos;
-	int		res;
 
 	coder = (t_coder *)arg;
-	res = 0;
 	infos = coder->infos;
 	if (!sim_state(infos))
 		return (0);
@@ -73,11 +69,9 @@ int	debug(void *arg)
 {
 	t_coder	*coder;
 	t_infos	*infos;
-	int		res;
 
 	coder = (t_coder *)arg;
 	infos = coder->infos;
-	res = 0;
 	if (!sim_state(infos))
 		return (0);
 	pthread_mutex_lock(&infos->print_mutex);
