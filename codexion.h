@@ -6,7 +6,7 @@
 /*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/09 18:12:35 by atabit            #+#    #+#             */
-/*   Updated: 2026/08/09 19:00:20 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/10 10:32:06 by atabit           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,14 +92,15 @@ typedef struct s_sim
 char		*ft_strip(char *str);
 int			is_valid_nbr(char *nbr);
 t_sim		*fill_data(char **argv);
-void		clean_up(t_sim *sim);
+void		*heap_destroy(t_heap *heap);
+void		*clean_up(t_sim *sim, int type_check);
 long long	get_time_ms(void);
 int			pars_args(int argc, char **argv);
 void		*coder_routine(void *arg);
 void		*monitor_routine(void *arg);
 void		wait_until_ready(t_coder *coder);
 void		set_last_cmp(t_coder **coders, int len);
-t_coder		**create_coders(int nbr, t_dongle **dongles);
+t_coder		**create_coders(t_sim *sim, int nbr, t_dongle **dongles);
 t_dongle	**create_dongles(int nbr, t_sim *sim);
 int			compile(void *arg);
 int			refactor(void *arg);

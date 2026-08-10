@@ -6,7 +6,7 @@
 /*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/09 10:21:46 by atabit            #+#    #+#             */
-/*   Updated: 2026/08/09 18:59:20 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/10 10:30:27 by atabit           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ static int	fill_simulation(t_sim *sim, char **argv)
 	sim->dongles = create_dongles(atoi(argv[1]), sim);
 	if (!sim->dongles)
 		return (0);
-	sim->coders = create_coders(atoi(argv[1]), sim->dongles);
+	sim->coders = create_coders(sim, atoi(argv[1]), sim->dongles);
 	if (!sim->coders)
 		return (0);
 	if (pthread_mutex_init(&sim->infos->sim_mutex, NULL)

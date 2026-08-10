@@ -6,7 +6,7 @@
 /*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/09 18:15:07 by atabit            #+#    #+#             */
-/*   Updated: 2026/08/09 20:57:49 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/10 10:31:30 by atabit           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ static t_heap	*heap_init(t_sim *sim)
 	heap->nodes = malloc(sizeof(t_coder *)
 			* heap->capacity);
 	if (!heap->nodes)
-		return (NULL);
+		return (heap_destroy(heap));
 	pthread_mutex_init(&heap->mutex, NULL);
 	heap->nodes[0] = NULL;
 	if (strcmp(ft_strip(sim->scheduler), "fifo") == 0)
@@ -34,7 +34,7 @@ static t_heap	*heap_init(t_sim *sim)
 	return (heap);
 }
 
-t_coder	**create_coders(int nbr, t_dongle **dongles)
+t_coder	**create_coders(t_sim *sim, int nbr, t_dongle **dongles)
 {
 	t_coder	**coders;
 	int		i;
@@ -47,7 +47,7 @@ t_coder	**create_coders(int nbr, t_dongle **dongles)
 	{
 		coders[i] = (t_coder *)malloc(sizeof(t_coder));
 		if (!coders[i])
-			return (NULL);
+			return (clean_up(sim, 2));
 		coders[i]->id = i + 1;
 		coders[i]->compiling_times = 0;
 		coders[i]->last_compile = get_time_ms();
@@ -75,13 +75,13 @@ t_dongle	**create_dongles(int nbr, t_sim *sim)
 	{
 		dongles[i] = (t_dongle *)malloc(sizeof(t_dongle));
 		if (!dongles[i])
-			return (NULL);
+			return (clean_up(sim, 1));
 		dongles[i]->id = i + 1;
 		dongles[i]->time_ready = 0;
 		dongles[i]->has_taken = 0;
 		dongles[i]->heap = heap_init(sim);
 		if (!dongles[i]->heap)
-			return (NULL);
+			return (clean_up(sim, 2));
 		pthread_mutex_init(&dongles[i]->mutex, NULL);
 		i++;
 	}
