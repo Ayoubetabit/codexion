@@ -12,6 +12,21 @@
 
 #include "codexion.h"
 
+
+static int	check_sched(char *str)
+{
+	char	*shcedular;
+
+	shcedular = ft_strip(str);
+	if (strcmp(shcedular, "edf") != 0
+		&& strcmp(shcedular, "fifo") != 0)
+	{
+		free(shcedular);
+		return (1);
+	}
+	free(shcedular);
+	return (0);
+}
 int	pars_args(int argc, char **argv)
 {
 	if (argc != 9)
@@ -19,8 +34,7 @@ int	pars_args(int argc, char **argv)
 		fprintf(stderr, "invalid arguments number, required 8 arguments\n");
 		return (0);
 	}
-	if (strcmp(ft_strip(argv[8]), "edf") != 0
-		&& strcmp(ft_strip(argv[8]), "fifo") != 0)
+	if (check_sched(argv[8]))
 	{
 		fprintf(stderr, "last argument (scheduler) must be 'edf' or 'fifo'\n");
 		return (0);

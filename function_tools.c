@@ -57,7 +57,10 @@ static int	is_all_zeros(char *nbr)
 	if (j == 0)
 		return (0);
 	else
+	{
+		free(nbr);
 		return (1);
+	}
 }
 
 int	is_valid_nbr(char *nbr)
@@ -68,7 +71,10 @@ int	is_valid_nbr(char *nbr)
 	striped = ft_strip(nbr);
 	i = 0;
 	if (striped[i] == '\0')
+	{
+		free(striped);
 		return (0);
+	}
 	if (is_all_zeros(striped))
 		return (1);
 	if (striped[i] == '+' && strlen(striped) > 1)
@@ -76,9 +82,13 @@ int	is_valid_nbr(char *nbr)
 	while (striped[i])
 	{
 		if (striped[i] < '0' || striped[i] > '9')
-			return (0);
+			{
+				free(striped);
+				return (0);
+			}
 		i++;
 	}
+	free(striped);
 	return (1);
 }
 

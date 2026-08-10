@@ -80,7 +80,9 @@ void	*clean_up(t_sim *sim, int type_check)
 	if (type_check >= 2 && sim->dongles)
 		free(sim->dongles);
 	if (type_check >= 3 && sim->coders)
-		free(sim->coders);
+		{
+			printf("-----------\n");
+			free(sim->coders);}
 	if (type_check >= 1)
 	{
 		free(sim->infos);

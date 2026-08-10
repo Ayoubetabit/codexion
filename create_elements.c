@@ -15,6 +15,7 @@
 static t_heap	*heap_init(t_sim *sim)
 {
 	t_heap	*heap;
+	char	*sched;
 
 	heap = malloc(sizeof(t_heap));
 	if (!heap)
@@ -27,10 +28,12 @@ static t_heap	*heap_init(t_sim *sim)
 		return (heap_destroy(heap));
 	pthread_mutex_init(&heap->mutex, NULL);
 	heap->nodes[0] = NULL;
-	if (strcmp(ft_strip(sim->scheduler), "fifo") == 0)
+	sched = ft_strip(sim->scheduler);
+	if (strcmp(sched, "fifo") == 0)
 		heap->schedular = 0;
-	if (strcmp(ft_strip(sim->scheduler), "edf") == 0)
+	if (strcmp(sched, "edf") == 0)
 		heap->schedular = 1;
+	free(sched);
 	return (heap);
 }
 
