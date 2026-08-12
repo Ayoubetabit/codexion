@@ -6,7 +6,7 @@
 /*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/09 18:12:35 by atabit            #+#    #+#             */
-/*   Updated: 2026/08/10 10:32:06 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/12 22:45:59 by atabit           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,6 @@ typedef struct s_infos
 	pthread_mutex_t	sim_mutex;
 	pthread_mutex_t	print_mutex;
 	pthread_cond_t	cond;
-	int				heap_idx;
 }	t_infos;
 
 typedef struct s_heap

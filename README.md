@@ -1,3 +1,5 @@
+*This project has been created as part of the 42 curriculum by atabit*
+
 # Codexion
 
 Codexion is a multithreaded C simulation inspired by the Dining Philosophers problem.
@@ -68,8 +70,8 @@ There is one dongle between every pair of coders.
 
 Each coder therefore has:
 
-* one left dongle
-* one right dongle
+* one left dongle (first)
+* one right dongle (second)
 
 To compile, both dongles must be acquired simultaneously. Each dongle's state must be protected with a mutex to prevent multiple coders from acquiring it at the same time.
 
@@ -108,7 +110,6 @@ pthread_mutex_unlock
 pthread_mutex_destroy
 pthread_cond_init
 pthread_cond_wait
-pthread_cond_timedwait
 pthread_cond_broadcast
 pthread_cond_destroy
 ```
@@ -190,7 +191,6 @@ Burnout must be reported within approximately **10 ms** of the actual burnout ti
 * Coders must not communicate directly with each other.
 * The program must stop correctly on burnout.
 * The program must stop when all coders complete the required number of compilations.
-* Output must be synchronized so messages are not mixed.
 * The program must be free of data races.
 * A `README.md` must be present at the root of the repository.
 

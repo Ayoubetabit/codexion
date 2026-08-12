@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   bin_tree.c                                         :+:      :+:    :+:   */
+/*   min_heap2.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atabit <marvin@42.fr>                      +#+  +:+       +#+        */
+/*   By: atabit <atabit@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/09 10:23:56 by atabit            #+#    #+#             */
-/*   Updated: 2026/08/09 10:24:00 by atabit           ###   ########.fr       */
+/*   Updated: 2026/08/12 22:34:10 by atabit           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int	add_node(t_coder *coder, t_dongle *dongle)
 		return (1);
 	}
 	pthread_mutex_lock(&coder->mutex);
-	coder->heap_idx = heap->current_size - 1;
+	coder->heap_idx = heap->current_size;
 	pthread_mutex_unlock(&coder->mutex);
 	heap->nodes[heap->current_size] = coder;
 	heap->current_size++;

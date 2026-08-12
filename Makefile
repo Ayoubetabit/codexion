@@ -1,15 +1,25 @@
-NAME = codexion
+NAME	= codexion
 
-CC = cc
-CFLAGS = -Wall -Wextra -Werror -pthread -g
-#DBGT = -fsanitize=thread -g3
-SRCS = main.c codexion.c function_tools.c data_manager.c\
-		parsing.c tasks.c function_tools2.c dongles_manager.c\
-		min_heap1.c min_heap2.c min_heap3.c clean_up.c\
-		create_elements.c dongles_manager_helper.c 
+CC		= cc
+CFLAGS	= -Wall -Wextra -Werror -pthread
+SRCS	= 	src/main.c \
+			src/codexion.c \
+			src/function_tools.c \
+			src/data_manager.c \
+			src/parsing.c \
+			src/tasks.c \
+			src/function_tools2.c \
+			src/dongles_manager.c \
+			src/min_heap1.c \
+			src/min_heap2.c \
+			src/min_heap3.c \
+			src/clean_up.c \
+			src/create_elements.c \
+			src/dongles_manager_helper.c 
 
 OBJS = $(SRCS:.c=.o)
 
+HEADER = src/codexion.h
 RM = rm -f
 
 all: $(NAME)
@@ -17,7 +27,7 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	$(CC)  $(CFLAGS) $(OBJS) -o $(NAME)
 
-%.o: %.c
+%.o: %.c $(HEADER)
 	$(CC)  $(CFLAGS) -c $< -o $@
 
 clean:
